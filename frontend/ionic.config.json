@@ -1,0 +1,5 @@
+{
+  "name": "machine-sarathi-app",
+  "integrations": { "capacitor": {} },
+  "type": "angular"
+}

@@ -1,0 +1,44 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/app/profile" color="light"></ion-back-button></ion-buttons>
+    <ion-title>My Orders</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/app/shop" fill="clear"><ion-icon name="bag-outline" color="light"></ion-icon></ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="ms-page-header"><h1>My Orders</h1><p>Track your purchases</p></div>
+
+  <div *ngIf="orders.length === 0 && !loading" class="empty-state" style="padding-top:60px">
+    <ion-icon name="bag-outline"></ion-icon>
+    <h3>No orders yet</h3>
+    <p>Browse the shop and place your first order</p>
+    <ion-button class="ms-btn-primary" routerLink="/app/shop" style="margin-top:16px">Browse Shop</ion-button>
+  </div>
+
+  <div class="order-card" *ngFor="let o of orders">
+    <div class="order-header">
+      <div>
+        <p class="order-num">{{ o.order_number }}</p>
+        <p class="order-date">{{ o.created_at | date:'mediumDate' }}</p>
+      </div>
+      <span class="status-badge" [class]="o.status">{{ o.status | titlecase }}</span>
+    </div>
+    <div class="order-items">
+      <div class="oi" *ngFor="let item of o.items">
+        <img [src]="item.thumbnail ? apiBase + item.thumbnail : 'assets/machine-placeholder.png'" alt="">
+        <div><p>{{ item.name }}</p><span>{{ item.quantity }} x ₹{{ item.price | number }}</span></div>
+      </div>
+    </div>
+    <div class="order-footer">
+      <span>Total: <strong>₹{{ o.total | number }}</strong></span>
+      <span class="pay-status" [class.paid]="o.payment_status === 'paid'">{{ o.payment_status | titlecase }}</span>
+    </div>
+  </div>
+  <div style="height:20px;"></div>
+</ion-content>

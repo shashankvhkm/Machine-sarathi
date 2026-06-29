@@ -1,0 +1,83 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <div class="home-toolbar">
+      <div class="user-info" routerLink="/app/profile">
+        <ion-avatar>
+          <img [src]="user?.profile_image || 'assets/avatar-placeholder.png'" alt="avatar">
+        </ion-avatar>
+      </div>
+      <ion-searchbar
+        placeholder="Search machines..."
+        [(ngModel)]="searchTerm"
+        (ionInput)="onSearch()"
+        class="ms-searchbar"
+        animated>
+      </ion-searchbar>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Categories -->
+  <div class="categories-scroll" *ngIf="categories.length > 0">
+    <div class="category-chip" [class.active]="selectedCategory === null" (click)="selectCategory(null)">
+      <ion-icon name="apps-outline"></ion-icon> All
+    </div>
+    <div class="category-chip" *ngFor="let c of categories" [class.active]="selectedCategory === c.slug" (click)="selectCategory(c.slug)">
+      <ion-icon name="construct-outline"></ion-icon> {{ c.name }}
+    </div>
+  </div>
+
+  <!-- Featured banner -->
+  <div class="featured-banner" *ngIf="!searchTerm && !selectedCategory">
+    <div class="banner-content">
+      <span class="banner-tag">Expert Repair Guides</span>
+      <h2>Fix Any Machine<br>With Confidence</h2>
+      <ion-button size="small" class="ms-btn-primary" routerLink="/app/repair">Browse Videos</ion-button>
+    </div>
+    <div class="banner-visual">
+      <ion-icon name="construct"></ion-icon>
+    </div>
+  </div>
+
+  <!-- Product grid -->
+  <h2 class="ms-section-title">{{ searchTerm ? 'Search Results' : selectedCategory ? 'Machines' : 'All Machines' }}</h2>
+
+  <div class="product-grid" *ngIf="products.length > 0">
+    <div class="ms-product-card" *ngFor="let p of products" (click)="openProduct(p)">
+      <div class="img-wrap">
+        <img [src]="p.thumbnail ? apiBase + p.thumbnail : 'assets/machine-placeholder.png'" [alt]="p.name">
+        <div class="favourite-btn" (click)="toggleFav($event, p)">
+          <ion-icon [name]="p.isFav ? 'heart' : 'heart-outline'" [style.color]="p.isFav ? '#F44336' : 'white'"></ion-icon>
+        </div>
+      </div>
+      <div class="card-content">
+        <h3>{{ p.name }}</h3>
+        <p class="category-label">{{ p.category_name }}</p>
+        <div class="price-row">
+          <div class="action-icons">
+            <ion-icon name="construct-outline" title="Repair"></ion-icon>
+            <ion-icon name="hardware-chip-outline" title="Parts"></ion-icon>
+            <ion-icon name="cart-outline" title="Buy"></ion-icon>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="products.length === 0 && !loading">
+    <ion-icon name="search-outline"></ion-icon>
+    <h3>No machines found</h3>
+    <p>Try a different search or category</p>
+  </div>
+
+  <div class="loading-grid" *ngIf="loading">
+    <ion-skeleton-text *ngFor="let i of [1,2,3,4]" animated class="skeleton-card"></ion-skeleton-text>
+  </div>
+
+  <div style="height: 20px;"></div>
+</ion-content>

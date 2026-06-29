@@ -1,0 +1,26 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/app/home" color="light"></ion-back-button></ion-buttons>
+    <ion-title>Machine Parts</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content [fullscreen]="true">
+  <div class="parts-grid">
+    <div class="part-card" *ngFor="let p of parts" (click)="openPart(p)">
+      <img [src]="p.thumbnail ? apiBase + p.thumbnail : 'assets/part-placeholder.png'" alt="">
+      <div class="part-info">
+        <h4>{{ p.name }}</h4>
+        <p *ngIf="p.part_number" class="pn">Part #{{ p.part_number }}</p>
+        <div class="pf">
+          <span class="price">₹{{ p.price | number }}</span>
+          <ion-button size="small" class="ms-btn-primary" (click)="addToCart($event, p)">Add to Cart</ion-button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="empty-state" *ngIf="parts.length === 0 && !loading">
+    <ion-icon name="hardware-chip-outline"></ion-icon>
+    <h3>No parts available</h3>
+    <p>Parts for this machine will be listed here</p>
+  </div>
+</ion-content>

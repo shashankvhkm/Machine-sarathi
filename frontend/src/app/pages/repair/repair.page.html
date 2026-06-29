@@ -1,0 +1,133 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/app/home" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ video?.title || 'Repair Videos' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- All Videos List (no specific video selected) -->
+  <div *ngIf="!videoId" class="videos-list-view">
+    <div class="ms-page-header">
+      <h1>Repair Guides</h1>
+      <p>Expert videos for all machines</p>
+    </div>
+
+    <ion-searchbar placeholder="Search videos..." [(ngModel)]="searchTerm" class="ms-searchbar" (ionInput)="filterVideos()"></ion-searchbar>
+
+    <div *ngIf="allVideos.length === 0 && !loading" class="empty-state" style="padding-top:60px">
+      <ion-icon name="videocam-outline"></ion-icon>
+      <h3>No videos yet</h3>
+      <p>Check back soon for repair guides</p>
+    </div>
+
+    <div class="video-row" *ngFor="let v of filteredVideos" (click)="selectVideo(v)">
+      <div class="vr-thumb">
+        <img [src]="v.thumbnail ? apiBase + v.thumbnail : 'assets/video-thumb.png'" alt="">
+        <div class="play-overlay"><ion-icon name="play-circle"></ion-icon></div>
+        <span class="dur" *ngIf="v.duration">{{ formatDur(v.duration) }}</span>
+      </div>
+      <div class="vr-info">
+        <h4>{{ v.title }}</h4>
+        <p>{{ v.product_name }}</p>
+        <div class="vr-badges">
+          <span class="ms-chip" [class.free]="v.is_free" [class.paid]="!v.is_free">{{ v.is_free ? 'Free' : '₹' + v.price }}</span>
+          <span class="vr-views">{{ v.views }} views</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Player View -->
+  <div *ngIf="videoId && video" class="video-player-view">
+    <!-- Player -->
+    <div class="video-wrap" (contextmenu)="blockContextMenu($event)">
+      <video
+        *ngIf="videoSrc"
+        [src]="videoSrc"
+        controls
+        controlsList="nodownload noremoteplayback"
+        disablePictureInPicture
+        playsinline
+        [poster]="video.thumbnail ? apiBase + video.thumbnail : ''">
+      </video>
+
+      <!-- Locked state: no video bytes are ever sent until purchased/subscribed -->
+      <div class="locked-poster" *ngIf="!videoSrc">
+        <img [src]="video.thumbnail ? apiBase + video.thumbnail : 'assets/video-thumb.png'" alt="">
+        <div class="lock-overlay">
+          <ion-icon name="lock-closed"></ion-icon>
+          <h3>Premium Video</h3>
+          <p>Get full access to this repair guide and all premium content</p>
+          <ion-button expand="block" class="ms-btn-primary" (click)="openSubscription()">
+            Subscribe Now
+          </ion-button>
+          <ion-button expand="block" fill="outline" style="margin-top:10px" [disabled]="purchasing" (click)="purchaseVideo()">
+            {{ purchasing ? 'Processing...' : 'Buy this video — ₹' + video.price }}
+          </ion-button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Video info -->
+    <div class="video-info">
+      <h2>{{ video.title }}</h2>
+      <div class="video-meta-row">
+        <span class="ms-chip" [class.free]="video.is_free" [class.paid]="!video.is_free">
+          {{ video.is_free ? 'Free' : video.canWatch ? 'Unlocked' : '₹' + video.price }}
+        </span>
+        <span class="views-count">{{ video.views }} views</span>
+        <ion-button fill="clear" size="small" [color]="video.myReaction === 'like' ? 'primary' : ''" [disabled]="reacting" (click)="react('like')">
+          <ion-icon [name]="video.myReaction === 'like' ? 'thumbs-up' : 'thumbs-up-outline'" slot="start"></ion-icon>
+          {{ video.likes || 0 }}
+        </ion-button>
+        <ion-button fill="clear" size="small" [color]="video.myReaction === 'dislike' ? 'danger' : ''" [disabled]="reacting" (click)="react('dislike')">
+          <ion-icon [name]="video.myReaction === 'dislike' ? 'thumbs-down' : 'thumbs-down-outline'" slot="start"></ion-icon>
+          {{ video.dislikes || 0 }}
+        </ion-button>
+      </div>
+      <p class="video-desc" *ngIf="video.description">{{ video.description }}</p>
+    </div>
+
+    <!-- Related parts -->
+    <div *ngIf="video.relatedParts?.length > 0">
+      <h3 class="ms-section-title">Shop Now</h3>
+      <p class="shop-now-hint">
+        If your machine is not working due to a faulty part, you can find the required replacement parts below.
+      </p>
+      <div class="related-parts">
+        <div class="rp-card" *ngFor="let p of video.relatedParts">
+          <img [src]="p.thumbnail ? apiBase + p.thumbnail : 'assets/part-placeholder.png'" alt="">
+          <div class="rp-info">
+            <p>{{ p.name }}</p>
+            <span>₹{{ p.price | number }}</span>
+          </div>
+          <ion-button size="small" class="ms-btn-primary" style="margin:8px" routerLink="/app/shop">Buy Now</ion-button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related videos (Up next) -->
+    <div *ngIf="relatedVideos.length > 0">
+      <h3 class="ms-section-title">Up Next</h3>
+      <div class="video-row" *ngFor="let v of relatedVideos" (click)="selectVideo(v)">
+        <div class="vr-thumb">
+          <img [src]="v.thumbnail ? apiBase + v.thumbnail : 'assets/video-thumb.png'" alt="">
+          <div class="play-overlay"><ion-icon name="play-circle"></ion-icon></div>
+          <span class="dur" *ngIf="v.duration">{{ formatDur(v.duration) }}</span>
+        </div>
+        <div class="vr-info">
+          <h4>{{ v.title }}</h4>
+          <div class="vr-badges">
+            <span class="ms-chip" [class.free]="v.is_free" [class.paid]="!v.is_free">{{ v.is_free ? 'Free' : '₹' + v.price }}</span>
+            <span class="vr-views">{{ v.views }} views</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="height:30px;"></div>
+</ion-content>

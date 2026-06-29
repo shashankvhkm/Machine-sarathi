@@ -1,0 +1,34 @@
+<ion-content [fullscreen]="true">
+  <div class="auth-container">
+    <div class="auth-header">
+      <div class="back-btn" (click)="goBack()"><ion-icon name="arrow-back"></ion-icon></div>
+      <div class="email-icon"><ion-icon name="mail"></ion-icon></div>
+      <h1>Verify Your Email</h1>
+      <p>We've sent a code to <strong>{{ email }}</strong></p>
+    </div>
+    <div class="auth-body">
+      <p class="instruction">Enter the 6-digit code below</p>
+      <div class="otp-row">
+        <input *ngFor="let i of [0,1,2,3,4,5]" #otpInput
+          type="number" maxlength="1" class="otp-box"
+          [(ngModel)]="code[i]"
+          (input)="onInput($event, i)"
+          (keydown)="onKeydown($event, i)" />
+      </div>
+      <div class="error-msg" *ngIf="error"><ion-icon name="alert-circle"></ion-icon> {{ error }}</div>
+      <ion-button expand="block" class="ms-btn-primary" (click)="verify()" [disabled]="loading">
+        <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+        <span *ngIf="!loading">Create Account</span>
+      </ion-button>
+      <p class="resend-text">
+        Didn't see your email?
+        <span (click)="resend()" [class.disabled]="resendCooldown > 0">
+          Resend {{ resendCooldown > 0 ? '(' + resendCooldown + 's)' : '' }}
+        </span>
+      </p>
+      <div class="dev-hint" *ngIf="devCode">
+        <ion-icon name="information-circle"></ion-icon> Dev mode code: <strong>{{ devCode }}</strong>
+      </div>
+    </div>
+  </div>
+</ion-content>

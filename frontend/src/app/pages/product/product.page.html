@@ -1,0 +1,151 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/app/home" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ product?.name }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="goToCart()" fill="clear">
+        <ion-icon name="cart-outline" color="light"></ion-icon>
+        <ion-badge *ngIf="(cartCount$ | async) as count" class="cart-badge" [hidden]="count === 0">{{ count }}</ion-badge>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" *ngIf="product">
+  <!-- Image slider -->
+  <div class="product-images">
+    <swiper-container [slidesPerView]="1" [pagination]="true">
+      <swiper-slide *ngIf="product.thumbnail">
+        <img [src]="apiBase + product.thumbnail" [alt]="product.name">
+      </swiper-slide>
+      <swiper-slide *ngFor="let img of product.images">
+        <img [src]="apiBase + img" [alt]="product.name">
+      </swiper-slide>
+      <swiper-slide *ngIf="!product.thumbnail && (!product.images || product.images.length === 0)">
+        <div class="img-placeholder"><ion-icon name="construct"></ion-icon></div>
+      </swiper-slide>
+    </swiper-container>
+  </div>
+
+  <!-- Product info -->
+  <div class="product-info">
+    <div class="info-header">
+      <div>
+        <h1>{{ product.name }}</h1>
+        <p class="category-badge">{{ product.category_name }}</p>
+      </div>
+      
+    </div>
+    <p class="description" *ngIf="product.description">{{ product.description }}</p>
+  </div>
+
+  <!-- Tab selector -->
+  <div class="tab-selector">
+    <div class="tab-btn" [class.active]="activeTab === 'repair'" (click)="activeTab = 'repair'">
+      <ion-icon name="construct"></ion-icon> Repair
+    </div>
+    <div class="tab-btn" [class.active]="activeTab === 'parts'" (click)="activeTab = 'parts'; loadParts()">
+      <ion-icon name="hardware-chip"></ion-icon> Parts
+    </div>
+    <div class="tab-btn" [class.active]="activeTab === 'buy'" (click)="activeTab = 'buy'">
+      <ion-icon name="cart"></ion-icon> Buy
+    </div>
+  </div>
+
+  <!-- REPAIR TAB -->
+  <div *ngIf="activeTab === 'repair'" class="tab-content">
+    <div *ngIf="videos.length === 0 && !loadingVideos" class="empty-state">
+      <ion-icon name="videocam-outline"></ion-icon>
+      <h3>No videos yet</h3>
+      <p>Repair guides coming soon</p>
+    </div>
+    <ion-skeleton-text *ngIf="loadingVideos" animated style="height:80px;border-radius:12px;margin:8px 16px;"></ion-skeleton-text>
+    <div class="video-list" *ngFor="let v of videos" (click)="openVideo(v)">
+      <div class="video-thumb">
+        <img [src]="v.thumbnail ? apiBase + v.thumbnail : 'assets/video-thumb.png'" alt="">
+        <div class="play-btn"><ion-icon name="play-circle"></ion-icon></div>
+        <span class="duration" *ngIf="v.duration">{{ formatDuration(v.duration) }}</span>
+      </div>
+      <div class="video-meta">
+        <h4>{{ v.title }}</h4>
+        <div class="video-badges">
+          <span class="ms-chip" [class.free]="v.is_free" [class.paid]="!v.is_free">
+            <ion-icon [name]="v.is_free ? 'lock-open' : 'lock-closed'"></ion-icon>
+            {{ v.is_free ? 'Free' : '₹' + v.price }}
+          </span>
+          <span class="views">{{ v.views }} views</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PARTS TAB -->
+  <div *ngIf="activeTab === 'parts'" class="tab-content">
+    <div *ngIf="parts.length === 0 && !loadingParts" class="empty-state">
+      <ion-icon name="hardware-chip-outline"></ion-icon>
+      <h3>No parts listed</h3>
+      <p>Parts catalogue coming soon</p>
+    </div>
+    <div class="parts-grid">
+      <div class="part-card" *ngFor="let p of parts" (click)="openPart(p)">
+        <img [src]="p.thumbnail ? apiBase + p.thumbnail : 'assets/part-placeholder.png'" alt="">
+        <div class="part-info">
+          <h4>{{ p.name }}</h4>
+          <p class="part-number" *ngIf="p.part_number">{{ p.part_number }}</p>
+          <div class="part-footer">
+            <span class="price">₹{{ p.price | number }}</span>
+            <ion-button size="small" class="ms-btn-primary" (click)="addPartToCart($event, p)">Add</ion-button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUY TAB -->
+  <div *ngIf="activeTab === 'buy'" class="tab-content buy-tab">
+    <div class="buy-card">
+      <img [src]="product.thumbnail ? apiBase + product.thumbnail : 'assets/machine-placeholder.png'" [alt]="product.name">
+      <div class="buy-details">
+        <h2>{{ product.name }}</h2>
+        <p class="buy-price">₹{{ product.price | number }}</p>
+        <p class="stock-info" [class.in-stock]="product.stock > 0" [class.out]="product.stock === 0">
+          <ion-icon [name]="product.stock > 0 ? 'checkmark-circle' : 'close-circle'"></ion-icon>
+          {{ product.stock > 0 ? product.stock + ' in stock' : 'Out of stock' }}
+        </p>
+        <p class="buy-desc">{{ product.description }}</p>
+
+        <div class="specs" *ngIf="product.specifications && hasSpecs()">
+          <h3>Specifications</h3>
+          <div class="spec-row" *ngFor="let spec of getSpecs()">
+            <span class="spec-key">{{ spec.key }}</span>
+            <span class="spec-val">{{ spec.value }}</span>
+          </div>
+        </div>
+
+        <div class="qty-row">
+          <div class="qty-control">
+            <button (click)="qty = qty > 1 ? qty - 1 : 1">-</button>
+<span>{{ qty }}</span>
+<button (click)="qty = qty + 1">+</button>
+          </div>
+        </div>
+
+        <ion-button expand="block" class="ms-btn-primary" [disabled]="product.stock === 0" (click)="buyNow()">
+          <ion-icon name="cart" slot="start"></ion-icon>
+          Buy Now
+        </ion-button>
+        <ion-button expand="block" fill="outline" style="margin-top:10px" (click)="addToCart()">
+          Add to Cart
+        </ion-button>
+      </div>
+    </div>
+    <div style="height:20px;"></div>
+  </div>
+</ion-content>
+
+<div *ngIf="!product && !loading" class="empty-state" style="padding-top:100px">
+  <ion-icon name="alert-circle-outline"></ion-icon>
+  <h3>Product not found</h3>
+</div>

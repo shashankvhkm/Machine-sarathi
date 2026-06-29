@@ -1,0 +1,88 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/app/profile" color="light"></ion-back-button></ion-buttons>
+    <div class="chat-header-info">
+      <ion-avatar><img src="assets/admin-avatar.png" alt="Admin"></ion-avatar>
+      <div><h3>Support Team</h3><p class="online-dot">● Online</p></div>
+    </div>
+    <ion-buttons slot="end">
+      <ion-button fill="clear"><ion-icon name="ellipsis-vertical" color="light"></ion-icon></ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" #content>
+  <div class="messages-container">
+    <div *ngIf="messages.length === 0" class="chat-welcome">
+      <div class="welcome-icon"><ion-icon name="chatbubbles"></ion-icon></div>
+      <h3>Start a Conversation</h3>
+      <p>Ask us anything about your machine</p>
+    </div>
+
+    <ng-container *ngFor="let msg of messages">
+      <div class="date-divider" *ngIf="shouldShowDate(msg)">
+        <span>{{ msg.created_at | date:'mediumDate' }}</span>
+      </div>
+      <div class="msg-row" [class.sent]="msg.sender_role === userRole" [class.received]="msg.sender_role !== userRole">
+        <div class="chat-bubble" [class.sent]="msg.sender_role === userRole" [class.received]="msg.sender_role !== userRole">
+          <img *ngIf="msg.attachment_url && isImage(msg.attachment_url)" [src]="apiBase + msg.attachment_url" class="msg-img">
+          <p *ngIf="msg.message">{{ msg.message }}</p>
+          <div class="time">{{ msg.created_at | date:'shortTime' }} <ion-icon name="checkmark-done" *ngIf="msg.sender_role === userRole"></ion-icon></div>
+        </div>
+      </div>
+    </ng-container>
+
+    <div class="typing-indicator" *ngIf="adminTyping">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</ion-content>
+
+<!-- Input bar -->
+<ion-footer class="ion-no-border">
+  <div class="chat-input-bar">
+    <ion-button fill="clear" class="attach-btn" (click)="showAttachments = !showAttachments">
+      <ion-icon name="add-circle" [style.color]="showAttachments ? '#2196F3' : '#9E9E9E'"></ion-icon>
+    </ion-button>
+    <ion-textarea
+      [(ngModel)]="messageText"
+      placeholder="Type a message..."
+      rows="1"
+      autoGrow="true"
+      class="msg-input"
+      (ionInput)="onTyping()"
+      (keydown.enter)="send()">
+    </ion-textarea>
+    <ion-button fill="clear" class="send-btn" (click)="send()" [disabled]="!messageText.trim()">
+      <ion-icon name="send" color="primary"></ion-icon>
+    </ion-button>
+  </div>
+
+  <!-- Attachment options -->
+  <div class="attachment-panel" *ngIf="showAttachments">
+    <div class="att-option" (click)="attachCamera()">
+      <div class="att-icon camera"><ion-icon name="camera"></ion-icon></div>
+      <span>Camera</span>
+    </div>
+    <div class="att-option" (click)="attachFile()">
+      <div class="att-icon record"><ion-icon name="mic"></ion-icon></div>
+      <span>Record</span>
+    </div>
+    <div class="att-option" (click)="attachContact()">
+      <div class="att-icon contact"><ion-icon name="person-add"></ion-icon></div>
+      <span>Contact</span>
+    </div>
+    <div class="att-option" (click)="attachGallery()">
+      <div class="att-icon gallery"><ion-icon name="images"></ion-icon></div>
+      <span>Gallery</span>
+    </div>
+    <div class="att-option">
+      <div class="att-icon location"><ion-icon name="location"></ion-icon></div>
+      <span>My Location</span>
+    </div>
+    <div class="att-option">
+      <div class="att-icon doc"><ion-icon name="document"></ion-icon></div>
+      <span>Document</span>
+    </div>
+  </div>
+</ion-footer>

@@ -1,0 +1,39 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/app/profile" color="light"></ion-back-button></ion-buttons>
+    <ion-title>Saved Addresses</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="ms-page-header"><h1>Saved Addresses</h1><p>Manage where your orders get delivered</p></div>
+
+  <div *ngIf="addresses.length === 0 && !loading" class="empty-state" style="padding-top:60px">
+    <ion-icon name="location-outline"></ion-icon>
+    <h3>No addresses yet</h3>
+    <p>Add a delivery address to start placing orders</p>
+  </div>
+
+  <div class="address-card" *ngFor="let a of addresses" [class.default]="a.is_default">
+    <div class="ac-top">
+      <span class="label-chip">{{ a.label }}</span>
+      <span class="default-chip" *ngIf="a.is_default">Default</span>
+    </div>
+    <p class="name">{{ a.full_name }} &nbsp;•&nbsp; {{ a.phone }}</p>
+    <p class="line">{{ a.address_line }}, {{ a.city }}, {{ a.state }} - {{ a.pincode }}</p>
+    <div class="ac-actions">
+      <ion-button fill="clear" size="small" (click)="edit(a)"><ion-icon name="create-outline" slot="start"></ion-icon>Edit</ion-button>
+      <ion-button fill="clear" size="small" *ngIf="!a.is_default" (click)="setDefault(a)"><ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>Set Default</ion-button>
+      <ion-button fill="clear" size="small" color="danger" (click)="remove(a)"><ion-icon name="trash-outline" slot="start"></ion-icon>Delete</ion-button>
+    </div>
+  </div>
+
+  <div style="padding: 16px;">
+    <ion-button expand="block" class="ms-btn-primary" (click)="addNew()">
+      <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+      Add New Address
+    </ion-button>
+  </div>
+
+  <div style="height:20px;"></div>
+</ion-content>

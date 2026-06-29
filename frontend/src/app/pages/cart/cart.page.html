@@ -1,0 +1,78 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/app/shop" color="light"></ion-back-button></ion-buttons>
+    <ion-title>My Cart</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="ms-page-header"><h1>My Cart</h1><p>Review items before checkout</p></div>
+
+  <div *ngIf="items.length === 0" class="empty-state" style="padding-top:60px">
+    <ion-icon name="cart-outline"></ion-icon>
+    <h3>Your cart is empty</h3>
+    <p>Add machines or spare parts from the shop</p>
+    <ion-button class="ms-btn-primary" routerLink="/app/shop" style="margin-top:16px">Go to Shop</ion-button>
+  </div>
+
+  <div *ngIf="items.length > 0">
+    <div class="cart-item" *ngFor="let item of items">
+      <img [src]="item.thumbnail ? apiBase + item.thumbnail : (item.item_type === 'product' ? 'assets/machine-placeholder.png' : 'assets/part-placeholder.png')" alt="">
+      <div class="ci-info">
+        <h4>{{ item.name }}</h4>
+        <p class="ci-type">{{ item.item_type === 'product' ? 'Machine' : 'Spare Part' }}</p>
+        <p class="ci-price">₹{{ item.price | number }}</p>
+      </div>
+      <div class="ci-actions">
+        <div class="qty-control">
+          <button (click)="decrease(item)">-</button>
+          <span>{{ item.quantity }}</span>
+          <button (click)="increase(item)">+</button>
+        </div>
+        <ion-button fill="clear" size="small" color="danger" (click)="remove(item)">
+          <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- Delivery address -->
+    <div class="ms-section-title">Delivery Address</div>
+
+    <div *ngIf="!loadingAddresses && addresses.length === 0" class="no-address-card">
+      <ion-icon name="location-outline"></ion-icon>
+      <p>You need a delivery address before checking out</p>
+      <ion-button class="ms-btn-primary" (click)="addNewAddress()">Add Address</ion-button>
+    </div>
+
+    <div class="address-options" *ngIf="addresses.length > 0">
+      <div class="addr-option" *ngFor="let a of addresses" [class.selected]="selectedAddressId === a.id" (click)="selectedAddressId = a.id">
+        <ion-icon [name]="selectedAddressId === a.id ? 'radio-button-on' : 'radio-button-off'"></ion-icon>
+        <div class="addr-text">
+          <p class="addr-label">{{ a.label }} <span *ngIf="a.is_default" class="default-tag">Default</span></p>
+          <p class="addr-line">{{ a.full_name }}, {{ a.address_line }}, {{ a.city }}, {{ a.state }} - {{ a.pincode }}</p>
+        </div>
+      </div>
+      <ion-button fill="clear" size="small" class="add-addr-btn" (click)="addNewAddress()">
+        <ion-icon name="add-circle-outline" slot="start"></ion-icon> Add New Address
+      </ion-button>
+    </div>
+
+    <!-- Order summary -->
+    <div class="ms-section-title">Order Summary</div>
+    <div class="summary-card">
+      <div class="row"><span>Subtotal</span><span>₹{{ subtotal | number }}</span></div>
+      <div class="row"><span>Shipping</span><span [class.free]="shippingFee === 0">{{ shippingFee === 0 ? 'Free' : '₹' + shippingFee }}</span></div>
+      <div class="row total"><span>Total</span><span>₹{{ total | number }}</span></div>
+      <div class="row payment"><span>Payment Method</span><span>UPI / Card / Netbanking (Razorpay)</span></div>
+    </div>
+
+    <div class="checkout-bar">
+      <ion-button expand="block" class="ms-btn-primary" [disabled]="placing || !selectedAddressId" (click)="placeOrder()">
+        <ion-icon name="card-outline" slot="start"></ion-icon>
+        {{ placing ? 'Processing...' : 'Pay & Place Order — ₹' + (total | number) }}
+      </ion-button>
+    </div>
+  </div>
+
+  <div style="height:30px;"></div>
+</ion-content>

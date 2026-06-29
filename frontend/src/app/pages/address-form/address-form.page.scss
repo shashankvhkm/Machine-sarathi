@@ -1,0 +1,27 @@
+.search-row {
+  display: flex; gap: 8px; padding: 0 16px 12px; align-items: center;
+  .search-input {
+    flex: 1; --background: var(--ms-bg-card); --color: var(--ms-text); --placeholder-color: var(--ms-text-muted);
+    border: 1px solid var(--ms-border); border-radius: 10px; --padding-start: 12px; height: 44px;
+  }
+  ion-button { height: 44px; margin: 0; --border-radius: 10px; }
+}
+
+.map-box {
+  height: 280px; margin: 0 16px; border-radius: 14px; overflow: hidden; border: 1px solid var(--ms-border);
+  background: var(--ms-bg-elevated);
+}
+
+.locate-btn {
+  margin: 12px 16px 0; --border-radius: 10px; --border-color: var(--ms-primary); --color: var(--ms-primary);
+}
+
+.form-fields {
+  margin: 4px 16px 0;
+  .dark-item {
+    --background: var(--ms-bg-card); --border-color: var(--ms-border); --color: var(--ms-text);
+    border-radius: 10px; margin-bottom: 10px; overflow: hidden;
+  }
+}
+
+.save-bar { margin: 18px 16px 0; }

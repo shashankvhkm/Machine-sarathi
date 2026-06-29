@@ -1,0 +1,17 @@
+.order-card { background: var(--ms-bg-card); border-radius: 14px; border: 1px solid var(--ms-border); margin: 8px 16px; overflow: hidden;
+  .order-header { display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 14px 10px; border-bottom: 1px solid var(--ms-border);
+    .order-num { font-size: 13px; font-weight: 700; margin: 0 0 3px; color: var(--ms-primary); }
+    .order-date { font-size: 12px; color: var(--ms-text-muted); margin: 0; }
+    .status-badge { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 20px; &.pending { background: rgba(255,152,0,0.15); color: var(--ms-warning); } &.confirmed, &.shipped { background: rgba(33,150,243,0.15); color: var(--ms-primary); } &.delivered { background: rgba(76,175,80,0.15); color: var(--ms-success); } &.cancelled { background: rgba(244,67,54,0.15); color: var(--ms-danger); } }
+  }
+  .order-items { padding: 10px 14px;
+    .oi { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; &:last-child { margin: 0; }
+      img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; background: var(--ms-bg-elevated); }
+      p { font-size: 13px; font-weight: 600; margin: 0 0 2px; } span { color: var(--ms-text-secondary); font-size: 12px; }
+    }
+  }
+  .order-footer { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-top: 1px solid var(--ms-border);
+    span { font-size: 13px; color: var(--ms-text-secondary); strong { color: var(--ms-text); font-weight: 700; } }
+    .pay-status { font-size: 12px; font-weight: 600; color: var(--ms-danger); &.paid { color: var(--ms-success); } }
+  }
+}

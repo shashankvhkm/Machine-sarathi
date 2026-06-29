@@ -1,0 +1,23 @@
+.auth-header {
+  background: linear-gradient(135deg, var(--ms-primary-dark), #00BCD4);
+  padding: 50px 24px 48px; text-align: center; position: relative;
+  .back-btn { position: absolute; top: 48px; left: 20px; width: 36px; height: 36px; background: rgba(255,255,255,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; ion-icon { font-size: 20px; color: white; } }
+  .email-icon { width: 70px; height: 70px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; ion-icon { font-size: 34px; color: white; } }
+  h1 { font-size: 24px; font-weight: 800; color: white; margin: 0 0 8px; }
+  p { color: rgba(255,255,255,0.8); font-size: 14px; margin: 0; strong { color: white; } }
+}
+.auth-body { background: var(--ms-bg); border-radius: 24px 24px 0 0; flex: 1; padding: 32px 24px; margin-top: -20px; }
+.instruction { color: var(--ms-text-secondary); font-size: 14px; text-align: center; margin-bottom: 28px; }
+.otp-row {
+  display: flex; justify-content: center; gap: 10px; margin-bottom: 28px;
+  .otp-box {
+    width: 48px; height: 56px; background: var(--ms-bg-card); border: 2px solid var(--ms-border);
+    border-radius: 12px; text-align: center; font-size: 22px; font-weight: 700; color: white;
+    outline: none; -moz-appearance: textfield;
+    &::-webkit-inner-spin-button, &::-webkit-outer-spin-button { -webkit-appearance: none; }
+    &:focus { border-color: var(--ms-primary); background: var(--ms-bg-elevated); }
+  }
+}
+.error-msg { background: rgba(244,67,54,0.1); border: 1px solid rgba(244,67,54,0.3); border-radius: 8px; padding: 10px 12px; color: var(--ms-danger); font-size: 13px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+.resend-text { text-align: center; color: var(--ms-text-secondary); font-size: 14px; margin-top: 20px; span { color: var(--ms-primary); font-weight: 600; cursor: pointer; &.disabled { color: var(--ms-text-muted); cursor: not-allowed; } } }
+.dev-hint { background: rgba(33,150,243,0.1); border: 1px solid rgba(33,150,243,0.3); border-radius: 8px; padding: 10px 12px; color: var(--ms-primary); font-size: 13px; margin-top: 16px; display: flex; align-items: center; gap: 8px; strong { color: white; } }

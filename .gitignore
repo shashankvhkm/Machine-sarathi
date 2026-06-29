@@ -1,0 +1,51 @@
+# ─── OS ───────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ─── Editor ───────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ─── Node / npm ───────────────────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+
+# ─── Environment / secrets ────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+backend/.env
+
+# ─── Backend (Node/Express) ───────────────────────────────────────────────────
+backend/node_modules/
+backend/uploads/
+backend/logs/
+
+# ─── Frontend (Ionic / Angular / Capacitor) ───────────────────────────────────
+frontend/node_modules/
+frontend/www/
+frontend/dist/
+frontend/.angular/
+frontend/.ionic/
+
+# Capacitor native builds
+frontend/android/
+frontend/ios/
+
+# ─── Admin (Angular) ──────────────────────────────────────────────────────────
+admin/node_modules/
+admin/dist/
+admin/.angular/
+
+# ─── Angular general ──────────────────────────────────────────────────────────
+*.js.map
+*.d.ts.map

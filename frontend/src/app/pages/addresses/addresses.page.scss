@@ -1,0 +1,14 @@
+.address-card {
+  background: var(--ms-bg-card); border: 1px solid var(--ms-border); border-radius: 14px;
+  margin: 10px 16px; padding: 14px; &.default { border-color: var(--ms-primary); }
+
+  .ac-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+    .label-chip { background: var(--ms-bg-elevated); color: var(--ms-text); font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 20px; }
+    .default-chip { background: rgba(33,150,243,0.15); color: var(--ms-primary); font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+  }
+  .name { font-size: 14px; font-weight: 600; margin: 0 0 4px; }
+  .line { font-size: 13px; color: var(--ms-text-secondary); margin: 0 0 8px; line-height: 1.5; }
+  .ac-actions { display: flex; gap: 4px; border-top: 1px solid var(--ms-border); padding-top: 6px; margin-top: 4px;
+    ion-button { font-size: 12px; --padding-start: 6px; --padding-end: 6px; flex: 1; }
+  }
+}

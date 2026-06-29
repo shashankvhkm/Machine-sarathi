@@ -1,0 +1,51 @@
+<ion-content [fullscreen]="true">
+  <div class="auth-container">
+    <div class="auth-header">
+      <div class="back-btn" routerLink="/login">
+        <ion-icon name="arrow-back"></ion-icon>
+      </div>
+      <h1>Create Account</h1>
+      <p>Join Machine Sarathi today</p>
+    </div>
+    <div class="auth-body">
+      <form (ngSubmit)="signup()">
+        <div class="ms-input-group">
+          <label>Full Name</label>
+          <ion-input type="text" placeholder="Becca Ade" [(ngModel)]="form.full_name" name="full_name" required></ion-input>
+        </div>
+        <div class="ms-input-group">
+          <label>Email Address</label>
+          <ion-input type="email" placeholder="becca@gmail.com" [(ngModel)]="form.email" name="email" required></ion-input>
+        </div>
+        <div class="ms-input-group">
+          <label>Password</label>
+          <ion-input [type]="showPw ? 'text' : 'password'" placeholder="••••••••" [(ngModel)]="form.password" name="password" required>
+            <ion-button slot="end" fill="clear" (click)="showPw = !showPw">
+              <ion-icon [name]="showPw ? 'eye-off' : 'eye'"></ion-icon>
+            </ion-button>
+          </ion-input>
+        </div>
+        <div class="ms-input-group">
+          <label>Confirm Password</label>
+          <ion-input [type]="showPw2 ? 'text' : 'password'" placeholder="••••••••" [(ngModel)]="form.confirm_password" name="confirm_password" required>
+            <ion-button slot="end" fill="clear" (click)="showPw2 = !showPw2">
+              <ion-icon [name]="showPw2 ? 'eye-off' : 'eye'"></ion-icon>
+            </ion-button>
+          </ion-input>
+        </div>
+        <div class="terms-row">
+          <ion-checkbox [(ngModel)]="agreedToTerms" name="terms"></ion-checkbox>
+          <p>By creating an account, I accept <span>Terms of Use</span> and <span>Privacy Policy</span></p>
+        </div>
+        <div class="error-msg" *ngIf="error">
+          <ion-icon name="alert-circle"></ion-icon> {{ error }}
+        </div>
+        <ion-button expand="block" class="ms-btn-primary" type="submit" [disabled]="loading">
+          <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+          <span *ngIf="!loading">Sign Up</span>
+        </ion-button>
+        <p class="auth-link">Already have an account? <span routerLink="/login">Login</span></p>
+      </form>
+    </div>
+  </div>
+</ion-content>

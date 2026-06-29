@@ -1,0 +1,21 @@
+<ion-content [fullscreen]="true" class="splash-content">
+  <div class="splash-container">
+    <div class="logo-area">
+      <div class="logo-icon">
+        <ion-icon name="construct"></ion-icon>
+      </div>
+      <h1>Machine Sarathi</h1>
+      <p>Your Sewing Machine Expert</p>
+    </div>
+    <div class="machine-grid">
+      <div class="machine-img" *ngFor="let i of [1,2,3,4]">
+        <ion-icon name="settings-outline"></ion-icon>
+      </div>
+    </div>
+    <div class="splash-actions">
+      <ion-button expand="block" class="ms-btn-primary" routerLink="/login">Login</ion-button>
+      <ion-button expand="block" class="ms-btn-outline" routerLink="/signup" style="margin-top:12px">Create Account</ion-button>
+    </div>
+    <p class="splash-tagline">Expert repair guides & genuine parts</p>
+  </div>
+</ion-content>

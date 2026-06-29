@@ -1,0 +1,64 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/app/addresses" color="light"></ion-back-button></ion-buttons>
+    <ion-title>{{ addressId ? 'Edit Address' : 'Add Address' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="ms-page-header"><h1>Pick a location</h1><p>Tap the map, drag the pin, or search — then confirm the details below</p></div>
+
+  <div class="search-row">
+    <ion-input class="search-input" placeholder="Search for an area, locality..." [(ngModel)]="searchQuery" (keyup.enter)="searchLocation()"></ion-input>
+    <ion-button class="ms-btn-primary" [disabled]="searching" (click)="searchLocation()">
+      <ion-icon name="search" slot="icon-only"></ion-icon>
+    </ion-button>
+  </div>
+
+  <div #mapContainer class="map-box"></div>
+
+  <ion-button expand="block" fill="outline" class="locate-btn" [disabled]="locating" (click)="useMyLocation()">
+    <ion-icon name="locate" slot="start"></ion-icon>
+    {{ locating ? 'Getting your location...' : 'Use My Current Location' }}
+  </ion-button>
+
+  <div class="ms-section-title">Delivery Details</div>
+  <div class="form-fields">
+    <ion-item class="dark-item">
+      <ion-input label="Label" labelPlacement="stacked" [(ngModel)]="form.label" placeholder="Home, Work, etc."></ion-input>
+    </ion-item>
+    <ion-item class="dark-item">
+      <ion-input label="Full Name" labelPlacement="stacked" [(ngModel)]="form.full_name" placeholder="Receiver's name"></ion-input>
+    </ion-item>
+    <ion-item class="dark-item">
+      <ion-input label="Phone" labelPlacement="stacked" [(ngModel)]="form.phone" placeholder="10-digit mobile number" inputmode="tel"></ion-input>
+    </ion-item>
+    <ion-item class="dark-item">
+      <ion-input label="Address Line" labelPlacement="stacked" [(ngModel)]="form.address_line" placeholder="House no, street, locality"></ion-input>
+    </ion-item>
+    <ion-item class="dark-item">
+      <ion-input label="City" labelPlacement="stacked" [(ngModel)]="form.city" placeholder="City"></ion-input>
+    </ion-item>
+    <ion-item class="dark-item">
+      <ion-input label="State" labelPlacement="stacked" [(ngModel)]="form.state" placeholder="State"></ion-input>
+    </ion-item>
+    <ion-item class="dark-item">
+      <ion-input label="Pincode" labelPlacement="stacked" [(ngModel)]="form.pincode" placeholder="6-digit pincode" inputmode="numeric" maxlength="6"></ion-input>
+    </ion-item>
+    <ion-item class="dark-item">
+      <ion-input label="Country" labelPlacement="stacked" value="India" [disabled]="true"></ion-input>
+    </ion-item>
+    <ion-item class="dark-item" lines="none">
+      <ion-checkbox slot="start" [(ngModel)]="form.is_default"></ion-checkbox>
+      <ion-label>Set as default address</ion-label>
+    </ion-item>
+  </div>
+
+  <div class="save-bar">
+    <ion-button expand="block" class="ms-btn-primary" [disabled]="saving" (click)="save()">
+      {{ saving ? 'Saving...' : 'Save Address' }}
+    </ion-button>
+  </div>
+
+  <div style="height:30px;"></div>
+</ion-content>

@@ -1,0 +1,71 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>My Profile</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Profile Card -->
+  <div class="profile-card">
+    <div class="avatar-wrap">
+      <ion-avatar (click)="changePhoto()">
+        <img [src]="user?.profile_image ? apiBase + user.profile_image : 'assets/avatar-placeholder.png'" alt="">
+      </ion-avatar>
+      <div class="camera-btn" (click)="changePhoto()"><ion-icon name="camera"></ion-icon></div>
+    </div>
+    <h2>{{ user?.full_name }}</h2>
+    <p class="email">{{ user?.email }}</p>
+    <div class="sub-badge" *ngIf="subscription">
+      <ion-icon name="star"></ion-icon> {{ subscription.plan_name }} — expires {{ subscription.expires_at | date:'mediumDate' }}
+    </div>
+    <ion-button size="small" class="ms-btn-outline" (click)="editProfile()">Edit Profile</ion-button>
+  </div>
+
+  <!-- Stats row -->
+  <div class="stats-row">
+    <div class="stat"><span class="val">{{ user?.favourites_count || 0 }}</span><span class="lbl">Favourites</span></div>
+    <div class="stat"><span class="val">{{ user?.orders_count || 0 }}</span><span class="lbl">Orders</span></div>
+    <div class="stat" *ngIf="subscription"><ion-icon name="checkmark-circle" style="color:#4CAF50;font-size:22px"></ion-icon><span class="lbl">Subscribed</span></div>
+  </div>
+
+  <!-- Menu items -->
+  <div class="menu-list">
+    <div class="menu-item" routerLink="/app/orders">
+      <div class="mi-icon orders"><ion-icon name="bag"></ion-icon></div>
+      <span>My Orders</span>
+      <ion-icon name="chevron-forward" class="arr"></ion-icon>
+    </div>
+    <div class="menu-item" routerLink="/app/subscription">
+      <div class="mi-icon sub"><ion-icon name="star"></ion-icon></div>
+      <span>Subscription</span>
+      <ion-icon name="chevron-forward" class="arr"></ion-icon>
+    </div>
+    <div class="menu-item" (click)="openLanguage()">
+      <div class="mi-icon lang"><ion-icon name="globe"></ion-icon></div>
+      <span>Languages</span>
+      <ion-icon name="chevron-forward" class="arr"></ion-icon>
+    </div>
+    <div class="menu-item" routerLink="/app/addresses">
+      <div class="mi-icon loc"><ion-icon name="location"></ion-icon></div>
+      <span>Saved Addresses</span>
+      <ion-icon name="chevron-forward" class="arr"></ion-icon>
+    </div>
+    <div class="menu-item" routerLink="/app/chat">
+      <div class="mi-icon chat"><ion-icon name="chatbubbles"></ion-icon></div>
+      <span>Chat with Support</span>
+      <ion-icon name="chevron-forward" class="arr"></ion-icon>
+    </div>
+    <div class="menu-item no-arrow">
+      <div class="mi-icon theme"><ion-icon [name]="(themeMode$ | async) === 'dark' ? 'moon' : 'sunny'"></ion-icon></div>
+      <span>Dark Mode</span>
+      <ion-toggle [checked]="(themeMode$ | async) === 'dark'" (ionChange)="toggleTheme()"></ion-toggle>
+    </div>
+    <div class="menu-item logout" (click)="confirmLogout()">
+      <div class="mi-icon lo"><ion-icon name="log-out"></ion-icon></div>
+      <span>Log Out</span>
+      <ion-icon name="chevron-forward" class="arr"></ion-icon>
+    </div>
+  </div>
+
+  <div style="height:30px;"></div>
+</ion-content>
