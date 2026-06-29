@@ -1,20 +1,45 @@
 <ion-header class="ion-no-border">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/app/home" color="light"></ion-back-button>
+      <ion-back-button defaultHref="/app/shop" color="light"></ion-back-button>
     </ion-buttons>
     <ion-title>{{ product?.name }}</ion-title>
     <ion-buttons slot="end">
       <ion-button (click)="goToCart()" fill="clear">
         <ion-icon name="cart-outline" color="light"></ion-icon>
-        <ion-badge *ngIf="(cartCount$ | async) as count" class="cart-badge" [hidden]="count === 0">{{ count }}</ion-badge>
+        <ion-badge *ngIf="(cartCount$ | async) as count" class="cart-badge" [hidden]="count === 0">
+          {{ count }}
+        </ion-badge>
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true" *ngIf="product">
-  <!-- Image slider -->
+<!-- Loading skeleton -->
+<ion-content [fullscreen]="true" *ngIf="loading">
+  <ion-skeleton-text animated class="skel-hero"></ion-skeleton-text>
+  <div class="skel-body">
+    <ion-skeleton-text animated class="skel-title"></ion-skeleton-text>
+    <ion-skeleton-text animated class="skel-line"></ion-skeleton-text>
+    <ion-skeleton-text animated class="skel-line short"></ion-skeleton-text>
+  </div>
+</ion-content>
+
+<!-- Product not found -->
+<ion-content *ngIf="!product && !loading">
+  <div class="empty-state" style="padding-top:120px">
+    <ion-icon name="alert-circle-outline"></ion-icon>
+    <h3>Product not found</h3>
+  </div>
+</ion-content>
+
+<!-- Main content -->
+<ion-content [fullscreen]="true" *ngIf="product && !loading">
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- ── Hero images ── -->
   <div class="product-images">
     <swiper-container [slidesPerView]="1" [pagination]="true">
       <swiper-slide *ngIf="product.thumbnail">
@@ -29,123 +54,234 @@
     </swiper-container>
   </div>
 
-  <!-- Product info -->
-  <div class="product-info">
-    <div class="info-header">
-      <div>
+  <!-- ── Product summary ── -->
+  <div class="product-summary">
+    <div class="summary-top">
+      <div class="summary-left">
+        <span class="category-badge">{{ product.category_name }}</span>
         <h1>{{ product.name }}</h1>
-        <p class="category-badge">{{ product.category_name }}</p>
-      </div>
-      
-    </div>
-    <p class="description" *ngIf="product.description">{{ product.description }}</p>
-  </div>
-
-  <!-- Tab selector -->
-  <div class="tab-selector">
-    <div class="tab-btn" [class.active]="activeTab === 'repair'" (click)="activeTab = 'repair'">
-      <ion-icon name="construct"></ion-icon> Repair
-    </div>
-    <div class="tab-btn" [class.active]="activeTab === 'parts'" (click)="activeTab = 'parts'; loadParts()">
-      <ion-icon name="hardware-chip"></ion-icon> Parts
-    </div>
-    <div class="tab-btn" [class.active]="activeTab === 'buy'" (click)="activeTab = 'buy'">
-      <ion-icon name="cart"></ion-icon> Buy
-    </div>
-  </div>
-
-  <!-- REPAIR TAB -->
-  <div *ngIf="activeTab === 'repair'" class="tab-content">
-    <div *ngIf="videos.length === 0 && !loadingVideos" class="empty-state">
-      <ion-icon name="videocam-outline"></ion-icon>
-      <h3>No videos yet</h3>
-      <p>Repair guides coming soon</p>
-    </div>
-    <ion-skeleton-text *ngIf="loadingVideos" animated style="height:80px;border-radius:12px;margin:8px 16px;"></ion-skeleton-text>
-    <div class="video-list" *ngFor="let v of videos" (click)="openVideo(v)">
-      <div class="video-thumb">
-        <img [src]="v.thumbnail ? apiBase + v.thumbnail : 'assets/video-thumb.png'" alt="">
-        <div class="play-btn"><ion-icon name="play-circle"></ion-icon></div>
-        <span class="duration" *ngIf="v.duration">{{ formatDuration(v.duration) }}</span>
-      </div>
-      <div class="video-meta">
-        <h4>{{ v.title }}</h4>
-        <div class="video-badges">
-          <span class="ms-chip" [class.free]="v.is_free" [class.paid]="!v.is_free">
-            <ion-icon [name]="v.is_free ? 'lock-open' : 'lock-closed'"></ion-icon>
-            {{ v.is_free ? 'Free' : '₹' + v.price }}
-          </span>
-          <span class="views">{{ v.views }} views</span>
+        <!-- Avg rating pill -->
+        <div class="avg-pill" *ngIf="reviewAggregate?.total > 0">
+          <ion-icon name="star"></ion-icon>
+          <span class="avg-num">{{ reviewAggregate.average }}</span>
+          <span class="avg-count">({{ reviewAggregate.total }})</span>
         </div>
       </div>
+      <div class="price-tag">₹{{ product.price | number }}</div>
+    </div>
+    <p class="product-desc" *ngIf="product.description">{{ product.description }}</p>
+    <p class="stock-info" [class.in-stock]="product.stock > 0" [class.out]="product.stock === 0">
+      <ion-icon [name]="product.stock > 0 ? 'checkmark-circle' : 'close-circle'"></ion-icon>
+      {{ product.stock > 0 ? product.stock + ' in stock' : 'Out of stock' }}
+    </p>
+  </div>
+
+  <!-- ── Qty + Buy buttons ── -->
+  <div class="buy-section">
+    <div class="qty-row">
+      <button class="qty-btn" (click)="changeQty(-1)" [disabled]="qty <= 1">−</button>
+      <span class="qty-val">{{ qty }}</span>
+      <button class="qty-btn" (click)="changeQty(1)" [disabled]="qty >= product.stock">+</button>
+    </div>
+    <ion-button
+      expand="block"
+      class="ms-btn-primary buy-btn"
+      [disabled]="product.stock === 0 || purchasing"
+      (click)="buyNow()">
+      <ion-icon name="flash" slot="start"></ion-icon>
+      BUY NOW
+    </ion-button>
+    <ion-button
+      expand="block"
+      fill="outline"
+      class="cart-btn"
+      [disabled]="product.stock === 0"
+      (click)="addToCart()">
+      <ion-icon name="cart-outline" slot="start"></ion-icon>
+      ADD TO CART
+    </ion-button>
+  </div>
+
+  <!-- ── Specifications ── -->
+  <div class="section-block" *ngIf="hasSpecs()">
+    <h2 class="section-heading">
+      <ion-icon name="list-outline"></ion-icon> Specifications
+    </h2>
+    <div class="specs-table">
+      <div class="spec-row" *ngFor="let spec of getSpecs()">
+        <span class="spec-key">{{ spec.key }}</span>
+        <span class="spec-val">{{ spec.value }}</span>
+      </div>
     </div>
   </div>
 
-  <!-- PARTS TAB -->
-  <div *ngIf="activeTab === 'parts'" class="tab-content">
-    <div *ngIf="parts.length === 0 && !loadingParts" class="empty-state">
-      <ion-icon name="hardware-chip-outline"></ion-icon>
-      <h3>No parts listed</h3>
-      <p>Parts catalogue coming soon</p>
+  <!-- ── Spare Parts ── -->
+  <div class="section-block" *ngIf="parts.length > 0 || loadingParts">
+    <h2 class="section-heading">
+      <ion-icon name="hardware-chip-outline"></ion-icon> Compatible Spare Parts
+    </h2>
+
+    <div class="loading-row" *ngIf="loadingParts">
+      <ion-skeleton-text animated class="skel-part" *ngFor="let i of [1,2,3]"></ion-skeleton-text>
     </div>
-    <div class="parts-grid">
-      <div class="part-card" *ngFor="let p of parts" (click)="openPart(p)">
-        <img [src]="p.thumbnail ? apiBase + p.thumbnail : 'assets/part-placeholder.png'" alt="">
-        <div class="part-info">
+
+    <div class="parts-scroll" *ngIf="!loadingParts">
+      <div class="part-card" *ngFor="let p of parts">
+        <img [src]="p.thumbnail ? apiBase + p.thumbnail : 'assets/part-placeholder.png'" [alt]="p.name">
+        <div class="part-body">
           <h4>{{ p.name }}</h4>
-          <p class="part-number" *ngIf="p.part_number">{{ p.part_number }}</p>
+          <p class="part-num" *ngIf="p.part_number">Part# {{ p.part_number }}</p>
           <div class="part-footer">
-            <span class="price">₹{{ p.price | number }}</span>
-            <ion-button size="small" class="ms-btn-primary" (click)="addPartToCart($event, p)">Add</ion-button>
+            <span class="part-price">₹{{ p.price | number }}</span>
+            <ion-button
+              size="small"
+              class="ms-btn-primary"
+              [disabled]="p.stock === 0"
+              (click)="addPartToCart($event, p)">
+              {{ p.stock === 0 ? 'Out of stock' : 'Add' }}
+            </ion-button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- BUY TAB -->
-  <div *ngIf="activeTab === 'buy'" class="tab-content buy-tab">
-    <div class="buy-card">
-      <img [src]="product.thumbnail ? apiBase + product.thumbnail : 'assets/machine-placeholder.png'" [alt]="product.name">
-      <div class="buy-details">
-        <h2>{{ product.name }}</h2>
-        <p class="buy-price">₹{{ product.price | number }}</p>
-        <p class="stock-info" [class.in-stock]="product.stock > 0" [class.out]="product.stock === 0">
-          <ion-icon [name]="product.stock > 0 ? 'checkmark-circle' : 'close-circle'"></ion-icon>
-          {{ product.stock > 0 ? product.stock + ' in stock' : 'Out of stock' }}
-        </p>
-        <p class="buy-desc">{{ product.description }}</p>
+  <!-- ── Reviews ── -->
+  <div class="section-block">
+    <div class="reviews-header">
+      <h2 class="section-heading">
+        <ion-icon name="star-outline"></ion-icon> Reviews & Ratings
+      </h2>
+      <ion-button fill="clear" size="small" class="write-btn" (click)="openReviewForm()">
+        {{ myReview ? 'Edit Review' : 'Write a Review' }}
+      </ion-button>
+    </div>
 
-        <div class="specs" *ngIf="product.specifications && hasSpecs()">
-          <h3>Specifications</h3>
-          <div class="spec-row" *ngFor="let spec of getSpecs()">
-            <span class="spec-key">{{ spec.key }}</span>
-            <span class="spec-val">{{ spec.value }}</span>
-          </div>
+    <!-- Aggregate rating bar -->
+    <div class="rating-aggregate" *ngIf="reviewAggregate?.total > 0">
+      <div class="agg-left">
+        <span class="big-avg">{{ reviewAggregate.average }}</span>
+        <div class="star-row">
+          <ion-icon
+            *ngFor="let filled of starsArray(reviewAggregate.average)"
+            [name]="filled ? 'star' : 'star-outline'"
+            class="star-icon filled">
+          </ion-icon>
         </div>
-
-        <div class="qty-row">
-          <div class="qty-control">
-            <button (click)="qty = qty > 1 ? qty - 1 : 1">-</button>
-<span>{{ qty }}</span>
-<button (click)="qty = qty + 1">+</button>
+        <span class="agg-total">{{ reviewAggregate.total }} reviews</span>
+      </div>
+      <div class="agg-bars">
+        <div class="bar-row" *ngFor="let row of [
+          { label: '5', count: reviewAggregate.five },
+          { label: '4', count: reviewAggregate.four },
+          { label: '3', count: reviewAggregate.three },
+          { label: '2', count: reviewAggregate.two },
+          { label: '1', count: reviewAggregate.one }
+        ]">
+          <span class="bar-label">{{ row.label }}</span>
+          <div class="bar-track">
+            <div class="bar-fill" [style.width]="ratingBarWidth(row.count)"></div>
           </div>
+          <span class="bar-count">{{ row.count }}</span>
         </div>
+      </div>
+    </div>
 
-        <ion-button expand="block" class="ms-btn-primary" [disabled]="product.stock === 0" (click)="buyNow()">
-          <ion-icon name="cart" slot="start"></ion-icon>
-          Buy Now
-        </ion-button>
-        <ion-button expand="block" fill="outline" style="margin-top:10px" (click)="addToCart()">
-          Add to Cart
+    <!-- Empty reviews -->
+    <div class="no-reviews" *ngIf="!loadingReviews && reviews.length === 0">
+      <ion-icon name="chatbubble-outline"></ion-icon>
+      <p>No reviews yet. Be the first!</p>
+    </div>
+
+    <!-- Review form (inline) -->
+    <div class="review-form" *ngIf="showReviewForm">
+      <h3>{{ myReview ? 'Update your review' : 'Your review' }}</h3>
+
+      <!-- Star picker -->
+      <div class="star-picker">
+        <ion-icon
+          *ngFor="let i of [1,2,3,4,5]"
+          [name]="(hoverRating || reviewRating) >= i ? 'star' : 'star-outline'"
+          class="pick-star"
+          [class.active]="(hoverRating || reviewRating) >= i"
+          (mouseenter)="setHover(i)"
+          (mouseleave)="clearHover()"
+          (click)="setRating(i)">
+        </ion-icon>
+      </div>
+
+      <div class="form-group">
+        <label>Title <span class="optional">(optional)</span></label>
+        <input
+          type="text"
+          [(ngModel)]="reviewTitle"
+          placeholder="Summarise your experience"
+          maxlength="200"
+          class="review-input">
+      </div>
+
+      <div class="form-group">
+        <label>Review <span class="optional">(optional)</span></label>
+        <textarea
+          [(ngModel)]="reviewBody"
+          placeholder="Tell others what you think..."
+          rows="4"
+          class="review-textarea">
+        </textarea>
+      </div>
+
+      <div class="form-actions">
+        <ion-button fill="outline" size="small" (click)="closeReviewForm()">Cancel</ion-button>
+        <ion-button
+          class="ms-btn-primary"
+          size="small"
+          [disabled]="reviewRating === 0 || submittingReview"
+          (click)="submitReview()">
+          {{ submittingReview ? 'Saving...' : myReview ? 'Update' : 'Submit' }}
         </ion-button>
       </div>
     </div>
-    <div style="height:20px;"></div>
+
+    <!-- Reviews list -->
+    <div class="review-list" *ngIf="!loadingReviews">
+      <div class="review-card" *ngFor="let r of reviews">
+        <div class="rc-header">
+          <div class="rc-avatar">
+            <img
+              *ngIf="r.profile_image"
+              [src]="apiBase + r.profile_image"
+              [alt]="r.full_name">
+            <div class="rc-avatar-initial" *ngIf="!r.profile_image">
+              {{ r.full_name?.charAt(0)?.toUpperCase() }}
+            </div>
+          </div>
+          <div class="rc-meta">
+            <span class="rc-name">{{ r.full_name }}</span>
+            <div class="rc-stars">
+              <ion-icon
+                *ngFor="let filled of starsArray(r.rating)"
+                [name]="filled ? 'star' : 'star-outline'"
+                class="star-icon">
+              </ion-icon>
+            </div>
+          </div>
+          <div class="rc-actions" *ngIf="myReview?.id === r.id">
+            <ion-button fill="clear" size="small" (click)="openReviewForm()">
+              <ion-icon name="pencil-outline"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" size="small" color="danger" (click)="confirmDeleteReview(r)">
+              <ion-icon name="trash-outline"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+        <h4 class="rc-title" *ngIf="r.title">{{ r.title }}</h4>
+        <p class="rc-body" *ngIf="r.body">{{ r.body }}</p>
+        <span class="rc-date">{{ r.created_at | date:'mediumDate' }}</span>
+      </div>
+    </div>
+
+    <ion-spinner *ngIf="loadingReviews" name="crescent" class="reviews-spinner"></ion-spinner>
   </div>
+
+  <div style="height: 40px;"></div>
 </ion-content>
-
-<div *ngIf="!product && !loading" class="empty-state" style="padding-top:100px">
-  <ion-icon name="alert-circle-outline"></ion-icon>
-  <h3>Product not found</h3>
-</div>
