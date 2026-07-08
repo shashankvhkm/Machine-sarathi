@@ -73,7 +73,7 @@
   <!-- PARTS -->
   <div *ngIf="activeTab === 'parts'">
     <div class="parts-grid" *ngIf="parts.length > 0">
-      <div class="part-card" *ngFor="let p of parts">
+      <div class="part-card" *ngFor="let p of parts" (click)="openPart(p)">
         <img [src]="p.thumbnail ? apiBase + p.thumbnail : 'assets/part-placeholder.png'" alt="">
         <div class="part-info">
           <h4>{{ p.name }}</h4>

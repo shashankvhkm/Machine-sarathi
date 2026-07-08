@@ -22,6 +22,7 @@ exports.getAll = async (req, res) => {
   }
 };
 
+// Used by both: the product page (machines) and the standalone part detail page
 exports.getByProduct = async (req, res) => {
   try {
     const result = await pool.query(
@@ -36,7 +37,12 @@ exports.getByProduct = async (req, res) => {
 
 exports.getOne = async (req, res) => {
   try {
-    const result = await pool.query('SELECT * FROM parts WHERE id = $1 AND is_active = true', [req.params.id]);
+    const result = await pool.query(
+      `SELECT pt.*, p.name as product_name FROM parts pt
+       LEFT JOIN products p ON pt.product_id = p.id
+       WHERE pt.id = $1 AND pt.is_active = true`,
+      [req.params.id]
+    );
     if (!result.rows[0]) return res.status(404).json({ success: false, message: 'Part not found' });
     res.json({ success: true, data: result.rows[0] });
   } catch (err) {
@@ -51,6 +57,10 @@ exports.create = async (req, res) => {
     const thumbnail = req.files?.thumbnail?.[0] ? `/uploads/images/${req.files.thumbnail[0].filename}` : null;
     const images = req.files?.images ? req.files.images.map(f => `/uploads/images/${f.filename}`) : [];
 
+    if (!product_id) {
+      return res.status(400).json({ success: false, message: 'Product is required for a part' });
+    }
+
     const result = await pool.query(
       `INSERT INTO parts (product_id, name, part_number, description, price, stock, thumbnail, images)
        VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *`,
@@ -64,12 +74,19 @@ exports.create = async (req, res) => {
 
 exports.update = async (req, res) => {
   try {
-    const { name, part_number, description, price, stock, is_active } = req.body;
+    const { product_id, name, part_number, description, price, stock, is_active } = req.body;
+
+    if (!product_id) {
+      return res.status(400).json({ success: false, message: 'Product is required for a part' });
+    }
+
     const result = await pool.query(
-      `UPDATE parts SET name=$1, part_number=$2, description=$3, price=$4, stock=$5, is_active=$6, updated_at=NOW()
-       WHERE id=$7 RETURNING *`,
-      [name, part_number, description, price, stock, is_active !== false, req.params.id]
+      `UPDATE parts SET product_id=$1, name=$2, part_number=$3, description=$4, price=$5, stock=$6, is_active=$7, updated_at=NOW()
+       WHERE id=$8 RETURNING *`,
+      [product_id, name, part_number, description, price, stock, is_active !== false && is_active !== 'false', req.params.id]
     );
+
+    if (!result.rows[0]) return res.status(404).json({ success: false, message: 'Part not found' });
     res.json({ success: true, data: result.rows[0] });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });

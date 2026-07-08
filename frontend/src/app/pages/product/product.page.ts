@@ -37,6 +37,8 @@ export class ProductPage implements OnInit {
   apiBase = environment.uploadsUrl;
   cartCount$ = this.cart.count$;
   private productId = '';
+  mode: 'TABS' | 'SHOP' = 'SHOP';
+  activeTab: 'repair' | 'parts' | 'buy' = 'repair';
   private currentUser: any = null;
 
   constructor(
@@ -52,14 +54,30 @@ export class ProductPage implements OnInit {
 
   ngOnInit() {
     this.productId = this.route.snapshot.paramMap.get('id') || '';
+    this.mode = (this.route.snapshot.queryParamMap.get('mode') as any) || 'SHOP';
     this.currentUser = this.auth.getStoredUser();
     this.auth.user$.subscribe(u => (this.currentUser = u));
     this.loadProduct();
     this.loadParts();
-    this.loadReviews();
+    if (this.mode === 'SHOP') {
+      this.loadReviews();
+    } else {
+      this.loadVideos();
+    }
   }
 
   // ── Data loading ────────────────────────────────────────────────────────────
+
+  videos: any[] = [];
+  loadingVideos = false;
+
+  loadVideos() {
+    this.loadingVideos = true;
+    this.api.getVideosByProduct(this.productId).subscribe({
+      next: (r: any) => { this.videos = r.data; this.loadingVideos = false; },
+      error: () => (this.loadingVideos = false),
+    });
+  }
 
   loadProduct() {
     this.loading = true;
@@ -109,6 +127,14 @@ export class ProductPage implements OnInit {
   }
 
   // ── Cart / Buy ───────────────────────────────────────────────────────────────
+
+  openPart(p: any) {
+    this.router.navigate(['/app/part', p.id]);
+  }
+
+  openVideo(v: any) {
+    this.router.navigate(['/app/repair'], { queryParams: { videoId: v.id, productId: this.productId } });
+  }
 
   addToCart() {
     if (!this.product) return;
@@ -230,15 +256,31 @@ export class ProductPage implements OnInit {
 
   // ── Helpers ─────────────────────────────────────────────────────────────────
 
+  formatDuration(s: number): string {
+    const m = Math.floor(s / 60);
+    const sec = s % 60;
+    return `${m}:${sec.toString().padStart(2, '0')}`;
+  }
+
   private async showToast(message: string, color: string) {
     const t = await this.toast.create({ message, duration: 2000, color, position: 'top' });
     t.present();
   }
 
   doRefresh(event: any) {
-    Promise.all([this.loadProductAsync(), this.loadPartsAsync(), this.loadReviewsAsync()]).then(
-      () => event.target.complete(),
-    );
+    const tasks = [this.loadProductAsync()];
+    if (this.mode === 'SHOP') {
+      tasks.push(this.loadPartsAsync(), this.loadReviewsAsync());
+    } else {
+      tasks.push(this.loadVideosAsync(), this.loadPartsAsync());
+    }
+    Promise.all(tasks).then(() => event.target.complete());
+  }
+
+  private loadVideosAsync(): Promise<void> {
+    return new Promise(res => {
+      this.api.getVideosByProduct(this.productId).subscribe({ next: (r: any) => { this.videos = r.data; res(); }, error: () => res() });
+    });
   }
 
   private loadProductAsync(): Promise<void> {

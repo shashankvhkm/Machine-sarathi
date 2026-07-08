@@ -16,6 +16,7 @@ export class AppComponent implements OnInit {
     { path: '/products', label: 'Products', icon: '⚙️' },
     { path: '/videos', label: 'Repair Videos', icon: '🎬' },
     { path: '/parts', label: 'Parts', icon: '🔩' },
+    { path: '/reviews', label: 'Reviews', icon: '⭐' },
     { path: '/orders', label: 'Orders', icon: '📦' },
     { path: '/users', label: 'Users', icon: '👥' },
     { path: '/chat', label: 'Customer Chat', icon: '💬', badge: 0 },

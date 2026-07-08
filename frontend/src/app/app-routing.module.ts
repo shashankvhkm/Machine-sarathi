@@ -16,6 +16,7 @@ const routes: Routes = [
       { path: '', loadChildren: () => import('./pages/tabs/tabs.module').then(m => m.TabsPageModule) },
       { path: 'product/:id', loadChildren: () => import('./pages/product/product.module').then(m => m.ProductPageModule) },
       { path: 'parts/:productId', loadChildren: () => import('./pages/parts/parts.module').then(m => m.PartsPageModule) },
+      { path: 'part/:id', loadChildren: () => import('./pages/part-detail/part-detail.module').then(m => m.PartDetailPageModule) },
       { path: 'cart', loadChildren: () => import('./pages/cart/cart.module').then(m => m.CartPageModule) },
       { path: 'orders', loadChildren: () => import('./pages/orders/orders.module').then(m => m.OrdersPageModule) },
       { path: 'chat', loadChildren: () => import('./pages/chat/chat.module').then(m => m.ChatPageModule) },

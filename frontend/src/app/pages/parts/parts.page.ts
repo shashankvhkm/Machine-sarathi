@@ -14,7 +14,9 @@ export class PartsPage implements OnInit {
     const id = this.route.snapshot.paramMap.get('productId');
     if (id) { this.loading = true; this.api.getPartsByProduct(id).subscribe({ next: (r: any) => { this.parts = r.data; this.loading = false; }, error: () => this.loading = false }); }
   }
-  openPart(p: any) {}
+  openPart(p: any) {
+    this.router.navigate(['/app/part', p.id]);
+  }
   async addToCart(e: Event, p: any) {
     e.stopPropagation();
     this.cart.addItem({ item_type: 'part', item_id: p.id, name: p.name, price: p.price, thumbnail: p.thumbnail, stock: p.stock }, 1);

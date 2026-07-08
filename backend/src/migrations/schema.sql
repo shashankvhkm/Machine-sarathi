@@ -260,3 +260,19 @@ CREATE TABLE IF NOT EXISTS product_reviews (
 
 CREATE INDEX IF NOT EXISTS idx_reviews_product ON product_reviews(product_id);
 CREATE INDEX IF NOT EXISTS idx_reviews_user    ON product_reviews(user_id);
+
+-- Spare part reviews (mirrors product_reviews)
+CREATE TABLE IF NOT EXISTS part_reviews (
+  id           UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  part_id      UUID REFERENCES parts(id) ON DELETE CASCADE,
+  user_id      UUID REFERENCES users(id) ON DELETE CASCADE,
+  rating       SMALLINT NOT NULL CHECK (rating BETWEEN 1 AND 5),
+  title        VARCHAR(200),
+  body         TEXT,
+  created_at   TIMESTAMPTZ DEFAULT NOW(),
+  updated_at   TIMESTAMPTZ DEFAULT NOW(),
+  UNIQUE(part_id, user_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_part_reviews_part ON part_reviews(part_id);
+CREATE INDEX IF NOT EXISTS idx_part_reviews_user ON part_reviews(user_id);

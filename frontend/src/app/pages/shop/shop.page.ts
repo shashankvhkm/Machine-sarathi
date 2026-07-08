@@ -74,7 +74,11 @@ export class ShopPage implements OnInit {
   }
 
   openProduct(p: any) {
-    this.router.navigate(['/app/product', p.id]);
+    this.router.navigate(['/app/product', p.id], { queryParams: { mode: 'SHOP' } });
+  }
+
+  openPart(p: any) {
+    this.router.navigate(['/app/part', p.id]);
   }
 
   async addProductToCart(e: Event, p: any) {

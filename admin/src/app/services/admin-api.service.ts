@@ -25,10 +25,18 @@ export class AdminApiService {
   deleteVideo(id: string) { return this.http.delete(`${this.base}/videos/${id}`); }
 
   // Parts
+  getAllParts(params?: any) { return this.http.get(`${this.base}/parts`, { params }); }
   getPartsByProduct(pid: string) { return this.http.get(`${this.base}/parts/product/${pid}`); }
   createPart(fd: FormData) { return this.http.post(`${this.base}/parts`, fd); }
   updatePart(id: string, data: any) { return this.http.put(`${this.base}/parts/${id}`, data); }
   deletePart(id: string) { return this.http.delete(`${this.base}/parts/${id}`); }
+
+  // Reviews (moderation)
+  getProductReviews(productId: string) { return this.http.get(`${this.base}/reviews/product/${productId}`); }
+  deleteProductReviewAdmin(reviewId: string) { return this.http.delete(`${this.base}/reviews/admin/${reviewId}`); }
+
+  getPartReviews(partId: string) { return this.http.get(`${this.base}/part-reviews/part/${partId}`); }
+  deletePartReviewAdmin(reviewId: string) { return this.http.delete(`${this.base}/part-reviews/admin/${reviewId}`); }
 
   // Orders
   getOrders() { return this.http.get(`${this.base}/admin/orders`); }

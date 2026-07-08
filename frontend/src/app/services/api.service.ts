@@ -34,6 +34,17 @@ export class ApiService {
   getPartsByProduct(productId: string){ return this.http.get(`${this.base}/parts/product/${productId}`); }
   getPart(id: string)                 { return this.http.get(`${this.base}/parts/${id}`); }
 
+  // ── Part Reviews ────────────────────────────────────────────────────────────
+  getPartReviews(partId: string, page = 1) {
+    return this.http.get(`${this.base}/part-reviews/part/${partId}`, { params: { page } });
+  }
+  submitPartReview(partId: string, data: { rating: number; title?: string; body?: string }) {
+    return this.http.post(`${this.base}/part-reviews/part/${partId}`, data);
+  }
+  deletePartReview(reviewId: string) {
+    return this.http.delete(`${this.base}/part-reviews/${reviewId}`);
+  }
+
   // ── Reviews ─────────────────────────────────────────────────────────────────
   getReviews(productId: string, page = 1) {
     return this.http.get(`${this.base}/reviews/product/${productId}`, { params: { page } });

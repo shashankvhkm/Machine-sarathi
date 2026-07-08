@@ -17,6 +17,7 @@ const adminRoutes        = require('./routes/admin');
 const paymentRoutes      = require('./routes/payments');
 const addressRoutes      = require('./routes/addresses');
 const reviewRoutes       = require('./routes/reviews');
+const partReviewRoutes   = require('./routes/partReviews');
 
 const { setupSocketIO } = require('./utils/socket');
 
@@ -72,6 +73,7 @@ app.use('/api/admin',         adminRoutes);
 app.use('/api/payments',      paymentRoutes);
 app.use('/api/addresses',     addressRoutes);
 app.use('/api/reviews',       reviewRoutes);
+app.use('/api/part-reviews',  partReviewRoutes);
 
 app.get('/api/health', (req, res) => res.json({ status: 'OK', timestamp: new Date() }));
 

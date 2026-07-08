@@ -22,18 +22,8 @@
     <ion-refresher-content></ion-refresher-content>
   </ion-refresher>
 
-  <!-- Categories -->
-  <div class="categories-scroll" *ngIf="categories.length > 0">
-    <div class="category-chip" [class.active]="selectedCategory === null" (click)="selectCategory(null)">
-      <ion-icon name="apps-outline"></ion-icon> All
-    </div>
-    <div class="category-chip" *ngFor="let c of categories" [class.active]="selectedCategory === c.slug" (click)="selectCategory(c.slug)">
-      <ion-icon name="construct-outline"></ion-icon> {{ c.name }}
-    </div>
-  </div>
-
   <!-- Featured banner -->
-  <div class="featured-banner" *ngIf="!searchTerm && !selectedCategory">
+  <div class="featured-banner" *ngIf="!searchTerm">
     <div class="banner-content">
       <span class="banner-tag">Expert Repair Guides</span>
       <h2>Fix Any Machine<br>With Confidence</h2>
@@ -45,15 +35,12 @@
   </div>
 
   <!-- Product grid -->
-  <h2 class="ms-section-title">{{ searchTerm ? 'Search Results' : selectedCategory ? 'Machines' : 'All Machines' }}</h2>
+  <h2 class="ms-section-title">{{ searchTerm ? 'Search Results' : 'All Machines' }}</h2>
 
   <div class="product-grid" *ngIf="products.length > 0">
     <div class="ms-product-card" *ngFor="let p of products" (click)="openProduct(p)">
       <div class="img-wrap">
         <img [src]="p.thumbnail ? apiBase + p.thumbnail : 'assets/machine-placeholder.png'" [alt]="p.name">
-        <div class="favourite-btn" (click)="toggleFav($event, p)">
-          <ion-icon [name]="p.isFav ? 'heart' : 'heart-outline'" [style.color]="p.isFav ? '#F44336' : 'white'"></ion-icon>
-        </div>
       </div>
       <div class="card-content">
         <h3>{{ p.name }}</h3>
@@ -72,7 +59,7 @@
   <div class="empty-state" *ngIf="products.length === 0 && !loading">
     <ion-icon name="search-outline"></ion-icon>
     <h3>No machines found</h3>
-    <p>Try a different search or category</p>
+    <p>Try a different search</p>
   </div>
 
   <div class="loading-grid" *ngIf="loading">

@@ -1,0 +1,454 @@
+// ── Hero images ──────────────────────────────────────────────────────────────
+.product-images {
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  background: var(--ms-bg-card);
+  swiper-container { height: 100%; }
+  img { width: 100%; height: 280px; object-fit: cover; display: block; }
+  .img-placeholder {
+    height: 280px;
+    display: flex; align-items: center; justify-content: center;
+    ion-icon { font-size: 80px; color: var(--ms-border); }
+  }
+}
+
+// ── Product summary ──────────────────────────────────────────────────────────
+.product-summary {
+  padding: 16px 20px 0;
+
+  .summary-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .summary-left {
+    flex: 1;
+    .category-badge {
+      background: rgba(33,150,243,0.15);
+      color: var(--ms-primary);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0 0 6px;
+      line-height: 1.3;
+    }
+    .avg-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255,193,7,0.12);
+      border-radius: 20px;
+      padding: 3px 10px;
+      ion-icon { color: #FFC107; font-size: 14px; }
+      .avg-num  { font-size: 13px; font-weight: 700; color: #FFC107; }
+      .avg-count { font-size: 12px; color: var(--ms-text-secondary); }
+    }
+  }
+
+  .price-tag {
+    background: var(--ms-gradient);
+    color: white;
+    font-size: 18px;
+    font-weight: 800;
+    padding: 8px 16px;
+    border-radius: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    align-self: flex-start;
+  }
+
+  .product-desc {
+    color: var(--ms-text-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 8px 0 10px;
+  }
+
+  .stock-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    ion-icon { font-size: 15px; }
+    &.in-stock { color: var(--ms-success); }
+    &.out      { color: var(--ms-danger); }
+  }
+}
+
+// ── Buy section ──────────────────────────────────────────────────────────────
+.buy-section {
+  padding: 16px 20px 8px;
+
+  .qty-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 14px;
+    .qty-btn {
+      width: 42px; height: 42px;
+      background: var(--ms-bg-card);
+      border: 1px solid var(--ms-border);
+      color: var(--ms-text);
+      font-size: 22px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      &:disabled { opacity: 0.35; cursor: not-allowed; }
+      &:active:not(:disabled) { background: var(--ms-border); }
+    }
+    .qty-val {
+      min-width: 52px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 700;
+    }
+  }
+
+  .buy-btn {
+    --border-radius: 12px;
+    height: 52px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+
+  .cart-btn {
+    --border-radius: 12px;
+    --border-color: var(--ms-primary);
+    --color: var(--ms-primary);
+    height: 48px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+}
+
+// ── Section blocks ───────────────────────────────────────────────────────────
+.section-block {
+  margin: 12px 0 0;
+  padding: 16px 20px;
+  border-top: 1px solid var(--ms-border);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 14px;
+  ion-icon { font-size: 18px; color: var(--ms-primary); }
+}
+
+// ── Specifications ───────────────────────────────────────────────────────────
+.specs-table {
+  background: var(--ms-bg-card);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--ms-border);
+
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--ms-border);
+    gap: 12px;
+    &:last-child { border-bottom: none; }
+    .spec-key {
+      color: var(--ms-text-secondary);
+      font-size: 13px;
+      flex: 1;
+    }
+    .spec-val {
+      font-size: 13px;
+      font-weight: 600;
+      text-align: right;
+      flex: 1;
+    }
+  }
+}
+
+// ── Spare parts ──────────────────────────────────────────────────────────────
+.loading-row {
+  display: flex;
+  gap: 10px;
+  .skel-part {
+    width: 140px;
+    height: 180px;
+    border-radius: 12px;
+    flex-shrink: 0;
+  }
+}
+
+.parts-scroll {
+  display: flex;
+  overflow-x: auto;
+  gap: 12px;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+
+  .part-card {
+    min-width: 140px;
+    max-width: 140px;
+    background: var(--ms-bg-card);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--ms-border);
+    flex-shrink: 0;
+
+    img {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+      background: var(--ms-bg-elevated);
+      display: block;
+    }
+
+    .part-body {
+      padding: 10px;
+      h4 {
+        font-size: 12px;
+        font-weight: 600;
+        margin: 0 0 2px;
+        line-height: 1.3;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .part-num { color: var(--ms-text-muted); font-size: 10px; margin: 0 0 6px; }
+      .part-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px;
+        .part-price { color: var(--ms-primary); font-weight: 700; font-size: 12px; }
+        ion-button { height: 26px; font-size: 11px; --border-radius: 6px; }
+      }
+    }
+  }
+}
+
+// ── Reviews ──────────────────────────────────────────────────────────────────
+.reviews-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  .section-heading { margin-bottom: 0; }
+  .write-btn { --color: var(--ms-primary); font-size: 13px; font-weight: 600; }
+}
+
+.rating-aggregate {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background: var(--ms-bg-card);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid var(--ms-border);
+
+  .agg-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 70px;
+    .big-avg { font-size: 36px; font-weight: 800; line-height: 1; color: #FFC107; }
+    .star-row { display: flex; gap: 2px; }
+    .agg-total { font-size: 11px; color: var(--ms-text-secondary); text-align: center; }
+  }
+
+  .agg-bars {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      .bar-label { font-size: 11px; color: var(--ms-text-secondary); width: 10px; text-align: right; }
+      .bar-track {
+        flex: 1;
+        height: 6px;
+        background: var(--ms-border);
+        border-radius: 4px;
+        overflow: hidden;
+        .bar-fill { height: 100%; background: #FFC107; border-radius: 4px; transition: width 0.4s ease; }
+      }
+      .bar-count { font-size: 11px; color: var(--ms-text-secondary); width: 16px; text-align: right; }
+    }
+  }
+}
+
+.star-icon {
+  color: #FFC107;
+  font-size: 14px;
+  &:not(.filled) { color: var(--ms-border); }
+}
+
+.no-reviews {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 0;
+  gap: 8px;
+  color: var(--ms-text-secondary);
+  ion-icon { font-size: 40px; opacity: 0.4; }
+  p { font-size: 14px; margin: 0; }
+}
+
+// ── Review form ──────────────────────────────────────────────────────────────
+.review-form {
+  background: var(--ms-bg-card);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid var(--ms-border);
+
+  h3 { font-size: 15px; font-weight: 700; margin: 0 0 14px; }
+
+  .star-picker {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    .pick-star {
+      font-size: 32px;
+      color: var(--ms-border);
+      cursor: pointer;
+      transition: color 0.15s, transform 0.1s;
+      &.active { color: #FFC107; }
+      &:active { transform: scale(0.9); }
+    }
+  }
+
+  .form-group {
+    margin-bottom: 12px;
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ms-text-secondary);
+      margin-bottom: 6px;
+      .optional { font-weight: 400; opacity: 0.6; }
+    }
+  }
+
+  .review-input,
+  .review-textarea {
+    width: 100%;
+    background: var(--ms-bg-elevated);
+    border: 1px solid var(--ms-border);
+    border-radius: 10px;
+    color: var(--ms-text);
+    font-size: 14px;
+    padding: 10px 14px;
+    outline: none;
+    font-family: inherit;
+    resize: none;
+    &:focus { border-color: var(--ms-primary); }
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 4px;
+  }
+}
+
+// ── Review list ──────────────────────────────────────────────────────────────
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.review-card {
+  background: var(--ms-bg-card);
+  border-radius: 14px;
+  padding: 14px;
+  border: 1px solid var(--ms-border);
+
+  .rc-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .rc-avatar {
+    width: 38px; height: 38px; flex-shrink: 0;
+    img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .rc-avatar-initial {
+      width: 38px; height: 38px;
+      background: var(--ms-gradient);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 700; color: white;
+    }
+  }
+
+  .rc-meta {
+    flex: 1;
+    .rc-name { font-size: 13px; font-weight: 600; display: block; margin-bottom: 3px; }
+    .rc-stars { display: flex; gap: 2px; }
+  }
+
+  .rc-actions {
+    display: flex;
+    gap: 2px;
+    ion-button { --padding-start: 6px; --padding-end: 6px; }
+  }
+
+  .rc-title { font-size: 14px; font-weight: 700; margin: 0 0 4px; }
+  .rc-body  { font-size: 13px; color: var(--ms-text-secondary); margin: 0 0 8px; line-height: 1.6; }
+  .rc-date  { font-size: 11px; color: var(--ms-text-muted); }
+}
+
+.reviews-spinner {
+  display: block;
+  margin: 20px auto;
+  color: var(--ms-primary);
+}
+
+// ── Skeleton loading ─────────────────────────────────────────────────────────
+.skel-hero  { height: 280px; width: 100%; border-radius: 0; }
+.skel-body  { padding: 20px; }
+.skel-title { height: 28px; border-radius: 8px; margin-bottom: 12px; }
+.skel-line  { height: 16px; border-radius: 6px; margin-bottom: 8px; &.short { width: 60%; } }
+
+// ── Cart badge ───────────────────────────────────────────────────────────────
+.cart-badge {
+  position: absolute;
+  top: 2px; right: 2px;
+  font-size: 10px;
+  --background: var(--ms-danger);
+  --color: white;
+  border-radius: 10px;
+  padding: 2px 5px;
+  min-width: 16px;
+}
+
+// ── Part-specific ──────────────────────────────────────────────────────────
+.summary-left .part-num {
+  font-size: 12px;
+  color: var(--ms-text-muted);
+  margin: 0 0 6px;
+}
