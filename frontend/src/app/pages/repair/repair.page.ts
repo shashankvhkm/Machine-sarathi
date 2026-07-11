@@ -1,12 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastController } from '@ionic/angular';
 import { ApiService } from '../../services/api.service';
 import { PaymentService } from '../../services/payment.service';
+import { FabService } from '../../services/fab.service';
 import { environment } from '../../../environments/environment';
 
 @Component({ selector: 'app-repair', templateUrl: './repair.page.html', styleUrls: ['./repair.page.scss'] })
-export class RepairPage implements OnInit {
+export class RepairPage implements OnInit, OnDestroy {
   videoId: string | null = null;
   video: any = null;
   videoSrc: string | null = null;
@@ -25,6 +26,7 @@ export class RepairPage implements OnInit {
     private router: Router,
     private api: ApiService,
     private payment: PaymentService,
+    private fab: FabService,
     private toast: ToastController
   ) {}
 
@@ -36,18 +38,34 @@ export class RepairPage implements OnInit {
     });
   }
 
+  ngOnDestroy() {
+    // Always restore the FAB when leaving this page
+    this.fab.show();
+  }
+
+  // ── FAB hide/show tied to video playback ─────────────────
+  onVideoPlay() { this.fab.hide(); }
+  onVideoStop() { this.fab.show(); }
+
+  // ── Video loading ─────────────────────────────────────────
   loadAllVideos() {
     this.loading = true;
     this.api.getProducts({}).subscribe({
       next: (r: any) => {
-        const products = r.data;
+        const products = r.data || [];
         if (!products.length) { this.loading = false; return; }
+        // Load videos from the first product as a seed list;
+        // a real "all videos" endpoint would be cleaner but this works for now.
         this.api.getVideosByProduct(products[0].id).subscribe({
-          next: (vr: any) => { this.allVideos = vr.data.map((v: any) => ({ ...v, product_name: products[0].name })); this.filteredVideos = [...this.allVideos]; this.loading = false; },
-          error: () => this.loading = false
+          next: (vr: any) => {
+            this.allVideos = (vr.data || []).map((v: any) => ({ ...v, product_name: products[0].name }));
+            this.filteredVideos = [...this.allVideos];
+            this.loading = false;
+          },
+          error: () => { this.loading = false; }
         });
       },
-      error: () => this.loading = false
+      error: () => { this.loading = false; }
     });
   }
 
@@ -59,18 +77,19 @@ export class RepairPage implements OnInit {
     this.api.getVideo(id).subscribe({
       next: (r: any) => {
         this.video = r.data;
-        // Videos are only ever played through the authenticated, short-lived
-        // streamToken — there is no raw file URL given to the client at all.
         if (this.video.canWatch && this.video.streamToken) {
           this.videoSrc = `${this.apiUrl}/videos/${id}/stream?token=${this.video.streamToken}`;
         }
       }
     });
 
-    this.api.getRelatedVideos(id).subscribe({ next: (r: any) => this.relatedVideos = r.data });
+    this.api.getRelatedVideos(id).subscribe({
+      next: (r: any) => { this.relatedVideos = r.data || []; }
+    });
   }
 
   selectVideo(v: any) {
+    this.fab.show(); // restore FAB before navigating to new video
     this.router.navigate([], { queryParams: { videoId: v.id }, queryParamsHandling: 'merge' });
   }
 
@@ -78,20 +97,21 @@ export class RepairPage implements OnInit {
     this.router.navigate(['/app/subscription']);
   }
 
+  // ── Purchase individual video ─────────────────────────────
   async purchaseVideo() {
     if (!this.video || this.purchasing) return;
     this.purchasing = true;
     try {
-      const payment = await this.payment.pay(this.video.price, `Unlock: ${this.video.title}`);
+      const result = await this.payment.pay(this.video.price, `Unlock: ${this.video.title}`);
       this.api.purchaseVideo({
         video_id: this.videoId,
-        razorpay_order_id: payment.razorpay_order_id,
-        razorpay_payment_id: payment.razorpay_payment_id,
-        razorpay_signature: payment.razorpay_signature
+        razorpay_order_id: result.razorpay_order_id,
+        razorpay_payment_id: result.razorpay_payment_id,
+        razorpay_signature: result.razorpay_signature
       }).subscribe({
         next: async () => {
           this.purchasing = false;
-          const t = await this.toast.create({ message: 'Video unlocked!', duration: 2500, color: 'success', position: 'top' });
+          const t = await this.toast.create({ message: 'Video unlocked! 🎉', duration: 2500, color: 'success', position: 'top' });
           t.present();
           this.loadVideo(this.videoId!);
         },
@@ -110,6 +130,7 @@ export class RepairPage implements OnInit {
     }
   }
 
+  // ── Like / Dislike ────────────────────────────────────────
   react(type: 'like' | 'dislike') {
     if (!this.video || this.reacting) return;
     this.reacting = true;
@@ -120,20 +141,20 @@ export class RepairPage implements OnInit {
         this.video.myReaction = r.data.myReaction;
         this.reacting = false;
       },
-      error: () => this.reacting = false
+      error: () => { this.reacting = false; }
     });
   }
 
-  // No native share — this video belongs to a single account only.
-  blockContextMenu(e: Event) {
-    e.preventDefault();
-    return false;
-  }
+  blockContextMenu(e: Event) { e.preventDefault(); return false; }
 
   filterVideos() {
     const q = this.searchTerm.toLowerCase();
-    this.filteredVideos = q ? this.allVideos.filter(v => v.title.toLowerCase().includes(q)) : [...this.allVideos];
+    this.filteredVideos = q
+      ? this.allVideos.filter(v => v.title.toLowerCase().includes(q))
+      : [...this.allVideos];
   }
 
-  formatDur(s: number) { return `${Math.floor(s / 60)}:${(s % 60).toString().padStart(2, '0')}`; }
+  formatDur(s: number) {
+    return `${Math.floor(s / 60)}:${(s % 60).toString().padStart(2, '0')}`;
+  }
 }

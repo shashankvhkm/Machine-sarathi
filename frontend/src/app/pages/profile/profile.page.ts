@@ -3,37 +3,42 @@ import { AlertController, ToastController } from '@ionic/angular';
 import { ApiService } from '../../services/api.service';
 import { AuthService } from '../../services/auth.service';
 import { ThemeService } from '../../services/theme.service';
+import { VoiceWelcomeService } from '../../services/voice-welcome.service';
 import { environment } from '../../../environments/environment';
 
 @Component({ selector: 'app-profile', templateUrl: './profile.page.html', styleUrls: ['./profile.page.scss'] })
 export class ProfilePage implements OnInit {
   user: any = null;
-  subscription: any = null;
   apiBase = environment.uploadsUrl;
   themeMode$ = this.theme.mode$;
+  voiceEnabled = true;
 
   constructor(
-    private auth: AuthService,
-    private api: ApiService,
-    private alert: AlertController,
-    private toast: ToastController,
-    private theme: ThemeService
+    private auth: AuthService, private api: ApiService,
+    private alert: AlertController, private toast: ToastController,
+    private theme: ThemeService, private voice: VoiceWelcomeService
   ) {}
 
   ngOnInit() {
     this.auth.user$.subscribe(u => this.user = u);
     this.api.getMe().subscribe({ next: (r: any) => { this.user = r.data; this.auth.updateUser(r.data); } });
-    this.api.getMySubscription().subscribe({ next: (r: any) => this.subscription = r.data });
+    this.voiceEnabled = this.voice.isEnabled();
   }
 
-  toggleTheme() {
-    this.theme.toggle();
+  toggleTheme() { this.theme.toggle(); }
+
+  toggleVoice(event: any) {
+    this.voiceEnabled = event.detail.checked;
+    this.voice.setEnabled(this.voiceEnabled);
   }
 
   async confirmLogout() {
     const a = await this.alert.create({
-      header: 'Log Out', message: 'Are you sure you want to log out?', cssClass: 'dark-alert',
-      buttons: [{ text: 'Cancel', role: 'cancel' }, { text: 'Log Out', cssClass: 'danger', handler: () => this.auth.logout() }]
+      header: 'Log Out', message: 'Are you sure?', cssClass: 'dark-alert',
+      buttons: [
+        { text: 'Cancel', role: 'cancel' },
+        { text: 'Log Out', cssClass: 'danger', handler: () => this.auth.logout() }
+      ]
     });
     a.present();
   }
@@ -44,7 +49,6 @@ export class ProfilePage implements OnInit {
       inputs: [
         { name: 'full_name', type: 'text', value: this.user?.full_name, placeholder: 'Full Name' },
         { name: 'phone', type: 'tel', value: this.user?.phone, placeholder: 'Phone' },
-        { name: 'location', type: 'text', value: this.user?.location, placeholder: 'Location' }
       ],
       buttons: [
         { text: 'Cancel', role: 'cancel' },
@@ -52,7 +56,6 @@ export class ProfilePage implements OnInit {
           const fd = new FormData();
           fd.append('full_name', data.full_name);
           fd.append('phone', data.phone);
-          fd.append('location', data.location);
           this.api.updateProfile(fd).subscribe({ next: (r: any) => { this.user = r.data; this.auth.updateUser(r.data); } });
         }}
       ]
@@ -60,6 +63,6 @@ export class ProfilePage implements OnInit {
     a.present();
   }
 
-  changePhoto() { /* implement file picker */ }
+  changePhoto() {}
   openLanguage() {}
 }

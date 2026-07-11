@@ -16,10 +16,14 @@ export class AuthService {
     return localStorage.getItem(this.tokenKey);
   }
 
-  getStoredUser(): any {
-    const u = localStorage.getItem(this.userKey);
+ getStoredUser(): any {
+  try {
+    const u = localStorage.getItem('ms_user');
     return u ? JSON.parse(u) : null;
+  } catch {
+    return null;
   }
+}
 
   setSession(token: string, user: any) {
     localStorage.setItem(this.tokenKey, token);

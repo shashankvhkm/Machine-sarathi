@@ -1,9 +1,22 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { ThemeService } from './services/theme.service';
+import { FabService } from './services/fab.service';
 
-@Component({ selector: 'app-root', template: '<ion-app><ion-router-outlet></ion-router-outlet></ion-app>' })
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+})
 export class AppComponent {
-  // Injecting ThemeService here forces it to construct immediately at app boot,
-  // which applies the saved light/dark class before the first paint.
-  constructor(private theme: ThemeService) {}
+  fabVisible$ = this.fab.visible$;
+
+  constructor(
+    private theme: ThemeService,
+    private fab: FabService,
+    private router: Router
+  ) {}
+
+  openChat() {
+    this.router.navigate(['/app/chat']);
+  }
 }

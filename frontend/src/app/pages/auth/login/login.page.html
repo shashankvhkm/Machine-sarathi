@@ -1,60 +1,59 @@
-<ion-content [fullscreen]="true">
-  <div class="auth-container">
-    <div class="auth-header">
-      <div class="back-btn" routerLink="/splash">
-        <ion-icon name="arrow-back"></ion-icon>
+<ion-content [fullscreen]="true" class="auth-page">
+  <!-- Blue gradient header with logo -->
+  <div class="auth-header-gradient">
+    <div class="back-btn" (click)="goSignup()">
+      <ion-icon name="arrow-back"></ion-icon>
+    </div>
+    <div class="logo-wrap">
+      <div class="logo-icon-bg">
+        <svg width="46" height="46" viewBox="0 0 60 60" fill="none">
+          <rect x="2" y="22" width="38" height="30" rx="6" fill="white" opacity="0.92"/>
+          <rect x="22" y="8" width="24" height="16" rx="6" fill="white"/>
+          <rect x="40" y="22" width="4" height="22" rx="2" fill="#FFB800"/>
+          <polygon points="40,44 44,44 42,51" fill="#FFB800"/>
+          <ellipse cx="34" cy="12" rx="6" ry="5" fill="#FFB800"/>
+          <ellipse cx="34" cy="12" rx="3" ry="2.5" fill="white" opacity="0.5"/>
+          <rect x="0" y="50" width="48" height="8" rx="4" fill="white" opacity="0.75"/>
+        </svg>
       </div>
-      <div class="logo">
-        <ion-icon name="construct"></ion-icon>
-      </div>
-      <h1>Welcome Back</h1>
-      <p>Login to Machine Sarathi</p>
+      <div class="logo-name">Stitching Machine Sarathi</div>
+      <div class="logo-tagline">Aapki machine ka vishwaspaatra saathi</div>
+    </div>
+  </div>
+
+  <!-- White card body -->
+  <div class="auth-body">
+    <h2 class="auth-title">Welcome Back! 👋</h2>
+    <p class="auth-subtitle">Login to your account</p>
+
+    <div class="auth-error" *ngIf="errorMsg">
+      <ion-icon name="alert-circle"></ion-icon> {{ errorMsg }}
     </div>
 
-    <div class="auth-body">
-      <form (ngSubmit)="login()">
-        <div class="ms-input-group">
-          <label>Email Address</label>
-          <ion-input type="email" placeholder="your@email.com" [(ngModel)]="form.email" name="email" required></ion-input>
-        </div>
+    <label class="auth-field-label">Email Address</label>
+    <div class="input-wrap">
+      <ion-icon name="mail-outline" class="input-icon"></ion-icon>
+      <ion-input class="auth-input with-icon" [(ngModel)]="email" type="email" placeholder="you@example.com" autocomplete="email"></ion-input>
+    </div>
 
-        <div class="ms-input-group">
-          <div class="label-row">
-            <label>Password</label>
-            <span class="forgot-link" routerLink="/forgot-password">Forgot Password</span>
-          </div>
-          <ion-input [type]="showPassword ? 'text' : 'password'" placeholder="••••••••" [(ngModel)]="form.password" name="password" required>
-            <ion-button slot="end" fill="clear" (click)="showPassword = !showPassword">
-              <ion-icon [name]="showPassword ? 'eye-off' : 'eye'"></ion-icon>
-            </ion-button>
-          </ion-input>
-        </div>
+    <label class="auth-field-label">Password</label>
+    <div class="input-wrap">
+      <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+      <ion-input class="auth-input with-icon" [(ngModel)]="password" [type]="showPass ? 'text' : 'password'" placeholder="Enter your password"></ion-input>
+      <ion-icon [name]="showPass ? 'eye-off-outline' : 'eye-outline'" class="input-icon-right" (click)="showPass = !showPass"></ion-icon>
+    </div>
 
-        <div class="remember-row">
-          <ion-checkbox [(ngModel)]="rememberMe" name="remember"></ion-checkbox>
-          <span>Keep me signed in</span>
-        </div>
+    <div class="forgot-row">
+      <span (click)="goForgot()">Forgot Password?</span>
+    </div>
 
-        <div class="error-msg" *ngIf="error">
-          <ion-icon name="alert-circle"></ion-icon> {{ error }}
-        </div>
+    <ion-button expand="block" class="ms-btn-primary btn-animate" [disabled]="loading" (click)="login()" style="margin-top: 24px;">
+      <ion-icon name="log-in-outline" slot="start"></ion-icon>
+      LOGIN
+    </ion-button>
 
-        <ion-button expand="block" class="ms-btn-primary" type="submit" [disabled]="loading">
-          <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
-          <span *ngIf="!loading">Login</span>
-        </ion-button>
-
-        <div class="divider"><span>or sign in with</span></div>
-
-        <ion-button expand="block" fill="outline" class="google-btn" (click)="googleLogin()">
-          <img src="assets/google-icon.svg" width="20" style="margin-right:8px" alt="Google">
-          Sign in with Google
-        </ion-button>
-
-        <p class="auth-link">
-          Don't have an account? <span routerLink="/signup">Sign up here</span>
-        </p>
-      </form>
+    <div class="auth-link-text">
+      New to Stitching Machine Sarathi? <span (click)="goSignup()">Create Account</span>
     </div>
   </div>
 </ion-content>

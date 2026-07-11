@@ -1,51 +1,59 @@
-<ion-content [fullscreen]="true">
-  <div class="auth-container">
-    <div class="auth-header">
-      <div class="back-btn" routerLink="/login">
-        <ion-icon name="arrow-back"></ion-icon>
-      </div>
-      <h1>Create Account</h1>
-      <p>Join Machine Sarathi today</p>
+<ion-content [fullscreen]="true" class="auth-page">
+  <div class="auth-header-gradient">
+    <div class="back-btn" routerLink="/login">
+      <ion-icon name="arrow-back"></ion-icon>
     </div>
-    <div class="auth-body">
-      <form (ngSubmit)="signup()">
-        <div class="ms-input-group">
-          <label>Full Name</label>
-          <ion-input type="text" placeholder="Becca Ade" [(ngModel)]="form.full_name" name="full_name" required></ion-input>
-        </div>
-        <div class="ms-input-group">
-          <label>Email Address</label>
-          <ion-input type="email" placeholder="becca@gmail.com" [(ngModel)]="form.email" name="email" required></ion-input>
-        </div>
-        <div class="ms-input-group">
-          <label>Password</label>
-          <ion-input [type]="showPw ? 'text' : 'password'" placeholder="••••••••" [(ngModel)]="form.password" name="password" required>
-            <ion-button slot="end" fill="clear" (click)="showPw = !showPw">
-              <ion-icon [name]="showPw ? 'eye-off' : 'eye'"></ion-icon>
-            </ion-button>
-          </ion-input>
-        </div>
-        <div class="ms-input-group">
-          <label>Confirm Password</label>
-          <ion-input [type]="showPw2 ? 'text' : 'password'" placeholder="••••••••" [(ngModel)]="form.confirm_password" name="confirm_password" required>
-            <ion-button slot="end" fill="clear" (click)="showPw2 = !showPw2">
-              <ion-icon [name]="showPw2 ? 'eye-off' : 'eye'"></ion-icon>
-            </ion-button>
-          </ion-input>
-        </div>
-        <div class="terms-row">
-          <ion-checkbox [(ngModel)]="agreedToTerms" name="terms"></ion-checkbox>
-          <p>By creating an account, I accept <span>Terms of Use</span> and <span>Privacy Policy</span></p>
-        </div>
-        <div class="error-msg" *ngIf="error">
-          <ion-icon name="alert-circle"></ion-icon> {{ error }}
-        </div>
-        <ion-button expand="block" class="ms-btn-primary" type="submit" [disabled]="loading">
-          <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
-          <span *ngIf="!loading">Sign Up</span>
-        </ion-button>
-        <p class="auth-link">Already have an account? <span routerLink="/login">Login</span></p>
-      </form>
+    <div class="logo-wrap">
+      <div class="logo-icon-bg">
+        <svg width="46" height="46" viewBox="0 0 60 60" fill="none">
+          <rect x="2" y="22" width="38" height="30" rx="6" fill="white" opacity="0.92"/>
+          <rect x="22" y="8" width="24" height="16" rx="6" fill="white"/>
+          <rect x="40" y="22" width="4" height="22" rx="2" fill="#FFB800"/>
+          <polygon points="40,44 44,44 42,51" fill="#FFB800"/>
+          <ellipse cx="34" cy="12" rx="6" ry="5" fill="#FFB800"/>
+          <ellipse cx="34" cy="12" rx="3" ry="2.5" fill="white" opacity="0.5"/>
+          <rect x="0" y="50" width="48" height="8" rx="4" fill="white" opacity="0.75"/>
+        </svg>
+      </div>
+      <div class="logo-name">Stitching Machine Sarathi</div>
+      <div class="logo-tagline">Join thousands of tailors & mechanics</div>
+    </div>
+  </div>
+
+  <div class="auth-body">
+    <h2 class="auth-title">Create Account 🎉</h2>
+    <p class="auth-subtitle">It's free — get started in seconds</p>
+
+    <div class="auth-error" *ngIf="errorMsg">
+      <ion-icon name="alert-circle"></ion-icon> {{ errorMsg }}
+    </div>
+
+    <label class="auth-field-label">Full Name</label>
+    <div class="input-wrap">
+      <ion-icon name="person-outline" class="input-icon"></ion-icon>
+      <ion-input class="auth-input with-icon" [(ngModel)]="fullName" placeholder="Your full name"></ion-input>
+    </div>
+
+    <label class="auth-field-label">Email Address</label>
+    <div class="input-wrap">
+      <ion-icon name="mail-outline" class="input-icon"></ion-icon>
+      <ion-input class="auth-input with-icon" [(ngModel)]="email" type="email" placeholder="you@example.com"></ion-input>
+    </div>
+
+    <label class="auth-field-label">Password</label>
+    <div class="input-wrap">
+      <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+      <ion-input class="auth-input with-icon" [(ngModel)]="password" [type]="showPass ? 'text' : 'password'" placeholder="Minimum 8 characters"></ion-input>
+      <ion-icon [name]="showPass ? 'eye-off-outline' : 'eye-outline'" class="input-icon-right" (click)="showPass = !showPass"></ion-icon>
+    </div>
+
+    <ion-button expand="block" class="ms-btn-primary btn-animate" [disabled]="loading" (click)="register()" style="margin-top: 22px;">
+      <ion-icon name="person-add-outline" slot="start"></ion-icon>
+      CREATE ACCOUNT
+    </ion-button>
+
+    <div class="auth-link-text">
+      Already have an account? <span routerLink="/login">Login</span>
     </div>
   </div>
 </ion-content>

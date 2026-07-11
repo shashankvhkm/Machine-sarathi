@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { RouterModule } from '@angular/router';
 import { SignupPage } from './signup.page';
+
 @NgModule({
   imports: [CommonModule, FormsModule, IonicModule, RouterModule.forChild([{ path: '', component: SignupPage }])],
   declarations: [SignupPage]

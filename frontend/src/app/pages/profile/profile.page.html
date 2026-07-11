@@ -5,65 +5,78 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <!-- Profile Card -->
+  <!-- Profile card -->
   <div class="profile-card">
     <div class="avatar-wrap">
       <ion-avatar (click)="changePhoto()">
         <img [src]="user?.profile_image ? apiBase + user.profile_image : 'assets/avatar-placeholder.png'" alt="">
       </ion-avatar>
-      <div class="camera-btn" (click)="changePhoto()"><ion-icon name="camera"></ion-icon></div>
+      <div class="cam-btn" (click)="changePhoto()"><ion-icon name="camera"></ion-icon></div>
     </div>
-    <h2>{{ user?.full_name }}</h2>
-    <p class="email">{{ user?.email }}</p>
-    <div class="sub-badge" *ngIf="subscription">
-      <ion-icon name="star"></ion-icon> {{ subscription.plan_name }} — expires {{ subscription.expires_at | date:'mediumDate' }}
+    <div class="profile-info">
+      <h2>{{ user?.full_name || 'Loading...' }}</h2>
+      <p>{{ user?.email }}</p>
     </div>
-    <ion-button size="small" class="ms-btn-outline" (click)="editProfile()">Edit Profile</ion-button>
+    <ion-button size="small" class="ms-btn-outline edit-btn btn-animate" (click)="editProfile()">
+      <ion-icon name="create-outline" slot="start"></ion-icon> Edit
+    </ion-button>
   </div>
 
-  <!-- Stats row -->
-  <div class="stats-row">
-    <div class="stat"><span class="val">{{ user?.favourites_count || 0 }}</span><span class="lbl">Favourites</span></div>
-    <div class="stat"><span class="val">{{ user?.orders_count || 0 }}</span><span class="lbl">Orders</span></div>
-    <div class="stat" *ngIf="subscription"><ion-icon name="checkmark-circle" style="color:#4CAF50;font-size:22px"></ion-icon><span class="lbl">Subscribed</span></div>
-  </div>
-
-  <!-- Menu items -->
-  <div class="menu-list">
-    <div class="menu-item" routerLink="/app/orders">
-      <div class="mi-icon orders"><ion-icon name="bag"></ion-icon></div>
+  <!-- Menu -->
+  <div class="menu-section">
+    <div class="menu-item btn-animate" routerLink="/app/orders">
+      <div class="mi-icon" style="background: rgba(40,116,240,0.12)"><ion-icon name="bag-outline" style="color: #2874F0"></ion-icon></div>
       <span>My Orders</span>
       <ion-icon name="chevron-forward" class="arr"></ion-icon>
     </div>
-    <div class="menu-item" routerLink="/app/subscription">
-      <div class="mi-icon sub"><ion-icon name="star"></ion-icon></div>
-      <span>Subscription</span>
-      <ion-icon name="chevron-forward" class="arr"></ion-icon>
-    </div>
-    <div class="menu-item" (click)="openLanguage()">
-      <div class="mi-icon lang"><ion-icon name="globe"></ion-icon></div>
-      <span>Languages</span>
-      <ion-icon name="chevron-forward" class="arr"></ion-icon>
-    </div>
-    <div class="menu-item" routerLink="/app/addresses">
-      <div class="mi-icon loc"><ion-icon name="location"></ion-icon></div>
+    <div class="menu-item btn-animate" routerLink="/app/addresses">
+      <div class="mi-icon" style="background: rgba(38,165,65,0.12)"><ion-icon name="location-outline" style="color: #26A541"></ion-icon></div>
       <span>Saved Addresses</span>
       <ion-icon name="chevron-forward" class="arr"></ion-icon>
     </div>
-    <div class="menu-item" routerLink="/app/chat">
-      <div class="mi-icon chat"><ion-icon name="chatbubbles"></ion-icon></div>
-      <span>Chat with Support</span>
+    <div class="menu-item btn-animate" (click)="openLanguage()">
+      <div class="mi-icon" style="background: rgba(0,188,212,0.12)"><ion-icon name="globe-outline" style="color: #00BCD4"></ion-icon></div>
+      <span>Language</span>
       <ion-icon name="chevron-forward" class="arr"></ion-icon>
     </div>
+
+    <div class="divider-label">Preferences</div>
+
     <div class="menu-item no-arrow">
-      <div class="mi-icon theme"><ion-icon [name]="(themeMode$ | async) === 'dark' ? 'moon' : 'sunny'"></ion-icon></div>
-      <span>Dark Mode</span>
-      <ion-toggle [checked]="(themeMode$ | async) === 'dark'" (ionChange)="toggleTheme()"></ion-toggle>
+      <div class="mi-icon" style="background: rgba(255,184,0,0.12)"><ion-icon name="volume-high-outline" style="color: #FFB800"></ion-icon></div>
+      <div class="menu-item-content">
+        <span>Welcome Voice (Hindi)</span>
+        <small>Plays greeting on login</small>
+      </div>
+      <ion-toggle [checked]="voiceEnabled" (ionChange)="toggleVoice($event)" color="primary"></ion-toggle>
     </div>
-    <div class="menu-item logout" (click)="confirmLogout()">
-      <div class="mi-icon lo"><ion-icon name="log-out"></ion-icon></div>
-      <span>Log Out</span>
+
+    <div class="menu-item no-arrow">
+      <div class="mi-icon" style="background: rgba(100,100,100,0.12)"><ion-icon [name]="(themeMode$ | async) === 'dark' ? 'moon-outline' : 'sunny-outline'" style="color: #666"></ion-icon></div>
+      <span>Dark Mode</span>
+      <ion-toggle [checked]="(themeMode$ | async) === 'dark'" (ionChange)="toggleTheme()" color="primary"></ion-toggle>
+    </div>
+
+    <div class="divider-label">Account</div>
+
+    <div class="menu-item btn-animate logout" (click)="confirmLogout()">
+      <div class="mi-icon" style="background: rgba(255,59,48,0.12)"><ion-icon name="log-out-outline" style="color: #FF3B30"></ion-icon></div>
+      <span style="color: #FF3B30">Log Out</span>
       <ion-icon name="chevron-forward" class="arr"></ion-icon>
+    </div>
+  </div>
+
+  <!-- App branding footer -->
+  <div class="app-brand">
+    <svg width="28" height="28" viewBox="0 0 60 60" fill="none">
+      <rect x="2" y="22" width="38" height="30" rx="6" fill="#2874F0" opacity="0.8"/>
+      <rect x="22" y="8" width="24" height="16" rx="6" fill="#2874F0"/>
+      <rect x="40" y="22" width="4" height="22" rx="2" fill="#FFB800"/>
+      <ellipse cx="34" cy="12" rx="6" ry="5" fill="#FFB800"/>
+    </svg>
+    <div>
+      <p class="brand-name">Stitching Machine Sarathi</p>
+      <p class="brand-version">v1.0.0 — Made for Indian tailors</p>
     </div>
   </div>
 

@@ -1,18 +1,28 @@
 <ion-header class="ion-no-border">
   <ion-toolbar>
     <div class="home-toolbar">
-      <div class="user-info" routerLink="/app/profile">
-        <ion-avatar>
-          <img [src]="user?.profile_image || 'assets/avatar-placeholder.png'" alt="avatar">
-        </ion-avatar>
+      <!-- Logo in header -->
+      <div class="header-logo" routerLink="/app/profile">
+        <svg width="32" height="32" viewBox="0 0 60 60" fill="none">
+          <rect x="2" y="22" width="38" height="30" rx="6" fill="white" opacity="0.9"/>
+          <rect x="22" y="8" width="24" height="16" rx="6" fill="white"/>
+          <rect x="40" y="22" width="4" height="22" rx="2" fill="#FFB800"/>
+          <polygon points="40,44 44,44 42,51" fill="#FFB800"/>
+          <ellipse cx="34" cy="12" rx="6" ry="5" fill="#FFB800"/>
+          <rect x="0" y="50" width="48" height="8" rx="4" fill="white" opacity="0.7"/>
+        </svg>
+        <span>SMS</span>
       </div>
       <ion-searchbar
         placeholder="Search machines..."
         [(ngModel)]="searchTerm"
         (ionInput)="onSearch()"
-        class="ms-searchbar"
+        class="ms-searchbar home-search"
         animated>
       </ion-searchbar>
+      <ion-button fill="clear" routerLink="/app/cart" class="cart-icon-btn">
+        <ion-icon name="cart-outline" style="color: white; font-size: 24px;"></ion-icon>
+      </ion-button>
     </div>
   </ion-toolbar>
 </ion-header>
@@ -22,49 +32,83 @@
     <ion-refresher-content></ion-refresher-content>
   </ion-refresher>
 
-  <!-- Featured banner -->
-  <div class="featured-banner" *ngIf="!searchTerm">
-    <div class="banner-content">
-      <span class="banner-tag">Expert Repair Guides</span>
-      <h2>Fix Any Machine<br>With Confidence</h2>
-      <ion-button size="small" class="ms-btn-primary" routerLink="/app/repair">Browse Videos</ion-button>
+  <!-- Category chips -->
+  <div class="categories-scroll">
+    <div class="cat-chip" [class.active]="selectedCategory === null" (click)="selectCategory(null)">
+      <ion-icon name="apps-outline"></ion-icon> All
     </div>
-    <div class="banner-visual">
-      <ion-icon name="construct"></ion-icon>
+    <div class="cat-chip" *ngFor="let c of categories; let i = index"
+         [class.active]="selectedCategory === c.slug"
+         [style.--cat-color]="catColors[i % catColors.length]"
+         (click)="selectCategory(c.slug)">
+      <ion-icon name="construct-outline"></ion-icon> {{ c.name }}
     </div>
   </div>
 
-  <!-- Product grid -->
-  <h2 class="ms-section-title">{{ searchTerm ? 'Search Results' : 'All Machines' }}</h2>
+  <!-- Banner -->
+  <div class="home-banner" *ngIf="!searchTerm && !selectedCategory" (click)="browsVideos()">
+    <div class="banner-left">
+      <span class="banner-tag">🎥 Expert Guides</span>
+      <h2>Fix Any Stitching<br>Machine Fast</h2>
+      <div class="banner-cta btn-animate">BROWSE VIDEOS →</div>
+    </div>
+    <div class="banner-right">
+      <svg width="80" height="80" viewBox="0 0 60 60" fill="none" opacity="0.25">
+        <rect x="2" y="22" width="38" height="30" rx="6" fill="white"/>
+        <rect x="22" y="8" width="24" height="16" rx="6" fill="white"/>
+        <rect x="40" y="22" width="4" height="22" rx="2" fill="white"/>
+        <rect x="0" y="50" width="48" height="8" rx="4" fill="white"/>
+      </svg>
+    </div>
+  </div>
 
+  <!-- Section title -->
+  <div class="section-header">
+    <h2>{{ searchTerm ? 'Results' : selectedCategory ? 'Machines' : 'All Machines' }}</h2>
+    <span *ngIf="products.length > 0">{{ products.length }} found</span>
+  </div>
+
+  <!-- Product grid -->
   <div class="product-grid" *ngIf="products.length > 0">
-    <div class="ms-product-card" *ngFor="let p of products" (click)="openProduct(p)">
-      <div class="img-wrap">
+    <div class="ms-product-card" *ngFor="let p of products; let i = index"
+         [style.animation-delay]="(i * 0.05) + 's'"
+         (click)="openProduct(p)">
+      <div class="card-img-wrap">
         <img [src]="p.thumbnail ? apiBase + p.thumbnail : 'assets/machine-placeholder.png'" [alt]="p.name">
+        <div class="fav-btn btn-animate" (click)="toggleFav($event, p)">
+          <ion-icon [name]="p.isFav ? 'heart' : 'heart-outline'"
+                    [style.color]="p.isFav ? '#FF3B30' : 'white'"></ion-icon>
+        </div>
+        <div class="cat-badge" *ngIf="p.category_name">{{ p.category_name }}</div>
       </div>
       <div class="card-content">
         <h3>{{ p.name }}</h3>
-        <p class="category-label">{{ p.category_name }}</p>
-        <div class="price-row">
-          <div class="action-icons">
-            <ion-icon name="construct-outline" title="Repair"></ion-icon>
+        <div class="card-footer">
+          <span class="price">₹{{ p.price | number }}</span>
+          <div class="action-row">
+            <ion-icon name="construct-outline" title="Repair Guide"></ion-icon>
             <ion-icon name="hardware-chip-outline" title="Parts"></ion-icon>
-            <ion-icon name="cart-outline" title="Buy"></ion-icon>
           </div>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- Empty state -->
   <div class="empty-state" *ngIf="products.length === 0 && !loading">
     <ion-icon name="search-outline"></ion-icon>
     <h3>No machines found</h3>
-    <p>Try a different search</p>
+    <p>Try a different search or category</p>
   </div>
 
-  <div class="loading-grid" *ngIf="loading">
-    <ion-skeleton-text *ngFor="let i of [1,2,3,4]" animated class="skeleton-card"></ion-skeleton-text>
+  <!-- Loading skeletons -->
+  <div class="product-grid" *ngIf="loading">
+    <div class="skeleton-card" *ngFor="let i of [1,2,3,4]">
+      <ion-skeleton-text animated style="height:140px;"></ion-skeleton-text>
+      <ion-skeleton-text animated style="height:14px;margin:10px 12px 4px;"></ion-skeleton-text>
+      <ion-skeleton-text animated style="height:12px;margin:0 12px 12px;width:60%;"></ion-skeleton-text>
+    </div>
   </div>
 
-  <div style="height: 20px;"></div>
+  <div style="height: 80px;"></div>
 </ion-content>
