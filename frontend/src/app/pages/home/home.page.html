@@ -1,7 +1,6 @@
 <ion-header class="ion-no-border">
   <ion-toolbar>
     <div class="home-toolbar">
-      <!-- Logo in header -->
       <div class="header-logo" routerLink="/app/profile">
         <svg width="32" height="32" viewBox="0 0 60 60" fill="none">
           <rect x="2" y="22" width="38" height="30" rx="6" fill="white" opacity="0.9"/>
@@ -13,15 +12,11 @@
         </svg>
         <span>SMS</span>
       </div>
-      <ion-searchbar
-        placeholder="Search machines..."
-        [(ngModel)]="searchTerm"
-        (ionInput)="onSearch()"
-        class="ms-searchbar home-search"
-        animated>
+      <ion-searchbar [(ngModel)]="searchTerm" [placeholder]="i18n.t('home.search')"
+        (ionInput)="onSearch()" class="ms-searchbar home-search" animated>
       </ion-searchbar>
       <ion-button fill="clear" routerLink="/app/cart" class="cart-icon-btn">
-        <ion-icon name="cart-outline" style="color: white; font-size: 24px;"></ion-icon>
+        <ion-icon name="cart-outline" style="color:white;font-size:24px;"></ion-icon>
       </ion-button>
     </div>
   </ion-toolbar>
@@ -32,10 +27,9 @@
     <ion-refresher-content></ion-refresher-content>
   </ion-refresher>
 
-  <!-- Category chips -->
   <div class="categories-scroll">
     <div class="cat-chip" [class.active]="selectedCategory === null" (click)="selectCategory(null)">
-      <ion-icon name="apps-outline"></ion-icon> All
+      <ion-icon name="apps-outline"></ion-icon> {{ i18n.t('home.all') }}
     </div>
     <div class="cat-chip" *ngFor="let c of categories; let i = index"
          [class.active]="selectedCategory === c.slug"
@@ -45,15 +39,14 @@
     </div>
   </div>
 
-  <!-- Banner -->
   <div class="home-banner" *ngIf="!searchTerm && !selectedCategory" (click)="browsVideos()">
     <div class="banner-left">
-      <span class="banner-tag">🎥 Expert Guides</span>
-      <h2>Fix Any Stitching<br>Machine Fast</h2>
-      <div class="banner-cta btn-animate">BROWSE VIDEOS →</div>
+      <span class="banner-tag">{{ i18n.t('home.banner.tag') }}</span>
+      <h2>{{ i18n.t('home.banner.title') }}</h2>
+      <div class="banner-cta btn-animate">{{ i18n.t('home.banner.btn') }} →</div>
     </div>
     <div class="banner-right">
-      <svg width="80" height="80" viewBox="0 0 60 60" fill="none" opacity="0.25">
+      <svg width="80" height="80" viewBox="0 0 60 60" fill="none" opacity="0.2">
         <rect x="2" y="22" width="38" height="30" rx="6" fill="white"/>
         <rect x="22" y="8" width="24" height="16" rx="6" fill="white"/>
         <rect x="40" y="22" width="4" height="22" rx="2" fill="white"/>
@@ -62,17 +55,14 @@
     </div>
   </div>
 
-  <!-- Section title -->
   <div class="section-header">
-    <h2>{{ searchTerm ? 'Results' : selectedCategory ? 'Machines' : 'All Machines' }}</h2>
-    <span *ngIf="products.length > 0">{{ products.length }} found</span>
+    <h2>{{ searchTerm ? i18n.t('home.machines') : selectedCategory ? i18n.t('home.machines') : i18n.t('home.machines') }}</h2>
+    <span *ngIf="products.length > 0">{{ products.length }} {{ i18n.t('home.found') }}</span>
   </div>
 
-  <!-- Product grid -->
   <div class="product-grid" *ngIf="products.length > 0">
     <div class="ms-product-card" *ngFor="let p of products; let i = index"
-         [style.animation-delay]="(i * 0.05) + 's'"
-         (click)="openProduct(p)">
+         [style.animation-delay]="(i * 0.05) + 's'" (click)="openProduct(p)">
       <div class="card-img-wrap">
         <img [src]="p.thumbnail ? apiBase + p.thumbnail : 'assets/machine-placeholder.png'" [alt]="p.name">
         <div class="fav-btn btn-animate" (click)="toggleFav($event, p)">
@@ -86,22 +76,20 @@
         <div class="card-footer">
           <span class="price">₹{{ p.price | number }}</span>
           <div class="action-row">
-            <ion-icon name="construct-outline" title="Repair Guide"></ion-icon>
-            <ion-icon name="hardware-chip-outline" title="Parts"></ion-icon>
+            <ion-icon name="construct-outline"></ion-icon>
+            <ion-icon name="hardware-chip-outline"></ion-icon>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Empty state -->
   <div class="empty-state" *ngIf="products.length === 0 && !loading">
     <ion-icon name="search-outline"></ion-icon>
-    <h3>No machines found</h3>
-    <p>Try a different search or category</p>
+    <h3>{{ i18n.t('empty.no_products') }}</h3>
+    <p>{{ i18n.t('empty.try') }}</p>
   </div>
 
-  <!-- Loading skeletons -->
   <div class="product-grid" *ngIf="loading">
     <div class="skeleton-card" *ngFor="let i of [1,2,3,4]">
       <ion-skeleton-text animated style="height:140px;"></ion-skeleton-text>

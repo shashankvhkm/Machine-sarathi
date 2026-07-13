@@ -3,7 +3,15 @@ import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from './guards/auth.guard';
 
 const routes: Routes = [
-  { path: '', redirectTo: 'splash', pathMatch: 'full' },
+  // First screen: language selector (redirects to /splash immediately if already selected)
+  {
+    path: '',
+    loadChildren: () => import('./pages/language-select/language-select.module').then(m => m.LanguageSelectPageModule)
+  },
+  {
+    path: 'language-select',
+    loadChildren: () => import('./pages/language-select/language-select.module').then(m => m.LanguageSelectPageModule)
+  },
   { path: 'splash', loadChildren: () => import('./pages/auth/splash/splash.module').then(m => m.SplashPageModule) },
   { path: 'login', loadChildren: () => import('./pages/auth/login/login.module').then(m => m.LoginPageModule) },
   { path: 'signup', loadChildren: () => import('./pages/auth/signup/signup.module').then(m => m.SignupPageModule) },
@@ -22,6 +30,7 @@ const routes: Routes = [
       { path: 'addresses', loadChildren: () => import('./pages/addresses/addresses.module').then(m => m.AddressesPageModule) },
       { path: 'address-form', loadChildren: () => import('./pages/address-form/address-form.module').then(m => m.AddressFormPageModule) },
       { path: 'address-form/:id', loadChildren: () => import('./pages/address-form/address-form.module').then(m => m.AddressFormPageModule) },
+      { path: 'language-select', loadChildren: () => import('./pages/language-select/language-select.module').then(m => m.LanguageSelectPageModule) },
     ]
   },
 ];

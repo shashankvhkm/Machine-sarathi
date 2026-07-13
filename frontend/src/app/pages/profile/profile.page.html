@@ -1,11 +1,8 @@
 <ion-header class="ion-no-border">
-  <ion-toolbar>
-    <ion-title>My Profile</ion-title>
-  </ion-toolbar>
+  <ion-toolbar><ion-title>{{ i18n.t('tab.profile') }}</ion-title></ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <!-- Profile card -->
   <div class="profile-card">
     <div class="avatar-wrap">
       <ion-avatar (click)="changePhoto()">
@@ -14,59 +11,57 @@
       <div class="cam-btn" (click)="changePhoto()"><ion-icon name="camera"></ion-icon></div>
     </div>
     <div class="profile-info">
-      <h2>{{ user?.full_name || 'Loading...' }}</h2>
+      <h2>{{ user?.full_name || '...' }}</h2>
       <p>{{ user?.email }}</p>
     </div>
     <ion-button size="small" class="ms-btn-outline edit-btn btn-animate" (click)="editProfile()">
-      <ion-icon name="create-outline" slot="start"></ion-icon> Edit
+      <ion-icon name="create-outline" slot="start"></ion-icon> {{ i18n.t('profile.edit') }}
     </ion-button>
   </div>
 
-  <!-- Menu -->
   <div class="menu-section">
     <div class="menu-item btn-animate" routerLink="/app/orders">
-      <div class="mi-icon" style="background: rgba(40,116,240,0.12)"><ion-icon name="bag-outline" style="color: #2874F0"></ion-icon></div>
-      <span>My Orders</span>
+      <div class="mi-icon" style="background:rgba(40,116,240,0.12)"><ion-icon name="bag-outline" style="color:#2874F0"></ion-icon></div>
+      <span>{{ i18n.t('profile.orders') }}</span>
       <ion-icon name="chevron-forward" class="arr"></ion-icon>
     </div>
     <div class="menu-item btn-animate" routerLink="/app/addresses">
-      <div class="mi-icon" style="background: rgba(38,165,65,0.12)"><ion-icon name="location-outline" style="color: #26A541"></ion-icon></div>
-      <span>Saved Addresses</span>
+      <div class="mi-icon" style="background:rgba(38,165,65,0.12)"><ion-icon name="location-outline" style="color:#26A541"></ion-icon></div>
+      <span>{{ i18n.t('profile.addresses') }}</span>
       <ion-icon name="chevron-forward" class="arr"></ion-icon>
     </div>
     <div class="menu-item btn-animate" (click)="openLanguage()">
-      <div class="mi-icon" style="background: rgba(0,188,212,0.12)"><ion-icon name="globe-outline" style="color: #00BCD4"></ion-icon></div>
-      <span>Language</span>
+      <div class="mi-icon" style="background:rgba(0,188,212,0.12)"><ion-icon name="globe-outline" style="color:#00BCD4"></ion-icon></div>
+      <span>{{ i18n.t('profile.language') }} — <strong>{{ i18n.current | uppercase }}</strong></span>
       <ion-icon name="chevron-forward" class="arr"></ion-icon>
     </div>
 
-    <div class="divider-label">Preferences</div>
+    <div class="divider-label">{{ i18n.t('profile.prefs') }}</div>
 
     <div class="menu-item no-arrow">
-      <div class="mi-icon" style="background: rgba(255,184,0,0.12)"><ion-icon name="volume-high-outline" style="color: #FFB800"></ion-icon></div>
+      <div class="mi-icon" style="background:rgba(255,184,0,0.12)"><ion-icon name="volume-high-outline" style="color:#FFB800"></ion-icon></div>
       <div class="menu-item-content">
-        <span>Welcome Voice (Hindi)</span>
-        <small>Plays greeting on login</small>
+        <span>{{ i18n.t('profile.voice') }}</span>
+        <small>{{ i18n.t('profile.voice_sub') }}</small>
       </div>
       <ion-toggle [checked]="voiceEnabled" (ionChange)="toggleVoice($event)" color="primary"></ion-toggle>
     </div>
 
     <div class="menu-item no-arrow">
-      <div class="mi-icon" style="background: rgba(100,100,100,0.12)"><ion-icon [name]="(themeMode$ | async) === 'dark' ? 'moon-outline' : 'sunny-outline'" style="color: #666"></ion-icon></div>
-      <span>Dark Mode</span>
+      <div class="mi-icon" style="background:rgba(100,100,100,0.12)"><ion-icon [name]="(themeMode$ | async) === 'dark' ? 'moon-outline' : 'sunny-outline'" style="color:#666"></ion-icon></div>
+      <span>{{ i18n.t('profile.dark') }}</span>
       <ion-toggle [checked]="(themeMode$ | async) === 'dark'" (ionChange)="toggleTheme()" color="primary"></ion-toggle>
     </div>
 
-    <div class="divider-label">Account</div>
+    <div class="divider-label">{{ i18n.t('profile.account') }}</div>
 
     <div class="menu-item btn-animate logout" (click)="confirmLogout()">
-      <div class="mi-icon" style="background: rgba(255,59,48,0.12)"><ion-icon name="log-out-outline" style="color: #FF3B30"></ion-icon></div>
-      <span style="color: #FF3B30">Log Out</span>
+      <div class="mi-icon" style="background:rgba(255,59,48,0.12)"><ion-icon name="log-out-outline" style="color:#FF3B30"></ion-icon></div>
+      <span style="color:#FF3B30">{{ i18n.t('profile.logout') }}</span>
       <ion-icon name="chevron-forward" class="arr"></ion-icon>
     </div>
   </div>
 
-  <!-- App branding footer -->
   <div class="app-brand">
     <svg width="28" height="28" viewBox="0 0 60 60" fill="none">
       <rect x="2" y="22" width="38" height="30" rx="6" fill="#2874F0" opacity="0.8"/>
@@ -75,8 +70,8 @@
       <ellipse cx="34" cy="12" rx="6" ry="5" fill="#FFB800"/>
     </svg>
     <div>
-      <p class="brand-name">Stitching Machine Sarathi</p>
-      <p class="brand-version">v1.0.0 — Made for Indian tailors</p>
+      <p class="brand-name">{{ i18n.t('app.name') }}</p>
+      <p class="brand-version">v1.0.0</p>
     </div>
   </div>
 

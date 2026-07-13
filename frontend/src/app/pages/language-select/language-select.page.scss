@@ -1,0 +1,43 @@
+.lang-content { --background: linear-gradient(160deg, #2874F0 0%, #1A3A8C 100%); }
+
+.lang-wrap {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  padding: 52px 0 32px;
+}
+
+.lang-header {
+  text-align: center; padding: 0 24px 24px;
+  .lang-logo {
+    width: 88px; height: 88px; background: rgba(255,255,255,0.15); border-radius: 22px;
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;
+    animation: logoBounce 0.7s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .app-title { font-size: 18px; font-weight: 800; color: #FFB800; margin: 0 0 16px; letter-spacing: -0.3px; }
+  .select-title { font-size: 24px; font-weight: 700; color: white; margin: 0 0 8px; }
+  .select-sub { color: rgba(255,255,255,0.7); font-size: 14px; margin: 0; }
+}
+
+.lang-list {
+  flex: 1; padding: 8px 16px; overflow-y: auto;
+  .lang-item {
+    display: flex; align-items: center; gap: 14px; padding: 14px 16px;
+    background: rgba(255,255,255,0.10); border-radius: 12px; margin-bottom: 8px;
+    border: 1.5px solid rgba(255,255,255,0.15); cursor: pointer; transition: all 0.2s;
+    animation: fadeInUp 0.4s ease both;
+
+    &.active {
+      background: rgba(255,255,255,0.22); border-color: #FFB800;
+      box-shadow: 0 0 0 2px rgba(255,184,0,0.3);
+    }
+
+    .lang-flag { font-size: 28px; flex-shrink: 0; }
+    .lang-names { flex: 1;
+      .lang-native { display: block; font-size: 17px; font-weight: 700; color: white; }
+      .lang-en { font-size: 12px; color: rgba(255,255,255,0.6); }
+    }
+    .lang-check { ion-icon { font-size: 24px; color: #FFB800; } }
+  }
+}
+
+.lang-footer { padding: 16px 16px 0; }

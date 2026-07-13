@@ -1,0 +1,46 @@
+<ion-content [fullscreen]="true" class="lang-content">
+  <div class="lang-wrap">
+
+    <!-- Logo -->
+    <div class="lang-header">
+      <div class="lang-logo">
+        <svg width="52" height="52" viewBox="0 0 60 60" fill="none">
+          <rect x="2" y="22" width="38" height="30" rx="6" fill="white" opacity="0.92"/>
+          <rect x="22" y="8" width="24" height="16" rx="6" fill="white"/>
+          <rect x="40" y="22" width="4" height="22" rx="2" fill="#FFB800"/>
+          <polygon points="40,44 44,44 42,51" fill="#FFB800"/>
+          <ellipse cx="34" cy="12" rx="6" ry="5" fill="#FFB800"/>
+          <rect x="0" y="50" width="48" height="8" rx="4" fill="white" opacity="0.7"/>
+        </svg>
+      </div>
+      <h1 class="app-title">Stitching Machine Sarathi</h1>
+      <h2 class="select-title">{{ i18n.t('lang.select') }}</h2>
+      <p class="select-sub">{{ i18n.t('lang.subtitle') }}</p>
+    </div>
+
+    <!-- Language list -->
+    <div class="lang-list">
+      <div class="lang-item btn-animate"
+           *ngFor="let lang of languages"
+           [class.active]="selected === lang.code"
+           (click)="select(lang.code)">
+        <span class="lang-flag">{{ lang.flag }}</span>
+        <div class="lang-names">
+          <span class="lang-native">{{ lang.nativeName }}</span>
+          <span class="lang-en">{{ lang.name }}</span>
+        </div>
+        <div class="lang-check" *ngIf="selected === lang.code">
+          <ion-icon name="checkmark-circle"></ion-icon>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirm button -->
+    <div class="lang-footer">
+      <ion-button expand="block" class="ms-btn-accent btn-animate" (click)="confirm()">
+        {{ i18n.t('lang.continue') }} →
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

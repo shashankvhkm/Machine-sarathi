@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
+import { I18nService } from '../../services/i18n.service';
 import { environment } from '../../../environments/environment';
 
 @Component({ selector: 'app-home', templateUrl: './home.page.html', styleUrls: ['./home.page.scss'] })
@@ -11,21 +12,15 @@ export class HomePage implements OnInit {
   searchTerm = '';
   loading = false;
   apiBase = environment.uploadsUrl;
-  catColors = ['#2874F0', '#FF6900', '#26A541', '#9C27B0', '#E91E63', '#00BCD4', '#F44336', '#009688'];
+  catColors = ['#2874F0','#FF6900','#26A541','#9C27B0','#E91E63','#00BCD4','#F44336','#009688'];
   private searchTimeout: any;
 
-  constructor(private api: ApiService, private router: Router) {}
+  constructor(public i18n: I18nService, private api: ApiService, private router: Router) {}
 
-  ngOnInit() {
-    this.loadCategories();
-    this.loadProducts();
-  }
+  ngOnInit() { this.loadCategories(); this.loadProducts(); }
 
   loadCategories() {
-    this.api.getCategories().subscribe({
-      next: (r: any) => { this.categories = r.data || []; },
-      error: () => {}
-    });
+    this.api.getCategories().subscribe({ next: (r: any) => this.categories = r.data || [] });
   }
 
   loadProducts() {
@@ -39,33 +34,20 @@ export class HomePage implements OnInit {
     });
   }
 
-  selectCategory(slug: string | null) {
-    this.selectedCategory = slug;
-    this.loadProducts();
-  }
+  selectCategory(slug: string | null) { this.selectedCategory = slug; this.loadProducts(); }
 
   onSearch() {
     clearTimeout(this.searchTimeout);
     this.searchTimeout = setTimeout(() => this.loadProducts(), 400);
   }
 
-  openProduct(p: any) {
-    this.router.navigate(['/app/product', p.id]);
-  }
+  openProduct(p: any) { this.router.navigate(['/app/product', p.id]); }
 
   toggleFav(e: Event, p: any) {
     e.stopPropagation();
-    this.api.toggleFavourite(p.id).subscribe({
-      next: (r: any) => { p.isFav = r.data?.isFavourite; }
-    });
+    this.api.toggleFavourite(p.id).subscribe({ next: (r: any) => p.isFav = r.data?.isFavourite });
   }
 
-  browsVideos() {
-    this.router.navigate(['/app/repair']);
-  }
-
-  doRefresh(event: any) {
-    this.loadProducts();
-    setTimeout(() => event.target.complete(), 800);
-  }
+  browsVideos() { this.router.navigate(['/app/repair']); }
+  doRefresh(event: any) { this.loadProducts(); setTimeout(() => event.target.complete(), 800); }
 }

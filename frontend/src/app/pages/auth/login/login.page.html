@@ -1,9 +1,6 @@
 <ion-content [fullscreen]="true" class="auth-page">
-  <!-- Blue gradient header with logo -->
   <div class="auth-header-gradient">
-    <div class="back-btn" (click)="goSignup()">
-      <ion-icon name="arrow-back"></ion-icon>
-    </div>
+    <div class="back-btn" (click)="goSignup()"><ion-icon name="arrow-back"></ion-icon></div>
     <div class="logo-wrap">
       <div class="logo-icon-bg">
         <svg width="46" height="46" viewBox="0 0 60 60" fill="none">
@@ -12,48 +9,47 @@
           <rect x="40" y="22" width="4" height="22" rx="2" fill="#FFB800"/>
           <polygon points="40,44 44,44 42,51" fill="#FFB800"/>
           <ellipse cx="34" cy="12" rx="6" ry="5" fill="#FFB800"/>
-          <ellipse cx="34" cy="12" rx="3" ry="2.5" fill="white" opacity="0.5"/>
           <rect x="0" y="50" width="48" height="8" rx="4" fill="white" opacity="0.75"/>
         </svg>
       </div>
       <div class="logo-name">Stitching Machine Sarathi</div>
-      <div class="logo-tagline">Aapki machine ka vishwaspaatra saathi</div>
+      <div class="logo-tagline">{{ i18n.t('app.tagline') }}</div>
     </div>
   </div>
 
-  <!-- White card body -->
   <div class="auth-body">
-    <h2 class="auth-title">Welcome Back! 👋</h2>
-    <p class="auth-subtitle">Login to your account</p>
+    <h2 class="auth-title">{{ i18n.t('auth.welcome_back') }}</h2>
+    <p class="auth-subtitle">{{ i18n.t('auth.login_sub') }}</p>
 
     <div class="auth-error" *ngIf="errorMsg">
       <ion-icon name="alert-circle"></ion-icon> {{ errorMsg }}
     </div>
 
-    <label class="auth-field-label">Email Address</label>
+    <label class="auth-field-label">{{ i18n.t('auth.email') }}</label>
     <div class="input-wrap">
       <ion-icon name="mail-outline" class="input-icon"></ion-icon>
-      <ion-input class="auth-input with-icon" [(ngModel)]="email" type="email" placeholder="you@example.com" autocomplete="email"></ion-input>
+      <ion-input class="auth-input with-icon" [(ngModel)]="email" type="email" placeholder="you@example.com"></ion-input>
     </div>
 
-    <label class="auth-field-label">Password</label>
+    <label class="auth-field-label">{{ i18n.t('auth.password') }}</label>
     <div class="input-wrap">
       <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
-      <ion-input class="auth-input with-icon" [(ngModel)]="password" [type]="showPass ? 'text' : 'password'" placeholder="Enter your password"></ion-input>
-      <ion-icon [name]="showPass ? 'eye-off-outline' : 'eye-outline'" class="input-icon-right" (click)="showPass = !showPass"></ion-icon>
+      <ion-input class="auth-input with-icon" [(ngModel)]="password"
+        [type]="showPass ? 'text' : 'password'" placeholder="••••••••"></ion-input>
+      <ion-icon [name]="showPass ? 'eye-off-outline' : 'eye-outline'"
+        class="input-icon-right" (click)="showPass = !showPass"></ion-icon>
     </div>
 
-    <div class="forgot-row">
-      <span (click)="goForgot()">Forgot Password?</span>
-    </div>
+    <div class="forgot-row"><span (click)="goForgot()">{{ i18n.t('auth.forgot') }}</span></div>
 
-    <ion-button expand="block" class="ms-btn-primary btn-animate" [disabled]="loading" (click)="login()" style="margin-top: 24px;">
+    <ion-button expand="block" class="ms-btn-primary btn-animate" [disabled]="loading"
+      (click)="login()" style="margin-top:22px;">
       <ion-icon name="log-in-outline" slot="start"></ion-icon>
-      LOGIN
+      {{ i18n.t('auth.login_btn') }}
     </ion-button>
 
     <div class="auth-link-text">
-      New to Stitching Machine Sarathi? <span (click)="goSignup()">Create Account</span>
+      {{ i18n.t('auth.no_account') }} <span (click)="goSignup()">{{ i18n.t('auth.create') }}</span>
     </div>
   </div>
 </ion-content>
