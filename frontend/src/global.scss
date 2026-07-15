@@ -363,3 +363,21 @@ ion-skeleton-text {
 
 /* Smooth page transitions */
 ion-router-outlet > .ion-page { animation: fadeIn 0.2s ease; }
+
+/* Alert dark style */
+.dark-alert {
+  --background: var(--ms-bg-card);
+  --color: var(--ms-text);
+  .alert-title { color: var(--ms-text); font-weight: 700; }
+  .alert-message { color: var(--ms-text-secondary); }
+  .alert-button { color: var(--ms-primary); font-weight: 600; }
+  .alert-button.danger { color: var(--ms-danger); }
+}
+
+/* Page transitions */
+ion-router-outlet > .ion-page { animation: fadeIn 0.2s ease; }
+
+/* Fix tab outlet overlap */
+ion-tabs > div.tabs-inner > ion-router-outlet {
+  position: absolute !important;
+}
