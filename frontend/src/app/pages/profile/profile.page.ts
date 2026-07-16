@@ -36,10 +36,9 @@ export class ProfilePage implements OnInit {
     this.voice.setEnabled(this.voiceEnabled);
   }
 
-  openLanguage() {
-    // Go to language select page from within the app (inside /app route)
-    this.router.navigate(['/app/language-select']);
-  }
+openLanguage() {
+  this.router.navigate(['/app/language-select'], { queryParams: { from: 'profile' } });
+}
 
   async confirmLogout() {
     const a = await this.alert.create({

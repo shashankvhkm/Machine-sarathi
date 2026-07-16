@@ -1,7 +1,7 @@
 <ion-header class="ion-no-border">
   <ion-toolbar>
     <div class="home-toolbar">
-      <div class="header-logo" routerLink="/app/profile">
+      <div class="header-logo">
         <svg width="32" height="32" viewBox="0 0 60 60" fill="none">
           <rect x="2" y="22" width="38" height="30" rx="6" fill="white" opacity="0.9"/>
           <rect x="22" y="8" width="24" height="16" rx="6" fill="white"/>
@@ -10,11 +10,10 @@
           <ellipse cx="34" cy="12" rx="6" ry="5" fill="#FFB800"/>
           <rect x="0" y="50" width="48" height="8" rx="4" fill="white" opacity="0.7"/>
         </svg>
-        <span>SMS</span>
       </div>
-      <ion-searchbar [(ngModel)]="searchTerm" [placeholder]="i18n.t('home.search')"
-        (ionInput)="onSearch()" class="ms-searchbar home-search" animated>
-      </ion-searchbar>
+      <div class="header-title">
+        <span class="app-name">Stitching Machine Sarathi</span>
+      </div>
       <ion-button fill="clear" routerLink="/app/cart" class="cart-icon-btn">
         <ion-icon name="cart-outline" style="color:white;font-size:24px;"></ion-icon>
       </ion-button>
@@ -27,75 +26,56 @@
     <ion-refresher-content></ion-refresher-content>
   </ion-refresher>
 
-  <div class="categories-scroll">
-    <div class="cat-chip" [class.active]="selectedCategory === null" (click)="selectCategory(null)">
-      <ion-icon name="apps-outline"></ion-icon> {{ i18n.t('home.all') }}
-    </div>
-    <div class="cat-chip" *ngFor="let c of categories; let i = index"
-         [class.active]="selectedCategory === c.slug"
-         [style.--cat-color]="catColors[i % catColors.length]"
-         (click)="selectCategory(c.slug)">
-      <ion-icon name="construct-outline"></ion-icon> {{ c.name }}
-    </div>
-  </div>
-
-  <div class="home-banner" *ngIf="!searchTerm && !selectedCategory" (click)="browsVideos()">
-    <div class="banner-left">
-      <span class="banner-tag">{{ i18n.t('home.banner.tag') }}</span>
+  <!-- Welcome banner -->
+  <div class="welcome-banner">
+    <div class="wb-left">
+      <p class="wb-greeting">{{ i18n.t('home.banner.tag') }}</p>
       <h2>{{ i18n.t('home.banner.title') }}</h2>
-      <div class="banner-cta btn-animate">{{ i18n.t('home.banner.btn') }} →</div>
     </div>
-    <div class="banner-right">
-      <svg width="80" height="80" viewBox="0 0 60 60" fill="none" opacity="0.2">
-        <rect x="2" y="22" width="38" height="30" rx="6" fill="white"/>
-        <rect x="22" y="8" width="24" height="16" rx="6" fill="white"/>
-        <rect x="40" y="22" width="4" height="22" rx="2" fill="white"/>
-        <rect x="0" y="50" width="48" height="8" rx="4" fill="white"/>
-      </svg>
-    </div>
+    <svg width="70" height="70" viewBox="0 0 60 60" fill="none" opacity="0.25">
+      <rect x="2" y="22" width="38" height="30" rx="6" fill="white"/>
+      <rect x="22" y="8" width="24" height="16" rx="6" fill="white"/>
+      <rect x="40" y="22" width="4" height="22" rx="2" fill="white"/>
+      <rect x="0" y="50" width="48" height="8" rx="4" fill="white"/>
+    </svg>
   </div>
 
+  <!-- Section title -->
   <div class="section-header">
-    <h2>{{ searchTerm ? i18n.t('home.machines') : selectedCategory ? i18n.t('home.machines') : i18n.t('home.machines') }}</h2>
-    <span *ngIf="products.length > 0">{{ products.length }} {{ i18n.t('home.found') }}</span>
+    <h2>{{ i18n.t('home.machines') }}</h2>
+    <span>{{ categories.length }} {{ i18n.t('home.found') }}</span>
   </div>
 
-  <div class="product-grid" *ngIf="products.length > 0">
-    <div class="ms-product-card" *ngFor="let p of products; let i = index"
-         [style.animation-delay]="(i * 0.05) + 's'" (click)="openProduct(p)">
-      <div class="card-img-wrap">
-        <img [src]="p.thumbnail ? apiBase + p.thumbnail : 'assets/machine-placeholder.png'" [alt]="p.name">
-        <div class="fav-btn btn-animate" (click)="toggleFav($event, p)">
-          <ion-icon [name]="p.isFav ? 'heart' : 'heart-outline'"
-                    [style.color]="p.isFav ? '#FF3B30' : 'white'"></ion-icon>
-        </div>
-        <div class="cat-badge" *ngIf="p.category_name">{{ p.category_name }}</div>
+  <!-- Skeleton loading -->
+  <div class="category-grid" *ngIf="loading">
+    <div class="cat-skeleton" *ngFor="let i of [1,2,3,4,5,6]">
+      <ion-skeleton-text animated style="height:100%;border-radius:14px;"></ion-skeleton-text>
+    </div>
+  </div>
+
+  <!-- Category cards -->
+  <div class="category-grid" *ngIf="!loading">
+    <div class="cat-card btn-animate"
+         *ngFor="let cat of categories; let i = index"
+         [style.background]="catColors[i % catColors.length].bg"
+         [style.border-color]="catColors[i % catColors.length].border"
+         (click)="openCategory(cat)">
+      <div class="cat-icon-wrap" [style.background]="catColors[i % catColors.length].border">
+        <ion-icon name="construct" [style.color]="catColors[i % catColors.length].icon"></ion-icon>
       </div>
-      <div class="card-content">
-        <h3>{{ p.name }}</h3>
-        <div class="card-footer">
-          <span class="price">₹{{ p.price | number }}</span>
-          <div class="action-row">
-            <ion-icon name="construct-outline"></ion-icon>
-            <ion-icon name="hardware-chip-outline"></ion-icon>
-          </div>
-        </div>
+      <h3 [style.color]="catColors[i % catColors.length].icon">{{ cat.name }}</h3>
+      <p class="cat-count" *ngIf="cat.product_count">{{ cat.product_count }} machines</p>
+      <div class="cat-arrow" [style.color]="catColors[i % catColors.length].icon">
+        <ion-icon name="arrow-forward-circle"></ion-icon>
       </div>
     </div>
   </div>
 
-  <div class="empty-state" *ngIf="products.length === 0 && !loading">
-    <ion-icon name="search-outline"></ion-icon>
+  <!-- Empty state -->
+  <div class="empty-state" *ngIf="!loading && categories.length === 0">
+    <ion-icon name="construct-outline"></ion-icon>
     <h3>{{ i18n.t('empty.no_products') }}</h3>
-    <p>{{ i18n.t('empty.try') }}</p>
-  </div>
-
-  <div class="product-grid" *ngIf="loading">
-    <div class="skeleton-card" *ngFor="let i of [1,2,3,4]">
-      <ion-skeleton-text animated style="height:140px;"></ion-skeleton-text>
-      <ion-skeleton-text animated style="height:14px;margin:10px 12px 4px;"></ion-skeleton-text>
-      <ion-skeleton-text animated style="height:12px;margin:0 12px 12px;width:60%;"></ion-skeleton-text>
-    </div>
+    <p>Add categories from the admin panel</p>
   </div>
 
   <div style="height: 80px;"></div>

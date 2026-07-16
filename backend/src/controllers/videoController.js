@@ -211,7 +211,21 @@ exports.stream = async (req, res) => {
     res.status(500).json({ success: false, message: err.message });
   }
 };
-
+exports.getByCategory = async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT v.id, v.title, v.thumbnail, v.duration, v.is_free, v.price, v.views, p.name as product_name
+       FROM videos v
+       JOIN products p ON v.product_id = p.id
+       WHERE p.category_id = (SELECT id FROM categories WHERE slug = $1 LIMIT 1)
+       AND v.is_active = true ORDER BY v.created_at DESC`,
+      [req.params.slug]
+    );
+    res.json({ success: true, data: result.rows });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
 // Admin
 exports.create = async (req, res) => {
   try {

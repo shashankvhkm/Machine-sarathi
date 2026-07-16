@@ -50,6 +50,20 @@ exports.getOne = async (req, res) => {
   }
 };
 
+exports.getByCategory = async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT pt.*, p.name as product_name FROM parts pt
+       JOIN products p ON pt.product_id = p.id
+       WHERE p.category_id = (SELECT id FROM categories WHERE slug = $1 LIMIT 1)
+       AND pt.is_active = true ORDER BY pt.name`,
+      [req.params.slug]
+    );
+    res.json({ success: true, data: result.rows });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
 // Admin
 exports.create = async (req, res) => {
   try {

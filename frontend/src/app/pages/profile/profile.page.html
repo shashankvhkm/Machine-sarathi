@@ -48,7 +48,9 @@
     </div>
 
     <div class="menu-item no-arrow">
-      <div class="mi-icon" style="background:rgba(100,100,100,0.12)"><ion-icon [name]="(themeMode$ | async) === 'dark' ? 'moon-outline' : 'sunny-outline'" style="color:#666"></ion-icon></div>
+      <div class="mi-icon" style="background:rgba(100,100,100,0.12)">
+        <ion-icon [name]="(themeMode$ | async) === 'dark' ? 'moon-outline' : 'sunny-outline'" style="color:#666"></ion-icon>
+      </div>
       <span>{{ i18n.t('profile.dark') }}</span>
       <ion-toggle [checked]="(themeMode$ | async) === 'dark'" (ionChange)="toggleTheme()" color="primary"></ion-toggle>
     </div>

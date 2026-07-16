@@ -1,0 +1,85 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/app/home" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ categoryName }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <!-- Tab selector -->
+  <div class="cat-tab-bar">
+    <div class="cat-tab" [class.active]="activeTab === 'repair'" (click)="activeTab = 'repair'">
+      <ion-icon name="videocam-outline"></ion-icon>
+      <span>{{ i18n.t('tab.repair') }}</span>
+    </div>
+    <div class="cat-tab" [class.active]="activeTab === 'parts'" (click)="activeTab = 'parts'">
+      <ion-icon name="hardware-chip-outline"></ion-icon>
+      <span>Parts</span>
+    </div>
+  </div>
+
+  <!-- REPAIR TAB -->
+  <div *ngIf="activeTab === 'repair'">
+    <div *ngIf="loading" style="padding: 16px;">
+      <ion-skeleton-text animated style="height: 80px; border-radius: 10px; margin-bottom: 10px;"
+        *ngFor="let i of [1,2,3]"></ion-skeleton-text>
+    </div>
+
+    <div class="empty-state" *ngIf="!loading && videos.length === 0">
+      <ion-icon name="videocam-outline"></ion-icon>
+      <h3>No repair videos yet</h3>
+      <p>Videos for {{ categoryName }} will appear here</p>
+    </div>
+
+    <div class="video-row btn-animate" *ngFor="let v of videos" (click)="openVideo(v)">
+      <div class="vr-thumb">
+        <img [src]="v.thumbnail ? apiBase + v.thumbnail : 'assets/video-thumb.png'" alt="">
+        <div class="play-overlay"><ion-icon name="play-circle"></ion-icon></div>
+        <span class="vr-dur" *ngIf="v.duration">{{ formatDur(v.duration) }}</span>
+        <span class="free-tag" *ngIf="v.is_free">FREE</span>
+      </div>
+      <div class="vr-info">
+        <h4>{{ v.title }}</h4>
+        <p class="vr-product">{{ v.product_name }}</p>
+        <div class="vr-meta">
+          <span class="ms-chip" [class.free]="v.is_free" [class.paid]="!v.is_free">
+            {{ v.is_free ? 'Free' : '₹' + v.price }}
+          </span>
+          <span class="vr-views">{{ v.views || 0 }} views</span>
+        </div>
+      </div>
+      <ion-icon name="chevron-forward" class="row-arrow"></ion-icon>
+    </div>
+  </div>
+
+  <!-- PARTS TAB -->
+  <div *ngIf="activeTab === 'parts'">
+    <div class="empty-state" *ngIf="parts.length === 0">
+      <ion-icon name="hardware-chip-outline"></ion-icon>
+      <h3>No parts listed yet</h3>
+      <p>Spare parts for {{ categoryName }} will appear here</p>
+    </div>
+
+    <div class="parts-grid">
+      <div class="part-card btn-animate" *ngFor="let p of parts">
+        <img [src]="p.thumbnail ? apiBase + p.thumbnail : 'assets/part-placeholder.png'" alt="">
+        <div class="part-info">
+          <h4>{{ p.name }}</h4>
+          <p class="part-product">{{ p.product_name }}</p>
+          <p class="part-num" *ngIf="p.part_number">{{ p.part_number }}</p>
+          <div class="part-footer">
+            <span class="price">₹{{ p.price | number }}</span>
+            <ion-button size="small" class="ms-btn-primary" (click)="addPartToCart($event, p)">
+              Add
+            </ion-button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="height: 80px;"></div>
+</ion-content>

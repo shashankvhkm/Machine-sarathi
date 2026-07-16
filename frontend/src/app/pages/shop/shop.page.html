@@ -1,10 +1,9 @@
 <ion-header class="ion-no-border">
   <ion-toolbar>
-    <ion-title>Shop</ion-title>
+    <ion-title>{{ i18n.t('shop.title') }}</ion-title>
     <ion-buttons slot="end">
-      <ion-button (click)="goToCart()" fill="clear">
+      <ion-button fill="clear" (click)="goToCart()">
         <ion-icon name="cart-outline" color="light"></ion-icon>
-        <ion-badge *ngIf="(cartCount$ | async) as count" class="cart-badge" [hidden]="count === 0">{{ count }}</ion-badge>
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
@@ -15,88 +14,56 @@
     <ion-refresher-content></ion-refresher-content>
   </ion-refresher>
 
-  <div class="ms-page-header"><h1>Shop</h1><p>Browse machines and spare parts</p></div>
-
-  <ion-searchbar
-    placeholder="Search the shop..."
-    [(ngModel)]="searchTerm"
-    (ionInput)="onSearch()"
-    class="ms-searchbar"
-    animated>
+  <ion-searchbar [(ngModel)]="searchTerm" [placeholder]="i18n.t('shop.search')"
+    (ionInput)="onSearch()" class="ms-searchbar" style="padding: 8px 12px;" animated>
   </ion-searchbar>
 
-  <ion-segment [(ngModel)]="activeTab" (ionChange)="segmentChanged()" class="shop-segment">
-    <ion-segment-button value="products">
-      <ion-icon name="construct-outline"></ion-icon>
-      <ion-label>Machines</ion-label>
-    </ion-segment-button>
-    <ion-segment-button value="parts">
-      <ion-icon name="hardware-chip-outline"></ion-icon>
-      <ion-label>Spare Parts</ion-label>
-    </ion-segment-button>
-  </ion-segment>
-
-  <!-- PRODUCTS -->
-  <div *ngIf="activeTab === 'products'">
-    <div class="categories-scroll" *ngIf="categories.length > 0">
-      <div class="category-chip" [class.active]="selectedCategory === null" (click)="selectCategory(null)">
-        <ion-icon name="apps-outline"></ion-icon> All
-      </div>
-      <div class="category-chip" *ngFor="let c of categories" [class.active]="selectedCategory === c.slug" (click)="selectCategory(c.slug)">
-        {{ c.name }}
-      </div>
+  <!-- Category filter chips -->
+  <div class="cat-chips">
+    <div class="chip" [class.active]="selectedCategory === null" (click)="selectCategory(null)">
+      All
     </div>
-
-    <div class="product-grid" *ngIf="products.length > 0">
-      <div class="ms-product-card" *ngFor="let p of products" (click)="openProduct(p)">
-        <div class="img-wrap">
-          <img [src]="p.thumbnail ? apiBase + p.thumbnail : 'assets/machine-placeholder.png'" [alt]="p.name">
-        </div>
-        <div class="card-content">
-          <h3>{{ p.name }}</h3>
-          <p class="category-label">{{ p.category_name }}</p>
-          <div class="price-row">
-            <span class="price">₹{{ p.price | number }}</span>
-            <ion-button size="small" class="ms-btn-primary cart-add-btn" (click)="addProductToCart($event, p)">Add</ion-button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="empty-state" *ngIf="products.length === 0 && !loading">
-      <ion-icon name="construct-outline"></ion-icon>
-      <h3>No machines found</h3>
-      <p>Try a different search</p>
+    <div class="chip" *ngFor="let c of categories"
+         [class.active]="selectedCategory === c.slug"
+         (click)="selectCategory(c.slug)">
+      {{ c.name }}
     </div>
   </div>
 
-  <!-- PARTS -->
-  <div *ngIf="activeTab === 'parts'">
-    <div class="parts-grid" *ngIf="parts.length > 0">
-      <div class="part-card" *ngFor="let p of parts" (click)="openPart(p)">
-        <img [src]="p.thumbnail ? apiBase + p.thumbnail : 'assets/part-placeholder.png'" alt="">
-        <div class="part-info">
-          <h4>{{ p.name }}</h4>
-          <p *ngIf="p.part_number" class="pn">Part #{{ p.part_number }}</p>
-          <p *ngIf="p.product_name" class="pn">For {{ p.product_name }}</p>
-          <div class="pf">
-            <span class="price">₹{{ p.price | number }}</span>
-            <ion-button size="small" class="ms-btn-primary" (click)="addPartToCart($event, p)">Add</ion-button>
-          </div>
+  <!-- Product grid -->
+  <div class="product-grid" *ngIf="products.length > 0">
+    <div class="prod-card btn-animate" *ngFor="let p of products" (click)="openProduct(p)">
+      <div class="prod-img">
+        <img [src]="p.thumbnail ? apiBase + p.thumbnail : 'assets/machine-placeholder.png'" [alt]="p.name">
+      </div>
+      <div class="prod-info">
+        <h3>{{ p.name }}</h3>
+        <p class="prod-cat">{{ p.category_name }}</p>
+        <div class="prod-footer">
+          <span class="price">₹{{ p.price | number }}</span>
+          <ion-button size="small" class="ms-btn-primary" (click)="addToCart($event, p)">
+            {{ i18n.t('shop.add') }}
+          </ion-button>
         </div>
       </div>
     </div>
+  </div>
 
-    <div class="empty-state" *ngIf="parts.length === 0 && !loading">
-      <ion-icon name="hardware-chip-outline"></ion-icon>
-      <h3>No spare parts found</h3>
-      <p>Try a different search</p>
+  <!-- Skeleton -->
+  <div class="product-grid" *ngIf="loading">
+    <div class="prod-skeleton" *ngFor="let i of [1,2,3,4]">
+      <ion-skeleton-text animated style="height:140px;"></ion-skeleton-text>
+      <ion-skeleton-text animated style="height:14px;margin:8px 10px 4px;"></ion-skeleton-text>
+      <ion-skeleton-text animated style="height:12px;margin:0 10px 10px;width:60%;"></ion-skeleton-text>
     </div>
   </div>
 
-  <div class="loading-grid" *ngIf="loading">
-    <ion-skeleton-text *ngFor="let i of [1,2,3,4]" animated class="skeleton-card"></ion-skeleton-text>
+  <!-- Empty -->
+  <div class="empty-state" *ngIf="!loading && products.length === 0">
+    <ion-icon name="storefront-outline"></ion-icon>
+    <h3>{{ i18n.t('empty.no_products') }}</h3>
+    <p>{{ i18n.t('empty.try') }}</p>
   </div>
 
-  <div style="height:20px;"></div>
+  <div style="height: 80px;"></div>
 </ion-content>

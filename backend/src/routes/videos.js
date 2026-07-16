@@ -18,6 +18,7 @@ const optionalAuth = (req, res, next) => {
 };
 
 router.get('/product/:productId', ctrl.getByProduct);
+router.get('/category/:slug', ctrl.getByCategory);
 router.get('/:id/related', ctrl.getRelated);
 router.get('/:id/stream', ctrl.stream); // token-gated, see videoController.stream
 router.post('/:id/react', auth, ctrl.react);

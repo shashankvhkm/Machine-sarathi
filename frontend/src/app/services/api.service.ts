@@ -91,4 +91,7 @@ export class ApiService {
   getChatRoom()                    { return this.http.get(`${this.base}/chat/room`); }
   getMessages(roomId: string)      { return this.http.get(`${this.base}/chat/rooms/${roomId}/messages`); }
   sendMessage(data: FormData | any){ return this.http.post(`${this.base}/chat/send`, data); }
+
+  getVideosByCategory(slug: string) { return this.http.get(`${this.base}/videos/category/${slug}`); }
+getPartsByCategory(slug: string) { return this.http.get(`${this.base}/parts/category/${slug}`); }
 }

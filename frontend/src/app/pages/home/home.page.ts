@@ -6,48 +6,42 @@ import { environment } from '../../../environments/environment';
 
 @Component({ selector: 'app-home', templateUrl: './home.page.html', styleUrls: ['./home.page.scss'] })
 export class HomePage implements OnInit {
-  products: any[] = [];
   categories: any[] = [];
-  selectedCategory: string | null = null;
-  searchTerm = '';
   loading = false;
   apiBase = environment.uploadsUrl;
-  catColors = ['#2874F0','#FF6900','#26A541','#9C27B0','#E91E63','#00BCD4','#F44336','#009688'];
-  private searchTimeout: any;
+
+  // Colorful backgrounds for category cards
+  catColors = [
+    { bg: '#E3F2FD', icon: '#1565C0', border: '#90CAF9' },
+    { bg: '#FFF3E0', icon: '#E65100', border: '#FFCC80' },
+    { bg: '#E8F5E9', icon: '#2E7D32', border: '#A5D6A7' },
+    { bg: '#F3E5F5', icon: '#6A1B9A', border: '#CE93D8' },
+    { bg: '#FCE4EC', icon: '#880E4F', border: '#F48FB1' },
+    { bg: '#E0F7FA', icon: '#00695C', border: '#80DEEA' },
+    { bg: '#FFF8E1', icon: '#F57F17', border: '#FFE082' },
+    { bg: '#EDE7F6', icon: '#4527A0', border: '#B39DDB' },
+  ];
 
   constructor(public i18n: I18nService, private api: ApiService, private router: Router) {}
 
-  ngOnInit() { this.loadCategories(); this.loadProducts(); }
+  ngOnInit() { this.loadCategories(); }
 
   loadCategories() {
-    this.api.getCategories().subscribe({ next: (r: any) => this.categories = r.data || [] });
-  }
-
-  loadProducts() {
     this.loading = true;
-    const params: any = {};
-    if (this.searchTerm) params.search = this.searchTerm;
-    if (this.selectedCategory) params.category = this.selectedCategory;
-    this.api.getProducts(params).subscribe({
-      next: (r: any) => { this.products = r.data || []; this.loading = false; },
+    this.api.getCategories().subscribe({
+      next: (r: any) => { this.categories = r.data || []; this.loading = false; },
       error: () => { this.loading = false; }
     });
   }
 
-  selectCategory(slug: string | null) { this.selectedCategory = slug; this.loadProducts(); }
+openCategory(cat: any) {
+  this.router.navigate(['/app/category', cat.slug], {
+    queryParams: { name: cat.name }
+  });
+}
 
-  onSearch() {
-    clearTimeout(this.searchTimeout);
-    this.searchTimeout = setTimeout(() => this.loadProducts(), 400);
+  doRefresh(event: any) {
+    this.loadCategories();
+    setTimeout(() => event.target.complete(), 800);
   }
-
-  openProduct(p: any) { this.router.navigate(['/app/product', p.id]); }
-
-  toggleFav(e: Event, p: any) {
-    e.stopPropagation();
-    this.api.toggleFavourite(p.id).subscribe({ next: (r: any) => p.isFav = r.data?.isFavourite });
-  }
-
-  browsVideos() { this.router.navigate(['/app/repair']); }
-  doRefresh(event: any) { this.loadProducts(); setTimeout(() => event.target.complete(), 800); }
 }
