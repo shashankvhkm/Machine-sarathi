@@ -2,7 +2,7 @@
   <ion-toolbar>
     <div class="home-toolbar">
       <div class="header-logo">
-        <svg width="32" height="32" viewBox="0 0 60 60" fill="none">
+        <svg width="30" height="30" viewBox="0 0 60 60" fill="none">
           <rect x="2" y="22" width="38" height="30" rx="6" fill="white" opacity="0.9"/>
           <rect x="22" y="8" width="24" height="16" rx="6" fill="white"/>
           <rect x="40" y="22" width="4" height="22" rx="2" fill="#FFB800"/>
@@ -14,9 +14,12 @@
       <div class="header-title">
         <span class="app-name">Stitching Machine Sarathi</span>
       </div>
-      <ion-button fill="clear" routerLink="/app/cart" class="cart-icon-btn">
-        <ion-icon name="cart-outline" style="color:white;font-size:24px;"></ion-icon>
-      </ion-button>
+      <div class="cart-badge-wrap">
+        <ion-button fill="clear" routerLink="/app/cart" class="cart-icon-btn">
+          <ion-icon name="cart-outline" style="color:white;font-size:24px;"></ion-icon>
+        </ion-button>
+        <div class="badge" *ngIf="(cartCount$ | async) as c" [hidden]="c === 0">{{ c }}</div>
+      </div>
     </div>
   </ion-toolbar>
 </ion-header>
@@ -26,13 +29,14 @@
     <ion-refresher-content></ion-refresher-content>
   </ion-refresher>
 
-  <!-- Welcome banner -->
-  <div class="welcome-banner">
+  <!-- Banner -->
+  <div class="welcome-banner" routerLink="/app/repair">
     <div class="wb-left">
-      <p class="wb-greeting">{{ i18n.t('home.banner.tag') }}</p>
-      <h2>{{ i18n.t('home.banner.title') }}</h2>
+      <p class="wb-tag">🎥 Expert Guides</p>
+      <h2>Fix Any Stitching<br>Machine Fast</h2>
+      <div class="wb-btn">Browse Videos →</div>
     </div>
-    <svg width="70" height="70" viewBox="0 0 60 60" fill="none" opacity="0.25">
+    <svg width="70" height="70" viewBox="0 0 60 60" fill="none" opacity="0.2">
       <rect x="2" y="22" width="38" height="30" rx="6" fill="white"/>
       <rect x="22" y="8" width="24" height="16" rx="6" fill="white"/>
       <rect x="40" y="22" width="4" height="22" rx="2" fill="white"/>
@@ -40,43 +44,43 @@
     </svg>
   </div>
 
-  <!-- Section title -->
+  <!-- Section -->
   <div class="section-header">
-    <h2>{{ i18n.t('home.machines') }}</h2>
-    <span>{{ categories.length }} {{ i18n.t('home.found') }}</span>
+    <h2>All Machines</h2>
+    <span>{{ categories.length }} found</span>
   </div>
 
-  <!-- Skeleton loading -->
+  <!-- Skeleton -->
   <div class="category-grid" *ngIf="loading">
-    <div class="cat-skeleton" *ngFor="let i of [1,2,3,4,5,6]">
+    <div class="cat-skeleton" *ngFor="let i of [1,2,3,4]">
       <ion-skeleton-text animated style="height:100%;border-radius:14px;"></ion-skeleton-text>
     </div>
   </div>
 
-  <!-- Category cards -->
+  <!-- Categories with image -->
   <div class="category-grid" *ngIf="!loading">
     <div class="cat-card btn-animate"
          *ngFor="let cat of categories; let i = index"
-         [style.background]="catColors[i % catColors.length].bg"
-         [style.border-color]="catColors[i % catColors.length].border"
+         [style.--cat-clr]="catColors[i % catColors.length]"
          (click)="openCategory(cat)">
-      <div class="cat-icon-wrap" [style.background]="catColors[i % catColors.length].border">
-        <ion-icon name="construct" [style.color]="catColors[i % catColors.length].icon"></ion-icon>
+      <div class="cat-img-wrap">
+        <img *ngIf="cat.image" [src]="apiBase + cat.image" [alt]="cat.name">
+        <div class="cat-icon-fallback" *ngIf="!cat.image">
+          <ion-icon name="construct"></ion-icon>
+        </div>
       </div>
-      <h3 [style.color]="catColors[i % catColors.length].icon">{{ cat.name }}</h3>
-      <p class="cat-count" *ngIf="cat.product_count">{{ cat.product_count }} machines</p>
-      <div class="cat-arrow" [style.color]="catColors[i % catColors.length].icon">
-        <ion-icon name="arrow-forward-circle"></ion-icon>
+      <div class="cat-body">
+        <h3>{{ cat.name }}</h3>
+        <ion-icon name="arrow-forward-circle" class="cat-arrow"></ion-icon>
       </div>
     </div>
   </div>
 
-  <!-- Empty state -->
   <div class="empty-state" *ngIf="!loading && categories.length === 0">
     <ion-icon name="construct-outline"></ion-icon>
-    <h3>{{ i18n.t('empty.no_products') }}</h3>
+    <h3>No categories yet</h3>
     <p>Add categories from the admin panel</p>
   </div>
 
-  <div style="height: 80px;"></div>
+  <div style="height:80px;"></div>
 </ion-content>

@@ -53,7 +53,7 @@ CREATE TABLE IF NOT EXISTS categories (
   icon VARCHAR(100),
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
-
+ALTER TABLE categories ADD COLUMN IF NOT EXISTS image VARCHAR(500);
 -- Products (machines)
 CREATE TABLE IF NOT EXISTS products (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),

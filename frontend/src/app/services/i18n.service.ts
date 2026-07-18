@@ -23,25 +23,29 @@ export class I18nService {
 
   get current(): LangCode { return this.langSubject.value; }
 
-  set(code: LangCode) {
+  // preview = true → just preview, no reload (used in language picker for live preview)
+  // preview = false → save and reload (used on confirm)
+  set(code: LangCode, preview = true) {
     this.langSubject.next(code);
     try {
       localStorage.setItem(STORAGE_KEY, code);
       localStorage.setItem(FIRST_TIME_KEY, 'true');
     } catch {}
+
+    if (!preview) {
+      // Reload so ALL components pick up the new language instantly
+      setTimeout(() => window.location.reload(), 80);
+    }
   }
 
-  // Returns true if user has already chosen a language before
   isLanguageSelected(): boolean {
     try { return !!localStorage.getItem(FIRST_TIME_KEY); } catch { return false; }
   }
 
-  // Main translation method — used in all templates as {{ i18n.t('key') }}
   t(key: string): string {
     const dict = translations[this.current] || translations['en'];
     return dict[key] ?? translations['en'][key] ?? key;
   }
 
-  // Get app name in current language
   get appName(): string { return this.t('app.name'); }
 }

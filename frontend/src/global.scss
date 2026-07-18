@@ -381,3 +381,73 @@ ion-router-outlet > .ion-page { animation: fadeIn 0.2s ease; }
 ion-tabs > div.tabs-inner > ion-router-outlet {
   position: absolute !important;
 }
+
+/* ── Toast fix ───────────────────── */
+ion-toast {
+  --border-radius: 10px;
+  --box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ── Cart badge fix ──────────────── */
+.cart-badge-wrap {
+  position: relative;
+  display: inline-flex;
+  .badge {
+    position: absolute;
+    top: -4px; right: -6px;
+    background: #FF3B30;
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    pointer-events: none;
+    z-index: 10;
+  }
+}
+
+/* ── Qty controls ────────────────── */
+.qty-ctrl {
+  display: flex;
+  align-items: center;
+  background: var(--ms-primary);
+  border-radius: 8px;
+  overflow: hidden;
+  height: 30px;
+
+  button {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    &:active { background: rgba(0,0,0,0.15); }
+  }
+
+  span {
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    min-width: 22px;
+    text-align: center;
+  }
+}
+
+.out-of-stock-badge {
+  font-size: 10px; font-weight: 600; color: var(--ms-danger);
+  background: rgba(255,59,48,0.1); padding: 3px 8px;
+  border-radius: 6px; white-space: nowrap;
+}

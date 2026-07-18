@@ -16,8 +16,6 @@ export class LanguageSelectPage {
   constructor(public i18n: I18nService, private router: Router, private route: ActivatedRoute) {
     this.selected = this.i18n.current;
     this.fromProfile = this.route.snapshot.queryParams['from'] === 'profile';
-
-    // Only auto-skip on first-launch flow, not when user comes from profile
     if (!this.fromProfile && this.i18n.isLanguageSelected()) {
       this.router.navigate(['/login'], { replaceUrl: true });
     }
@@ -25,15 +23,13 @@ export class LanguageSelectPage {
 
   select(code: LangCode) {
     this.selected = code;
-    this.i18n.set(code);
+    this.i18n.set(code, true); // preview only — no reload
   }
 
   confirm() {
-    this.i18n.set(this.selected);
-    if (this.fromProfile) {
-      this.router.navigate(['/app/profile'], { replaceUrl: true });
-    } else {
-      this.router.navigate(['/login'], { replaceUrl: true });
-    }
+    // Save with reload=false → triggers window.location.reload()
+    // This applies the language across every page instantly
+    this.i18n.set(this.selected, false);
+    // Navigation handled by reload (app restarts from '' route)
   }
 }
