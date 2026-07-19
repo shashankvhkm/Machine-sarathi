@@ -67,7 +67,23 @@ export class ProductPage implements OnInit {
   }
 
   // ── Data loading ────────────────────────────────────────────────────────────
+  currentImageIndex = 0;
 
+  get allImages(): string[] {
+  if (!this.product) return [];
+  const imgs: string[] = [];
+  if (this.product.thumbnail) imgs.push(this.product.thumbnail);
+  if (this.product.images && Array.isArray(this.product.images)) {
+    imgs.push(...this.product.images.filter((i: string) => i !== this.product.thumbnail));
+  }
+  return imgs;
+  }
+
+onImageScroll(event: any) {
+  const el = event.target;
+  const width = el.clientWidth;
+  this.currentImageIndex = Math.round(el.scrollLeft / width);
+}
   videos: any[] = [];
   loadingVideos = false;
 

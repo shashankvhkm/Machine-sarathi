@@ -1,15 +1,9 @@
 <ion-header class="ion-no-border">
   <ion-toolbar>
     <div class="home-toolbar">
-      <div class="header-logo">
-        <svg width="30" height="30" viewBox="0 0 60 60" fill="none">
-          <rect x="2" y="22" width="38" height="30" rx="6" fill="white" opacity="0.9"/>
-          <rect x="22" y="8" width="24" height="16" rx="6" fill="white"/>
-          <rect x="40" y="22" width="4" height="22" rx="2" fill="#FFB800"/>
-          <polygon points="40,44 44,44 42,51" fill="#FFB800"/>
-          <ellipse cx="34" cy="12" rx="6" ry="5" fill="#FFB800"/>
-          <rect x="0" y="50" width="48" height="8" rx="4" fill="white" opacity="0.7"/>
-        </svg>
+      <div class="header-logo" routerLink="/app/profile" >
+          <img src="assets/logo.png" alt="Stitching Machine Sarathi" style="height: 38px; width: auto; border-radius: 50%;" >
+        
       </div>
       <div class="header-title">
         <span class="app-name">Stitching Machine Sarathi</span>
@@ -57,30 +51,30 @@
     </div>
   </div>
 
-  <!-- Categories with image -->
-  <div class="category-grid" *ngIf="!loading">
-    <div class="cat-card btn-animate"
-         *ngFor="let cat of categories; let i = index"
-         [style.--cat-clr]="catColors[i % catColors.length]"
-         (click)="openCategory(cat)">
-      <div class="cat-img-wrap">
-        <img *ngIf="cat.image" [src]="apiBase + cat.image" [alt]="cat.name">
-        <div class="cat-icon-fallback" *ngIf="!cat.image">
+ <!-- Categories with image -->
+<div class="category-grid" *ngIf="!loading">
+  <div class="cat-card btn-animate"
+       *ngFor="let cat of categories; let i = index"
+       [style.--cat-clr]="catColors[i % catColors.length]"
+       (click)="openCategory(cat)">
+    <div class="cat-img-wrap">
+        <img *ngIf="cat.image" [src]="apiBase + cat.image" [alt]="cat.name" class="cat-img">
+            <div class="cat-icon-fallback" *ngIf="!cat.image">
           <ion-icon name="construct"></ion-icon>
         </div>
-      </div>
-      <div class="cat-body">
-        <h3>{{ cat.name }}</h3>
-        <ion-icon name="arrow-forward-circle" class="cat-arrow"></ion-icon>
-      </div>
+    </div>
+    <div class="cat-body">
+      <h3>{{ cat.name }}</h3>
+      <ion-icon name="arrow-forward-circle" class="cat-arrow"></ion-icon>
     </div>
   </div>
+</div>
 
-  <div class="empty-state" *ngIf="!loading && categories.length === 0">
-    <ion-icon name="construct-outline"></ion-icon>
-    <h3>No categories yet</h3>
-    <p>Add categories from the admin panel</p>
-  </div>
+<div class="empty-state" *ngIf="!loading && categories.length === 0">
+  <ion-icon name="construct-outline"></ion-icon>
+  <h3>No categories yet</h3>
+  <p>Add categories from the admin panel</p>
+</div>
 
-  <div style="height:80px;"></div>
+<div style="height:80px;"></div>
 </ion-content>

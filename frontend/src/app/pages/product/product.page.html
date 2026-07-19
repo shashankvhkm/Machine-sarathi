@@ -37,17 +37,15 @@
 
   <!-- Image slider -->
   <div class="product-images">
-    <swiper-container [slidesPerView]="1" [pagination]="true">
-      <swiper-slide *ngIf="product.thumbnail">
-        <img [src]="apiBase + product.thumbnail" [alt]="product.name">
-      </swiper-slide>
-      <swiper-slide *ngFor="let img of product.images">
-        <img [src]="apiBase + img" [alt]="product.name">
-      </swiper-slide>
-      <swiper-slide *ngIf="!product.thumbnail && (!product.images || product.images.length === 0)">
-        <div class="img-placeholder"><ion-icon name="construct"></ion-icon></div>
-      </swiper-slide>
-    </swiper-container>
+      <div class="image-scroll" (scroll)="onImageScroll($event)" *ngIf="allImages.length > 0">
+      <img *ngFor="let img of allImages" [src]="apiBase + img" [alt]="product.name" class="scroll-img">
+      </div>
+      <div class="img-placeholder" *ngIf="allImages.length === 0">
+        <ion-icon name="construct"></ion-icon>
+      </div>
+        <div class="image-dots" *ngIf="allImages.length > 1">
+      <span *ngFor="let img of allImages; let i = index" class="dot" [class.active]="i === currentImageIndex"></span>
+    </div>
   </div>
 
   <!-- Product info -->
@@ -171,19 +169,26 @@
   </ion-refresher>
 
   <!-- Hero images -->
-  <div class="product-images">
-    <swiper-container [slidesPerView]="1" [pagination]="true">
-      <swiper-slide *ngIf="product.thumbnail">
-        <img [src]="apiBase + product.thumbnail" [alt]="product.name">
-      </swiper-slide>
-      <swiper-slide *ngFor="let img of product.images">
-        <img [src]="apiBase + img" [alt]="product.name">
-      </swiper-slide>
-      <swiper-slide *ngIf="!product.thumbnail && (!product.images || product.images.length === 0)">
-        <div class="img-placeholder"><ion-icon name="construct"></ion-icon></div>
-      </swiper-slide>
-    </swiper-container>
+<div style="width: 100%; height: 280px; position: relative; background: var(--ms-bg-card); overflow: hidden;">
+  <div 
+    style="width: 100%; height: 100%; display: flex; flex-direction: row; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;"
+    (scroll)="onImageScroll($event)"
+    *ngIf="allImages.length > 0">
+    <img *ngFor="let img of allImages" 
+         [src]="apiBase + img" 
+         [alt]="product.name"
+         style="width: 100%; height: 280px; flex: 0 0 100%; object-fit: cover; scroll-snap-align: start; display: block;">
   </div>
+  <div style="height: 280px; display: flex; align-items: center; justify-content: center;" *ngIf="allImages.length === 0">
+    <ion-icon name="construct" style="font-size: 80px; color: var(--ms-border);"></ion-icon>
+  </div>
+  <div style="position: absolute; bottom: 12px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px;" *ngIf="allImages.length > 1">
+    <span *ngFor="let img of allImages; let i = index" 
+          [style.width]="i === currentImageIndex ? '18px' : '7px'"
+          [style.background]="i === currentImageIndex ? 'white' : 'rgba(255,255,255,0.5)'"
+          style="height: 7px; border-radius: 4px; transition: all 0.2s;"></span>
+  </div>
+</div>
 
   <!-- Summary -->
   <div class="product-summary">

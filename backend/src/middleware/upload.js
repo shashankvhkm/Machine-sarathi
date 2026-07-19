@@ -22,7 +22,7 @@ const storage = multer.diskStorage({
 
 const fileFilter = (req, file, cb) => {
   const allowed = [
-    'image/jpeg', 'image/png', 'image/webp', 'image/gif',
+    'image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif',
     'video/mp4', 'video/mpeg', 'video/quicktime', 'video/webm', 'video/x-msvideo'
   ];
   if (allowed.includes(file.mimetype)) cb(null, true);
@@ -32,5 +32,5 @@ const fileFilter = (req, file, cb) => {
 module.exports = multer({
   storage,
   fileFilter,
-  limits: { fileSize: 500 * 1024 * 1024 } // 500MB
+   limits: { fileSize: 2 * 1024 * 1024 * 1024 } 
 });

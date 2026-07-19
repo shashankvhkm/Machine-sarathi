@@ -28,29 +28,40 @@
   display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 4px 12px;
 
   .cat-card {
-    border-radius: 14px; overflow: hidden; cursor: pointer;
-    border: 1px solid var(--ms-border); box-shadow: var(--ms-shadow);
-    background: var(--ms-bg-card);
-    animation: fadeInUp 0.35s ease both;
-    transition: transform 0.15s; &:active { transform: scale(0.96); }
+  border-radius: 14px; overflow: hidden; cursor: pointer;
+  border: 1px solid var(--ms-border); box-shadow: var(--ms-shadow);
+  background: var(--ms-bg-card);
+  animation: fadeInUp 0.35s ease both;
+  transition: transform 0.15s; &:active { transform: scale(0.96); }
 
-    .cat-img-wrap {
-      height: 110px; overflow: hidden; background: var(--ms-bg-elevated);
-      img { width: 100%; height: 100%; object-fit: cover; }
-      .cat-icon-fallback {
-        width: 100%; height: 100%;
-        display: flex; align-items: center; justify-content: center;
-        background: var(--cat-clr, #2874F0);
-        ion-icon { font-size: 40px; color: white; opacity: 0.8; }
-      }
-    }
+ .cat-img-wrap {
+  height: 140px;
+  overflow: hidden;
+  background: var(--ms-bg-elevated);
+  position: relative;
 
-    .cat-body {
-      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between;
-      h3 { font-size: 13px; font-weight: 700; margin: 0; color: var(--ms-text); }
-      .cat-arrow { font-size: 20px; color: var(--cat-clr, var(--ms-primary)); }
-    }
+  .cat-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
   }
+
+  .cat-icon-fallback {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--cat-clr, #2874F0);
+    ion-icon { font-size: 40px; color: white; opacity: 0.8; }
+  }
+}
+
+  .cat-body {
+    padding: 10px 12px; display: flex; align-items: center; justify-content: space-between;
+    h3 { font-size: 13px; font-weight: 700; margin: 0; color: var(--ms-text); }
+    .cat-arrow { font-size: 20px; color: var(--cat-clr, var(--ms-primary)); }
+  }
+}
 
   .cat-skeleton { height: 160px; border-radius: 14px; overflow: hidden; }
 } 

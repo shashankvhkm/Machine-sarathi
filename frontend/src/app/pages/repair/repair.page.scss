@@ -30,23 +30,56 @@
 }
 
 .video-wrap {
-  width: 100%; background: #000; position: relative;
-  video { width: 100%; display: block; max-height: 250px; object-fit: contain; }
+  width: 100%;
+  height: 56.25vw;      // maintains 16:9 based on screen width
+  max-height: 400px;    // caps it on larger/tablet screens
+  min-height: 200px;
+  background: #000;
+  position: relative;
+  overflow: hidden;
+
+  video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;   // fills the box completely, cropping if needed
+  }
 
   .locked-poster {
-    position: relative; width: 100%; height: 250px;
-    img { width: 100%; height: 100%; object-fit: cover; filter: blur(8px) brightness(0.4); }
+    position: absolute;   // ← fixed
+    inset: 0;              // ← added, so it fills the parent exactly
+    width: 100%;
+    height: 100%;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(8px) brightness(0.4);
+    }
+
     .lock-overlay {
-      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
-      justify-content: center; text-align: center; padding: 20px 28px;
-      .lock-icon-wrap { width: 64px; height: 64px; background: rgba(255,184,0,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; ion-icon { font-size: 34px; color: #FFB800; } }
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px 28px;
+
+      .lock-icon-wrap {
+        width: 64px; height: 64px; background: rgba(255,184,0,0.2);
+        border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        margin-bottom: 12px;
+        ion-icon { font-size: 34px; color: #FFB800; }
+      }
       h3 { font-size: 18px; font-weight: 700; color: white; margin: 0 0 8px; }
       p { color: rgba(255,255,255,0.75); font-size: 13px; margin: 0 0 18px; line-height: 1.5; }
       .buy-video-btn { --border-color: rgba(255,255,255,0.5); --color: white; --border-radius: 8px; }
     }
-  }
 }
-
+}
 .video-info-card {
   padding: 14px 16px;
   h2 { font-size: 16px; font-weight: 700; margin: 0 0 10px; color: var(--ms-text); }
