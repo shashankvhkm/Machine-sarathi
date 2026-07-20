@@ -5,6 +5,7 @@ import { ApiService } from '../../services/api.service';
 import { CartService } from '../../services/cart.service';
 import { I18nService } from '../../services/i18n.service';
 import { environment } from '../../../environments/environment';
+import { Location } from '@angular/common';
 
 @Component({ selector: 'app-shop', templateUrl: './shop.page.html', styleUrls: ['./shop.page.scss'] })
 export class ShopPage implements OnInit {
@@ -22,7 +23,8 @@ export class ShopPage implements OnInit {
     public i18n: I18nService,
     private api: ApiService, public cart: CartService,
     private router: Router, private route: ActivatedRoute,
-    private toast: ToastController
+    private toast: ToastController,
+    private location: Location,
   ) {}
 
   ngOnInit() {
@@ -41,7 +43,9 @@ export class ShopPage implements OnInit {
   loadCategories() {
     this.api.getCategories().subscribe({ next: (r: any) => this.categories = r.data || [] });
   }
-
+goBack() {
+  this.location.back();
+}
   selectCategory(slug: string | null) {
     this.selectedCategory = slug;
     if (this.activeTab === 'machines') this.loadProducts();
@@ -128,4 +132,6 @@ export class ShopPage implements OnInit {
     this.activeTab === 'machines' ? this.loadProducts() : this.loadParts();
     setTimeout(() => event.target.complete(), 800);
   }
+
+openPart(p: any) { this.router.navigate(['/app/part', p.id]); }
 }

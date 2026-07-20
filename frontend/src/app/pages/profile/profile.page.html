@@ -5,11 +5,18 @@
 <ion-content [fullscreen]="true">
   <div class="profile-card">
     <div class="avatar-wrap">
-      <ion-avatar (click)="changePhoto()">
-        <img [src]="user?.profile_image ? apiBase + user.profile_image : 'assets/avatar-placeholder.png'" alt="">
-      </ion-avatar>
-      <div class="cam-btn" (click)="changePhoto()"><ion-icon name="camera"></ion-icon></div>
+  <ion-avatar (click)="changePhoto()">
+    <img [src]="avatarPreview || (user?.profile_image ? apiBase + user.profile_image : 'assets/avatar-placeholder.png')" alt="">
+    <div class="avatar-uploading" *ngIf="uploadingPhoto">
+      <ion-spinner name="crescent"></ion-spinner>
     </div>
+  </ion-avatar>
+  <div class="cam-btn" (click)="changePhoto()"><ion-icon name="camera"></ion-icon></div>
+</div>
+
+<!-- Hidden native inputs — triggered programmatically, never shown directly -->
+<input #cameraInput type="file" accept="image/*" capture="user" style="display:none" (change)="onPhotoSelected($event)">
+<input #galleryInput type="file" accept="image/*" style="display:none" (change)="onPhotoSelected($event)">
     <div class="profile-info">
       <h2>{{ user?.full_name || '...' }}</h2>
       <p>{{ user?.email }}</p>
@@ -78,4 +85,41 @@
   </div>
 
   <div style="height:30px;"></div>
+
+  <!-- Edit Profile Modal -->
+  <ion-modal [isOpen]="showEditModal" (didDismiss)="closeEditModal()" class="edit-profile-modal">
+    <ng-template>
+      <ion-header class="ion-no-border">
+        <ion-toolbar>
+          <ion-title>Edit Profile</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeEditModal()">
+              <ion-icon slot="icon-only" name="close"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <div class="edit-form-group">
+          <label>Full Name</label>
+          <input type="text" [(ngModel)]="editForm.full_name" placeholder="Your full name" class="edit-input">
+        </div>
+        <div class="edit-form-group">
+          <label>Phone</label>
+          <input type="tel" [(ngModel)]="editForm.phone" placeholder="Your phone number" class="edit-input">
+        </div>
+        <div class="edit-form-group">
+          <label>Location</label>
+          <input type="text" [(ngModel)]="editForm.location" placeholder="City, State" class="edit-input">
+        </div>
+        <p class="edit-error" *ngIf="editError">{{ editError }}</p>
+        <ion-button expand="block" class="ms-btn-primary" style="margin-top:20px" [disabled]="savingEdit" (click)="saveEdit()">
+          {{ savingEdit ? 'Saving...' : 'Save Changes' }}
+        </ion-button>
+        <ion-button expand="block" fill="outline" style="margin-top:10px" (click)="closeEditModal()">
+          Cancel
+        </ion-button>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
 </ion-content>

@@ -62,7 +62,9 @@ export class CategoryDetailPage implements OnInit {
   openProduct(p: any) {
     this.router.navigate(['/app/product', p.id]);
   }
-
+openPart(p: any) {
+  this.router.navigate(['/app/part', p.id]);
+}
   openVideo(v: any) {
     this.router.navigate(['/app/repair'], { queryParams: { videoId: v.id } });
   }

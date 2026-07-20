@@ -1,5 +1,10 @@
 <ion-header class="ion-no-border">
   <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon slot="icon-only" name="arrow-back" color="light"></ion-icon>
+      </ion-button>
+    </ion-buttons>
     <ion-title>{{ i18n.t('shop.title') }}</ion-title>
     <ion-buttons slot="end">
       <div class="cart-badge-wrap">
@@ -84,7 +89,7 @@
       <h3>No spare parts found</h3>
     </div>
     <div class="prod-grid">
-      <div class="prod-card btn-animate" *ngFor="let p of parts">
+      <div class="prod-card btn-animate" *ngFor="let p of parts" (click)="openPart(p)">
         <div class="prod-img">
           <img [src]="p.thumbnail ? apiBase + p.thumbnail : 'assets/part-placeholder.png'" [alt]="p.name">
           <div class="stock-badge" *ngIf="p.stock <= 0">Out of Stock</div>

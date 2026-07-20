@@ -21,7 +21,7 @@
       { path: '/orders', label: 'Orders', icon: '📦' },
       { path: '/users', label: 'Users', icon: '👥' },
       { path: '/chat', label: 'Customer Chat', icon: '💬', badge: 0 },
-      { path: '/subscription-plans', label: 'Subscriptions', icon: '⭐' },
+      // { path: '/subscription-plans', label: 'Subscriptions', icon: '⭐' },
     ];
 
     constructor(private auth: AdminAuthService, private router: Router) {}

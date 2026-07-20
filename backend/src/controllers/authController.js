@@ -156,13 +156,12 @@ exports.resetPassword = async (req, res) => {
 exports.getMe = async (req, res) => {
   try {
     const result = await pool.query(
-      `SELECT u.*, 
-        (SELECT COUNT(*) FROM favourites WHERE user_id = u.id) as favourites_count,
-        (SELECT COUNT(*) FROM orders WHERE user_id = u.id) as orders_count,
-        (SELECT expires_at FROM user_subscriptions WHERE user_id = u.id AND status = 'active' AND expires_at > NOW() ORDER BY expires_at DESC LIMIT 1) as subscription_expires
-       FROM users u WHERE u.id = $1`,
-      [req.user.id]
-    );
+  `SELECT u.*, 
+    (SELECT COUNT(*) FROM favourites WHERE user_id = u.id) as favourites_count,
+    (SELECT COUNT(*) FROM orders WHERE user_id = u.id) as orders_count
+   FROM users u WHERE u.id = $1`,
+  [req.user.id]
+);
     const { password: _, ...userData } = result.rows[0];
     res.json({ success: true, data: userData });
   } catch (err) {

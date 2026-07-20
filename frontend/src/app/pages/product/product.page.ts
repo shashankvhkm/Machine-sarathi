@@ -6,6 +6,7 @@ import { CartService } from '../../services/cart.service';
 import { PaymentService } from '../../services/payment.service';
 import { AuthService } from '../../services/auth.service';
 import { environment } from '../../../environments/environment';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-product',
@@ -50,6 +51,7 @@ export class ProductPage implements OnInit {
     private auth: AuthService,
     private toast: ToastController,
     private alert: AlertController,
+    private location: Location,
   ) {}
 
   ngOnInit() {
@@ -94,7 +96,9 @@ onImageScroll(event: any) {
       error: () => (this.loadingVideos = false),
     });
   }
-
+goBack() {
+  this.location.back();
+}
   loadProduct() {
     this.loading = true;
     this.api.getProduct(this.productId).subscribe({

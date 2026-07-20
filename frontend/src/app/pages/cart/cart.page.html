@@ -1,6 +1,8 @@
 <ion-header class="ion-no-border">
   <ion-toolbar>
-    <ion-buttons slot="start"><ion-back-button defaultHref="/app/shop" color="light"></ion-back-button></ion-buttons>
+    <ion-button (click)="goBack()">
+    <ion-icon slot="icon-only" name="arrow-back" color="light"></ion-icon>
+  </ion-button>
     <ion-title>My Cart</ion-title>
   </ion-toolbar>
 </ion-header>

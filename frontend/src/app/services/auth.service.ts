@@ -25,11 +25,14 @@ export class AuthService {
   }
 
   getStoredUser(): any {
-    try {
-      const u = localStorage.getItem(USER_KEY);
-      return u ? JSON.parse(u) : null;
-    } catch { return null; }
-  }
+  try {
+    const token = localStorage.getItem(TOKEN_KEY);
+    if (!token) return null;   // no valid token → not logged in, regardless of leftover user data
+
+    const u = localStorage.getItem(USER_KEY);
+    return u ? JSON.parse(u) : null;
+  } catch { return null; }
+}
 
   updateUser(user: any) {
     try { localStorage.setItem(USER_KEY, JSON.stringify(user)); } catch {}

@@ -6,6 +6,8 @@ import { PaymentService } from '../../services/payment.service';
 import { CartService } from '../../services/cart.service';
 import { FabService } from '../../services/fab.service';
 import { environment } from '../../../environments/environment';
+import { Location } from '@angular/common';
+import { I18nService } from '../../services/i18n.service';
 
 
 @Component({ selector: 'app-repair', templateUrl: './repair.page.html', styleUrls: ['./repair.page.scss'] })
@@ -32,8 +34,10 @@ export class RepairPage implements OnInit, OnDestroy {
   private payment: PaymentService,
   private cart: CartService,
   private fab: FabService,
+    public i18n: I18nService,
   private toast: ToastController,
-  private alertController: AlertController
+  private alertController: AlertController,
+  private location: Location 
 ) {}
   ngOnInit() {
     this.route.queryParams.subscribe(params => {
@@ -72,13 +76,8 @@ async showPurchasePrompt() {
   onVideoPlay() { this.fab.hide(); }
   onVideoStop() { this.fab.show(); }
   goBack() {
-  if (this.videoId) {
-    this.videoId = null;
-    this.router.navigate(['/app/repair']);
-  } else {
-    this.router.navigate(['/app/home']);
-  }
-  }
+  this.location.back();
+}
   async addPartToCart(p: any) {
   this.cart.addItem(
     { item_type: 'part', item_id: p.id, name: p.name, price: p.price, thumbnail: p.thumbnail },
@@ -89,13 +88,14 @@ async showPurchasePrompt() {
   }
 
 
-  async playPreview() {
-  console.log(this.video);
+private readonly PREVIEW_LIMIT_SECONDS = 15;
+private previewLocked = false;
 
+async playPreview() {
   if (!this.video?.previewToken) {
     const t = await this.toast.create({
       message: 'Preview unavailable',
-      duration: 2000,
+      duration: 1500,
       color: 'danger'
     });
     await t.present();
@@ -103,30 +103,51 @@ async showPurchasePrompt() {
   }
 
   this.previewPlaying = true;
+  this.previewLocked = false;
 
   this.videoSrc =
     `${this.apiUrl}/videos/${this.video.id}/stream?token=${this.video.previewToken}`;
 
   setTimeout(() => {
     const player = document.querySelector('video') as HTMLVideoElement;
-
     if (!player) return;
-
+    player.muted = true
     player.play();
-
-    this.previewTimer = setTimeout(async () => {
-      player.pause();
-      player.currentTime = 0;
-
-      this.videoSrc = null;
-      this.previewPlaying = false;
-
-      
-
-      this.showPurchasePrompt();
-    }, 20000);
-
   }, 300);
+}
+
+// Fires continuously during normal playback
+onTimeUpdate(event: Event) {
+  if (!this.previewPlaying || this.previewLocked) return;
+  const player = event.target as HTMLVideoElement;
+  if (player.currentTime >= this.PREVIEW_LIMIT_SECONDS) {
+    this.cutOffPreview(player);
+  }
+}
+
+// Fires the moment the user drags/skips the seek bar — catches skips *before* they land past the cap
+onSeeking(event: Event) {
+  if (!this.previewPlaying || this.previewLocked) return;
+  const player = event.target as HTMLVideoElement;
+  if (player.currentTime >= this.PREVIEW_LIMIT_SECONDS) {
+    this.cutOffPreview(player);
+  }
+}
+
+private async cutOffPreview(player: HTMLVideoElement) {
+  this.previewLocked = true;
+  player.pause();
+  player.currentTime = 0;
+
+  this.videoSrc = null;
+  this.previewPlaying = false;
+
+  if (this.previewTimer) {
+    clearTimeout(this.previewTimer);
+    this.previewTimer = null;
+  }
+
+  await this.showPurchasePrompt();
 }
 
   // ── Video loading ─────────────────────────────────────────
@@ -146,16 +167,15 @@ async showPurchasePrompt() {
   this.video = null;
   this.videoSrc = null;
   this.relatedVideos = [];
+  this.previewPlaying = false;
+  this.previewLocked = false;
 
   this.api.getVideo(id).subscribe({
     next: (r: any) => {
       this.video = r.data;
 
       if (this.video.canWatch && this.video.streamToken) {
-        this.videoSrc =
-          `${this.apiUrl}/videos/${id}/stream?token=${this.video.streamToken}`;
-
-        // Ensure autoplay actually kicks in after DOM updates
+        this.videoSrc = `${this.apiUrl}/videos/${id}/stream?token=${this.video.streamToken}`;
         setTimeout(() => {
           const player = document.querySelector('video') as HTMLVideoElement;
           if (player) {
@@ -163,6 +183,9 @@ async showPurchasePrompt() {
             player.play().catch(err => console.warn('Autoplay blocked:', err));
           }
         }, 200);
+      } else if (this.video.previewToken) {
+        // Auto-start the 15s free preview for locked/paid videos
+        this.playPreview();
       }
     },
     error: (err) => {
@@ -180,10 +203,6 @@ async showPurchasePrompt() {
     this.fab.show(); // restore FAB before navigating to new video
     this.router.navigate([], { queryParams: { videoId: v.id }, queryParamsHandling: 'merge' });
   }
-
-  openSubscription() {
-  this.router.navigate(['/app/subscription']);
-  } 
 
   // ── Purchase individual video ─────────────────────────────
   async purchaseVideo() {

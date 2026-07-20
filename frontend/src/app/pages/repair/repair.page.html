@@ -1,13 +1,19 @@
 <ion-header class="ion-no-border">
   <ion-toolbar>
     <ion-buttons slot="start">
-    <ion-button (click)="goBack()">
-      <ion-icon name="arrow-back" color="light" slot="icon-only"></ion-icon>
-      </ion-button>
-    </ion-buttons>
+  <ion-button (click)="goBack()">
+    <ion-icon slot="icon-only" name="arrow-back" color="light"></ion-icon>
+  </ion-button>
+</ion-buttons>
     <div class="repair-header-logo" *ngIf="!videoId">
-      <img src="assets/logo.png" alt="Stitching Machine Sarathi" style="height: 38px; width: auto; border-radius: 50%;">
-      <ion-title style="padding-left: 6px;">Repair Guides</ion-title>
+      <svg width="22" height="22" viewBox="0 0 60 60" fill="none">
+        <rect x="2" y="22" width="38" height="30" rx="6" fill="white" opacity="0.9"/>
+        <rect x="22" y="8" width="24" height="16" rx="6" fill="white"/>
+        <rect x="40" y="22" width="4" height="22" rx="2" fill="#FFB800"/>
+        <ellipse cx="34" cy="12" rx="6" ry="5" fill="#FFB800"/>
+        <rect x="0" y="50" width="48" height="8" rx="4" fill="white" opacity="0.7"/>
+      </svg>
+      <ion-title style="padding-left: 6px;"><h1>{{ i18n.t('repair.title') }}</h1></ion-title>
     </div>
     <ion-title *ngIf="videoId">{{ video?.title || '' }}</ion-title>
   </ion-toolbar>
@@ -18,8 +24,8 @@
   <!-- ── ALL VIDEOS LIST ──────────────────────────────── -->
   <ng-container *ngIf="!videoId">
     <div class="repair-intro">
-      <h2>Expert Repair Guides</h2>
-      <p>Step-by-step video solutions for every stitching machine issue</p>
+      <p>{{ i18n.t('repair.intro') }}</p>
+      <p>{{ i18n.t('repair.intro_sub') }}</p>
     </div>
 
     <ion-searchbar
@@ -32,8 +38,8 @@
 
     <div class="empty-state" *ngIf="allVideos.length === 0 && !loading" style="padding-top: 60px;">
       <ion-icon name="videocam-outline"></ion-icon>
-      <h3>No videos yet</h3>
-      <p>Check back soon for repair guides</p>
+      <h3>{{ i18n.t('repair.no_videos') }}</h3>
+      <p>{{ i18n.t('empty.try') }}</p>
     </div>
 
     <div class="video-row btn-animate" *ngFor="let v of filteredVideos" (click)="selectVideo(v)">
@@ -69,53 +75,39 @@
   <!-- ── VIDEO PLAYER VIEW ────────────────────────────── -->
   <ng-container *ngIf="videoId && video">
 
-   
+    <!-- Player -->
+    <div class="video-wrap" (contextmenu)="blockContextMenu($event)">
+
       <!-- ✅ canWatch: render the actual video with FAB events wired -->
-<div class="video-wrap" (contextmenu)="blockContextMenu($event)"
-     style="position:relative; width:100%; height:56.25vw; max-height:400px; min-height:200px; background:#000; overflow:hidden;">
+      <video
+  #previewPlayer
+  *ngIf="videoSrc"
+  [src]="videoSrc"
+  controls
+  controlsList="nodownload noremoteplayback"
+  disablePictureInPicture
+  playsinline
+  (play)="onVideoPlay()"
+  (pause)="onVideoStop()"
+  (ended)="onVideoStop()"
+  (timeupdate)="onTimeUpdate($event)"
+  (seeking)="onSeeking($event)"
+  [poster]="video.thumbnail ? apiBase + video.thumbnail : ''">
+</video>
 
-  <video
-    *ngIf="videoSrc"
-    [src]="videoSrc"
-    controls
-    autoplay
-    muted
-    controlsList="nodownload noremoteplayback"
-    disablePictureInPicture
-    playsinline
-    (play)="onVideoPlay()"
-    (pause)="onVideoStop()"
-    (ended)="onVideoStop()"
-    [poster]="video.thumbnail ? apiBase + video.thumbnail : ''"
-    style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;">
-  </video>
-
-  <div class="locked-poster" *ngIf="!videoSrc && !previewPlaying"
-       style="position:absolute; inset:0; width:100%; height:100%;">
-    <img [src]="video.thumbnail ? apiBase + video.thumbnail : 'assets/video-thumb.png'" alt=""
-         style="width:100%; height:100%; object-fit:cover; filter:blur(8px) brightness(0.4); display:block;">
-
-    <div class="lock-overlay"
-         style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px 28px;">
-      <div class="lock-icon-wrap" style="width:64px;height:64px;background:rgba(255,184,0,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:12px;">
-        <ion-icon name="lock-closed" style="font-size:34px; color:#FFB800;"></ion-icon>
-      </div>
-      <h3 style="font-size:18px; font-weight:700; color:white; margin:0 0 8px;">Premium Video</h3>
-      <p style="color:rgba(255,255,255,0.75); font-size:13px; margin:0 0 18px; line-height:1.5;">
-        Watch a free 15-second preview or buy this video to watch the full repair guide.
-      </p>
-
-      <ion-button expand="block" color="success" class="btn-animate" (click)="playPreview()">
-        <ion-icon name="play-circle-outline" slot="start"></ion-icon>
-        Watch 15 Second Preview
-      </ion-button>
-
-      <ion-button expand="block" fill="outline" class="buy-video-btn btn-animate" style="margin-top:10px" [disabled]="purchasing" (click)="purchaseVideo()">
-        {{ purchasing ? 'Processing...' : 'Buy this video — ₹' + video.price }}
-      </ion-button>
-    </div>
-  </div>
+      <!-- 🔒 Locked: thumbnail only — zero video bytes sent -->
+      <div class="locked-poster" *ngIf="!videoSrc">
+        <img [src]="video.thumbnail ? apiBase + video.thumbnail : 'assets/video-thumb.png'" alt="">
+        <div class="lock-overlay">
+  <div class="lock-icon-wrap"><ion-icon name="lock-closed"></ion-icon></div>
+  <h3>Premium Video</h3>
+  <p>Buy this video to watch the full repair guide</p>
+  <ion-button expand="block" fill="outline" class="buy-video-btn btn-animate" style="margin-top:10px" [disabled]="purchasing" (click)="purchaseVideo()">
+    {{ purchasing ? 'Processing...' : 'Buy this video — ₹' + video.price }}
+  </ion-button>
 </div>
+      </div>
+    </div>
 
     <!-- Video info -->
     <div class="video-info-card">
@@ -152,7 +144,7 @@
             <p>{{ p.name }}</p>
             <span class="rp-price">₹{{ p.price | number }}</span>
           </div>
-          <ion-button size="small" class="ms-btn-primary" (click)="addPartToCart(p)">Buy</ion-button>
+          <ion-button size="small" class="ms-btn-primary" routerLink="/app/shop">Buy</ion-button>
         </div>
       </div>
     </div>

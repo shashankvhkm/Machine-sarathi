@@ -79,7 +79,7 @@
       <h3>No parts listed yet</h3>
     </div>
     <div class="parts-grid">
-      <div class="part-card" *ngFor="let p of parts">
+      <div class="part-card" *ngFor="let p of parts" (click)="openPart(p)">
         <div class="part-stock-badge" *ngIf="p.stock <= 0">Out of Stock</div>
         <img [src]="p.thumbnail ? apiBase + p.thumbnail : 'assets/part-placeholder.png'" alt="">
         <div class="part-info">

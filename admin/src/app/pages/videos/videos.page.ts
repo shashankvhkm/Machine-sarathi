@@ -154,13 +154,16 @@ export class VideosPageComponent implements OnInit {
   constructor(private api: AdminApiService) {}
 
   ngOnInit() {
-    this.api.getProducts().subscribe({ next: (r: any) => { this.products = r.data; if (this.products.length) { this.selectedProduct = this.products[0].id; this.loadVideos(); } } });
-  }
+  this.api.getProducts().subscribe({ next: (r: any) => { this.products = r.data; this.loadVideos(); } });
+}
 
   loadVideos() {
-    if (!this.selectedProduct) return;
-    this.api.getVideosByProduct(this.selectedProduct).subscribe({ next: (r: any) => this.videos = r.data });
-  }
+  const request = this.selectedProduct
+    ? this.api.getVideosByProduct(this.selectedProduct)
+    : this.api.getAllVideos();
+
+  request.subscribe({ next: (r: any) => this.videos = r.data });
+}
 
   openForm(v?: any) {
     this.editing = v || null;

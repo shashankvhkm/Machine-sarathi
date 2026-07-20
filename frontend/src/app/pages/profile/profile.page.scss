@@ -4,6 +4,12 @@
   .avatar-wrap { position: relative; margin-bottom: 12px;
     ion-avatar { width: 84px; height: 84px; border: 3px solid rgba(255,255,255,0.5); cursor: pointer; }
     .cam-btn { position: absolute; bottom: 0; right: 0; width: 26px; height: 26px; background: #FFB800; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; ion-icon { font-size: 14px; color: #1A1A1A; } }
+  }.avatar-uploading {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    ion-spinner { color: white; }
   }
   .profile-info { text-align: center; margin-bottom: 14px;
     h2 { font-size: 18px; font-weight: 700; color: white; margin: 0 0 3px; }
@@ -32,4 +38,30 @@
 .app-brand { display: flex; align-items: center; gap: 12px; padding: 20px 16px; margin-top: 8px;
   .brand-name { font-size: 13px; font-weight: 700; color: var(--ms-text); margin: 0 0 2px; }
   .brand-version { font-size: 11px; color: var(--ms-text-muted); margin: 0; }
+}
+.edit-form-group {
+  margin-bottom: 18px;
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ms-text-secondary);
+    margin-bottom: 6px;
+  }
+  .edit-input {
+    width: 100%;
+    background: var(--ms-bg-card);
+    border: 1px solid var(--ms-border);
+    border-radius: 10px;
+    color: var(--ms-text);
+    font-size: 15px;
+    padding: 12px 14px;
+    outline: none;
+    &:focus { border-color: var(--ms-primary); }
+  }
+}
+.edit-error {
+  color: var(--ms-danger);
+  font-size: 13px;
+  margin: -8px 0 0;
 }

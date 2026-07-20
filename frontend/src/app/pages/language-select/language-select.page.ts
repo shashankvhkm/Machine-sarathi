@@ -11,7 +11,7 @@ import { LangCode } from '../../services/translations';
 export class LanguageSelectPage {
   selected: LangCode = 'en';
   languages = this.i18n.languages;
-  private fromProfile = false;
+  fromProfile = false;
 
   constructor(public i18n: I18nService, private router: Router, private route: ActivatedRoute) {
     this.selected = this.i18n.current;
@@ -27,9 +27,16 @@ export class LanguageSelectPage {
   }
 
   confirm() {
-    // Save with reload=false → triggers window.location.reload()
-    // This applies the language across every page instantly
-    this.i18n.set(this.selected, false);
-    // Navigation handled by reload (app restarts from '' route)
+  this.i18n.set(this.selected, false);
+  if (this.fromProfile) {
+    // Change the URL to Profile now, so the reload (fired ~80ms later inside i18n.set)
+    // lands back on Profile instead of reloading this page.
+    this.router.navigate(['/app/profile']);
   }
+  // If not fromProfile, first-launch flow is unchanged — reload lands here,
+  // then ngOnInit's isLanguageSelected() check redirects to /login.
+}
+goBackToProfile() {
+  this.router.navigate(['/app/profile']);
+}
 }

@@ -336,13 +336,14 @@ exports.getByCategory = async (req, res) => {
 exports.create = async (req, res) => {
   try {
     const { product_id, title, description, duration, is_free, price } = req.body;
+const durationValue = duration ? parseInt(duration, 10) : null;
     const video_url = req.files?.video?.[0] ? `/uploads/videos/${req.files.video[0].filename}` : req.body.video_url;
     const thumbnail = req.files?.thumbnail?.[0] ? `/uploads/images/${req.files.thumbnail[0].filename}` : null;
 
     const result = await pool.query(
       `INSERT INTO videos (product_id, title, description, video_url, thumbnail, duration, is_free, price)
        VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *`,
-      [product_id, title, description, video_url, thumbnail, duration, is_free !== 'false', parseFloat(price) || 0]
+      [product_id, title, description, video_url, thumbnail, durationValue, is_free !== 'false', parseFloat(price) || 0]
     );
     res.json({ success: true, data: result.rows[0] });
   } catch (err) {
@@ -353,6 +354,7 @@ exports.create = async (req, res) => {
 exports.update = async (req, res) => {
   try {
     const { title, description, duration, is_free, price, is_active } = req.body;
+const durationValue = duration ? parseInt(duration, 10) : null;
 
     const existing = await pool.query('SELECT video_url, thumbnail FROM videos WHERE id=$1', [req.params.id]);
     const current = existing.rows[0];
@@ -363,7 +365,7 @@ exports.update = async (req, res) => {
     const result = await pool.query(
       `UPDATE videos SET title=$1, description=$2, video_url=$3, thumbnail=$4, duration=$5, is_free=$6, price=$7, is_active=$8, updated_at=NOW()
        WHERE id=$9 RETURNING *`,
-      [title, description, video_url, thumbnail, duration, is_free !== 'false', parseFloat(price) || 0, is_active !== 'false', req.params.id]
+      [title, description, video_url, thumbnail, durationValue, is_free !== 'false', parseFloat(price) || 0, is_active !== 'false', req.params.id]
     );
 
     res.json({ success: true, data: result.rows[0] });
