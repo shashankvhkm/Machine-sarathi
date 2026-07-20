@@ -208,7 +208,7 @@ ON CONFLICT DO NOTHING;
 
 -- Insert default admin
 INSERT INTO users (full_name, email, password, role, is_verified) VALUES
-('Admin', 'admin@machinesarathi.com', '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin', true)
+('Admin', 'kanekikenofficial24@gmail.com', '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin', true)
 ON CONFLICT DO NOTHING;
 
 -- Saved delivery addresses (India only). A user must have at least one before they can place their first order.

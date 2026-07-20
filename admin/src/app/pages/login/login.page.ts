@@ -9,19 +9,34 @@ import { AdminAuthService } from '../../services/admin-auth.service';
         <div class="login-logo">⚙️</div>
         <h1>Machine Sarathi</h1>
         <p>Admin Panel Login</p>
-        <div class="form-group">
-          <label>Email</label>
-          <input type="email" [(ngModel)]="email" placeholder="admin&#64;machinesarathi.com">
-        </div>
-        <div class="form-group">
-          <label>Password</label>
-          <input type="password" [(ngModel)]="password" placeholder="••••••••" (keydown.enter)="login()">
-        </div>
-        <div class="error" *ngIf="error">{{ error }}</div>
-        <button class="login-btn" (click)="login()" [disabled]="loading">
-          {{ loading ? 'Logging in...' : 'Login' }}
-        </button>
-        <p class="hint">Default: admin&#64;machinesarathi.com / password</p>
+
+        <ng-container *ngIf="!otpStep">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" [(ngModel)]="email" placeholder="admin&#64;machinesarathi.com">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" [(ngModel)]="password" placeholder="••••••••" (keydown.enter)="login()">
+          </div>
+          <div class="error" *ngIf="error">{{ error }}</div>
+          <button class="login-btn" (click)="login()" [disabled]="loading">
+            {{ loading ? 'Logging in...' : 'Login' }}
+          </button>
+         
+        </ng-container>
+
+        <ng-container *ngIf="otpStep">
+          <p class="hint" style="margin-bottom:16px;">Enter the code sent to {{ email }}</p>
+          <div class="form-group">
+            <label>OTP Code</label>
+            <input type="text" [(ngModel)]="otpCode" maxlength="6" placeholder="6-digit code" (keydown.enter)="verifyOtp()">
+          </div>
+          <div class="error" *ngIf="error">{{ error }}</div>
+          <button class="login-btn" (click)="verifyOtp()" [disabled]="loading">
+            {{ loading ? 'Verifying...' : 'Verify' }}
+          </button>
+        </ng-container>
       </div>
     </div>
   `,
@@ -39,13 +54,32 @@ import { AdminAuthService } from '../../services/admin-auth.service';
   `]
 })
 export class LoginPageComponent {
-  email = 'admin@machinesarathi.com'; password = 'password'; loading = false; error = '';
+  email = ''; password = ''; loading = false; error = '';
+  
+  otpStep = false; otpCode = '';
+
   constructor(private auth: AdminAuthService) {}
+
   login() {
     this.loading = true; this.error = '';
     this.auth.login(this.email, this.password).subscribe({
-      next: (r: any) => { this.loading = false; try { this.auth.setSession(r.data.token, r.data.user); } catch (e: any) { this.error = e.message; } },
+      next: (r: any) => {
+        this.loading = false;
+        if (r.data.otpRequired) { this.otpStep = true; return; }
+        try { this.auth.setSession(r.data.token, r.data.user); } catch (e: any) { this.error = e.message; }
+      },
       error: (err) => { this.loading = false; this.error = err.error?.message || 'Login failed'; }
+    });
+  }
+
+  verifyOtp() {
+    this.loading = true; this.error = '';
+    this.auth.verifyOtp(this.email, this.otpCode).subscribe({
+      next: (r: any) => {
+        this.loading = false;
+        try { this.auth.setSession(r.data.token, r.data.user); } catch (e: any) { this.error = e.message; }
+      },
+      error: (err) => { this.loading = false; this.error = err.error?.message || 'Invalid code'; }
     });
   }
 }
