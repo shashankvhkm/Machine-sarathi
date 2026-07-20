@@ -26,6 +26,7 @@ exports.createOrder = async (req, res) => {
       }
     });
   } catch (err) {
-    res.status(500).json({ success: false, message: err.message || 'Could not create payment order' });
-  }
+  console.error('createOrder error:', err.message);
+  res.status(500).json({ success: false, message: err.message || 'Could not create payment order' });
+}
 };

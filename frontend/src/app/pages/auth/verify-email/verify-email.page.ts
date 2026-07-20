@@ -1,5 +1,5 @@
 import { Component, ViewChildren, QueryList, ElementRef } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { ApiService } from '../../../services/api.service';
 import { AuthService } from '../../../services/auth.service';
 
@@ -9,10 +9,15 @@ export class VerifyEmailPage {
   email = ''; devCode = ''; code = ['','','','','',''];
   loading = false; error = ''; resendCooldown = 0;
 
-  constructor(private api: ApiService, private auth: AuthService, private router: Router) {
+  constructor(
+    private api: ApiService,
+    private auth: AuthService,
+    private router: Router,
+    private route: ActivatedRoute
+  ) {
     const nav = this.router.getCurrentNavigation();
     const state = nav?.extras?.state as any || history.state;
-    this.email = state?.email || '';
+    this.email = state?.email || this.route.snapshot.queryParams['email'] || '';
     this.devCode = state?.code || '';
   }
 

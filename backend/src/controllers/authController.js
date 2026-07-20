@@ -1,3 +1,5 @@
+
+const { sendOtpEmail } = require('../utils/mailer');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { v4: uuidv4 } = require('uuid');
@@ -13,22 +15,40 @@ const generateCode = () => Math.floor(100000 + Math.random() * 900000).toString(
 
 exports.register = async (req, res) => {
   try {
-    const { full_name, email, password } = req.body;
-    const exists = await pool.query('SELECT id FROM users WHERE email = $1', [email]);
-    if (exists.rows[0]) return res.status(400).json({ success: false, message: 'Email already registered' });
+    const { full_name, password } = req.body;
+    const email = req.body.email.trim().toLowerCase();
+
+    const exists = await pool.query('SELECT id, is_verified FROM users WHERE email = $1', [email]);
+
+    if (exists.rows[0] && exists.rows[0].is_verified) {
+      return res.status(400).json({ success: false, message: 'Email already registered' });
+    }
 
     const hashed = await bcrypt.hash(password, 10);
     const code = generateCode();
     const expires = new Date(Date.now() + 10 * 60 * 1000);
 
-    const result = await pool.query(
-      `INSERT INTO users (full_name, email, password, verification_code, verification_expires)
-       VALUES ($1, $2, $3, $4, $5) RETURNING id, full_name, email, role`,
-      [full_name, email, hashed, code, expires]
-    );
+    let result;
+    if (exists.rows[0]) {
+      result = await pool.query(
+        `UPDATE users SET full_name = $1, password = $2, verification_code = $3, verification_expires = $4
+         WHERE email = $5 RETURNING id, full_name, email, role`,
+        [full_name, hashed, code, expires, email]
+      );
+    } else {
+      result = await pool.query(
+        `INSERT INTO users (full_name, email, password, verification_code, verification_expires)
+         VALUES ($1, $2, $3, $4, $5) RETURNING id, full_name, email, role`,
+        [full_name, email, hashed, code, expires]
+      );
+    }
 
-    // In production, send email. For now return code in response (dev mode)
     console.log(`Verification code for ${email}: ${code}`);
+    try {
+      await sendOtpEmail(email, code);
+    } catch (mailErr) {
+      console.error('Failed to send OTP email:', mailErr.message);
+    }
 
     res.json({
       success: true,
@@ -42,7 +62,8 @@ exports.register = async (req, res) => {
 
 exports.verifyEmail = async (req, res) => {
   try {
-    const { email, code } = req.body;
+    const email = req.body.email.trim().toLowerCase();
+    const { code } = req.body;
     const result = await pool.query(
       'SELECT * FROM users WHERE email = $1 AND verification_code = $2 AND verification_expires > NOW()',
       [email, code]
@@ -71,6 +92,11 @@ exports.resendCode = async (req, res) => {
       [code, expires, email]
     );
     console.log(`New verification code for ${email}: ${code}`);
+    try {
+      await sendOtpEmail(email, code);
+    } catch (mailErr) {
+      console.error('Failed to send OTP email:', mailErr.message);
+    }
     res.json({ success: true, message: 'Code resent', data: { verificationCode: process.env.NODE_ENV === 'development' ? code : undefined } });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
