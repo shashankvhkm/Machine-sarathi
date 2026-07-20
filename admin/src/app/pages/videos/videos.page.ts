@@ -91,7 +91,7 @@ import { environment } from '../../../environments/environment';
             <div class="form-row">
               <div class="form-group">
                 <label>Duration (seconds)</label>
-                <input type="number" [(ngModel)]="form.duration" placeholder="e.g. 300">
+                <input type="number" [(ngModel)]="form.duration" placeholder="e.g. 300 required">
               </div>
               <div class="form-group">
                 <label>Video Type</label>

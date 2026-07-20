@@ -36,11 +36,26 @@ exports.getOne = async (req, res) => {
 exports.getCategories = async (req, res) => {
   try {
     const result = await pool.query(
-      'SELECT id, name, slug, description, image FROM categories WHERE is_active = true ORDER BY name'
+      `SELECT
+          id,
+          name,
+          slug,
+          icon,
+          image,
+          created_at
+       FROM categories
+       ORDER BY name`
     );
-    res.json({ success: true, data: result.rows });
+
+    res.json({
+      success: true,
+      data: result.rows
+    });
   } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
+    res.status(500).json({
+      success: false,
+      message: err.message
+    });
   }
 };
 

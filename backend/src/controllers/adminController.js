@@ -63,25 +63,3 @@ exports.updateOrderStatus = async (req, res) => {
     res.status(500).json({ success: false, message: err.message });
   }
 };
-
-exports.getSubscriptionPlans = async (req, res) => {
-  try {
-    const result = await pool.query('SELECT * FROM subscription_plans ORDER BY duration_months');
-    res.json({ success: true, data: result.rows });
-  } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
-  }
-};
-
-exports.updateSubscriptionPlan = async (req, res) => {
-  try {
-    const { name, price, description, features, is_active } = req.body;
-    const result = await pool.query(
-      'UPDATE subscription_plans SET name=$1, price=$2, description=$3, features=$4, is_active=$5 WHERE id=$6 RETURNING *',
-      [name, price, description, JSON.stringify(features), is_active, req.params.id]
-    );
-    res.json({ success: true, data: result.rows[0] });
-  } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
-  }
-};

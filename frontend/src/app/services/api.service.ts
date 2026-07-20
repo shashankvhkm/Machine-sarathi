@@ -22,6 +22,7 @@ export class ApiService {
   getCategories()            { return this.http.get(`${this.base}/products/categories`); }
 
   // ── Videos ──────────────────────────────────────────────────────────────────
+  getAllVideos() { return this.http.get(`${this.base}/videos`); }
   getVideosByProduct(productId: string) { return this.http.get(`${this.base}/videos/product/${productId}`); }
   getVideo(id: string)                  { return this.http.get(`${this.base}/videos/${id}`); }
   getRelatedVideos(id: string)          { return this.http.get(`${this.base}/videos/${id}/related`); }
@@ -82,9 +83,6 @@ export class ApiService {
   getHistory() { return this.http.get(`${this.base}/profile/history`); }
 
   // ── Subscriptions ────────────────────────────────────────────────────────────
-  getPlans()          { return this.http.get(`${this.base}/subscriptions/plans`); }
-  getMySubscription() { return this.http.get(`${this.base}/subscriptions/my`); }
-  subscribe(data: any){ return this.http.post(`${this.base}/subscriptions/subscribe`, data); }
   purchaseVideo(data: any) { return this.http.post(`${this.base}/subscriptions/purchase-video`, data); }
 
   // ── Chat ─────────────────────────────────────────────────────────────────────

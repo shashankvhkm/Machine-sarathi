@@ -3,14 +3,6 @@ const fs = require('fs');
 const path = require('path');
 const { issueStreamToken, verifyStreamToken } = require('../utils/videoToken');
 
-const hasActiveSubscription = async (userId) => {
-  const result = await pool.query(
-    `SELECT id FROM user_subscriptions WHERE user_id = $1 AND status = 'active' AND expires_at > NOW()`,
-    [userId]
-  );
-  return result.rows.length > 0;
-};
-
 const hasPurchasedVideo = async (userId, videoId) => {
   const result = await pool.query(
     'SELECT id FROM video_purchases WHERE user_id = $1 AND video_id = $2',
@@ -18,7 +10,23 @@ const hasPurchasedVideo = async (userId, videoId) => {
   );
   return result.rows.length > 0;
 };
-
+// GET /api/videos — all videos for the repair page
+exports.getAll = async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT v.id, v.title, v.description, v.thumbnail, v.duration,
+              v.is_free, v.price, v.views,
+              p.name as product_name, p.id as product_id
+       FROM videos v
+       LEFT JOIN products p ON v.product_id = p.id
+       WHERE v.is_active = true
+       ORDER BY v.created_at DESC`
+    );
+    res.json({ success: true, data: result.rows });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
 exports.getByProduct = async (req, res) => {
   try {
     const result = await pool.query(
@@ -42,10 +50,7 @@ exports.getOne = async (req, res) => {
     let canWatch = v.is_free;
     let accessType = 'free';
 
-    if (!canWatch && req.user) {
-      if (await hasActiveSubscription(req.user.id)) { canWatch = true; accessType = 'subscription'; }
-      if (!canWatch && await hasPurchasedVideo(req.user.id, v.id)) { canWatch = true; accessType = 'purchased'; }
-    }
+  
 
     const related = await pool.query(
       'SELECT id, name, thumbnail, price FROM parts WHERE product_id = $1 AND is_active = true LIMIT 5',
@@ -174,9 +179,7 @@ exports.stream = async (req, res) => {
     const v = video.rows[0];
 
     let allowed = v.is_free;
-    if (!allowed) {
-      allowed = (await hasActiveSubscription(decoded.uid)) || (await hasPurchasedVideo(decoded.uid, v.id));
-    }
+   
     if (!allowed) return res.status(403).json({ success: false, message: 'Access denied' });
 
     const filePath = path.join(__dirname, '../..', v.video_url);
@@ -230,16 +233,34 @@ exports.getByCategory = async (req, res) => {
 exports.create = async (req, res) => {
   try {
     const { product_id, title, description, duration, is_free, price } = req.body;
-    const video_url = req.files?.video?.[0] ? `/uploads/videos/${req.files.video[0].filename}` : req.body.video_url;
-    const thumbnail = req.files?.thumbnail?.[0] ? `/uploads/images/${req.files.thumbnail[0].filename}` : null;
+
+    // Works with any field name the admin sends (video, videoFile, file, etc.)
+    const videoFile = req.files?.find(f => f.mimetype.startsWith('video/'));
+    const thumbFile = req.files?.find(f => f.mimetype.startsWith('image/'));
+
+    const video_url = videoFile
+      ? `/uploads/videos/${videoFile.filename}`
+      : (req.body.video_url || null);
+
+    const thumbnail = thumbFile
+      ? `/uploads/images/${thumbFile.filename}`
+      : (req.body.thumbnail || null);
+
+    if (!video_url) {
+      return res.status(400).json({ success: false, message: 'Video file or URL is required' });
+    }
 
     const result = await pool.query(
       `INSERT INTO videos (product_id, title, description, video_url, thumbnail, duration, is_free, price)
        VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *`,
-      [product_id, title, description, video_url, thumbnail, duration, is_free !== 'false', parseFloat(price) || 0]
+      [product_id || null, title, description, video_url, thumbnail,
+       duration ? parseInt(duration) : null,
+       is_free === 'false' || is_free === false ? false : true,
+       parseFloat(price) || 0]
     );
     res.json({ success: true, data: result.rows[0] });
   } catch (err) {
+    console.error('Video create error:', err.message);
     res.status(500).json({ success: false, message: err.message });
   }
 };
@@ -249,19 +270,29 @@ exports.update = async (req, res) => {
     const { title, description, duration, is_free, price, is_active } = req.body;
 
     const existing = await pool.query('SELECT video_url, thumbnail FROM videos WHERE id=$1', [req.params.id]);
-    const current = existing.rows[0];
+    if (!existing.rows[0]) return res.status(404).json({ success: false, message: 'Not found' });
+    const cur = existing.rows[0];
 
-    const video_url = req.files?.video?.[0] ? `/uploads/videos/${req.files.video[0].filename}` : current.video_url;
-    const thumbnail = req.files?.thumbnail?.[0] ? `/uploads/images/${req.files.thumbnail[0].filename}` : current.thumbnail;
+    const videoFile = req.files?.find(f => f.mimetype.startsWith('video/'));
+    const thumbFile = req.files?.find(f => f.mimetype.startsWith('image/'));
+
+    const video_url = videoFile ? `/uploads/videos/${videoFile.filename}` : cur.video_url;
+    const thumbnail = thumbFile ? `/uploads/images/${thumbFile.filename}` : cur.thumbnail;
 
     const result = await pool.query(
-      `UPDATE videos SET title=$1, description=$2, video_url=$3, thumbnail=$4, duration=$5, is_free=$6, price=$7, is_active=$8, updated_at=NOW()
+      `UPDATE videos SET title=$1, description=$2, video_url=$3, thumbnail=$4,
+       duration=$5, is_free=$6, price=$7, is_active=$8, updated_at=NOW()
        WHERE id=$9 RETURNING *`,
-      [title, description, video_url, thumbnail, duration, is_free !== 'false', parseFloat(price) || 0, is_active !== 'false', req.params.id]
+      [title, description, video_url, thumbnail,
+       duration ? parseInt(duration) : null,
+       is_free === 'false' || is_free === false ? false : true,
+       parseFloat(price) || 0,
+       is_active !== 'false',
+       req.params.id]
     );
-
     res.json({ success: true, data: result.rows[0] });
   } catch (err) {
+    console.error('Video update error:', err.message);
     res.status(500).json({ success: false, message: err.message });
   }
 };

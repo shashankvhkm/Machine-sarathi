@@ -17,7 +17,6 @@ import { PartsPageComponent } from './pages/parts/parts.page';
 import { UsersPageComponent } from './pages/users/users.page';
 import { OrdersPageComponent } from './pages/orders/orders.page';
 import { ChatPageComponent } from './pages/chat/chat.page';
-import { SubscriptionPlansPageComponent } from './pages/subscription-plans/subscription-plans.page';
 import { ReviewsPageComponent } from './pages/reviews/reviews.page';
 
 const routes: Routes = [
@@ -30,15 +29,15 @@ const routes: Routes = [
   { path: 'users', component: UsersPageComponent, canActivate: [AdminGuard] },
   { path: 'orders', component: OrdersPageComponent, canActivate: [AdminGuard] },
   { path: 'chat', component: ChatPageComponent, canActivate: [AdminGuard] },
-  { path: 'subscription-plans', component: SubscriptionPlansPageComponent, canActivate: [AdminGuard] },
-  { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
+  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+  { path: 'categories', loadChildren: () => import('./pages/categories/categories.module').then(m => m.CategoriesModule) },
 ];
 
 @NgModule({
   declarations: [
     AppComponent, LoginPageComponent, DashboardPageComponent, ProductsPageComponent,
     VideosPageComponent, PartsPageComponent, UsersPageComponent,
-    OrdersPageComponent, ChatPageComponent, SubscriptionPlansPageComponent,
+    OrdersPageComponent, ChatPageComponent,
     ReviewsPageComponent
   ],
   imports: [BrowserModule, HttpClientModule, FormsModule, ReactiveFormsModule, CommonModule, RouterModule.forRoot(routes)],

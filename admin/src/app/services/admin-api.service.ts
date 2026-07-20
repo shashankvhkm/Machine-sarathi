@@ -50,7 +50,5 @@ export class AdminApiService {
   getMessages(roomId: string) { return this.http.get(`${this.base}/chat/rooms/${roomId}/messages`); }
   sendMessage(data: any) { return this.http.post(`${this.base}/chat/send`, data); }
 
-  // Subscription plans
-  getSubscriptionPlans() { return this.http.get(`${this.base}/admin/subscription-plans`); }
-  updateSubscriptionPlan(id: string, data: any) { return this.http.put(`${this.base}/admin/subscription-plans/${id}`, data); }
+
 }

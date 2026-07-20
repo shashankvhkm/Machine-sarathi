@@ -12,12 +12,12 @@ const partRoutes         = require('./routes/parts');
 const orderRoutes        = require('./routes/orders');
 const profileRoutes      = require('./routes/profile');
 const chatRoutes         = require('./routes/chat');
-const subscriptionRoutes = require('./routes/subscriptions');
 const adminRoutes        = require('./routes/admin');
 const paymentRoutes      = require('./routes/payments');
 const addressRoutes      = require('./routes/addresses');
 const reviewRoutes       = require('./routes/reviews');
 const partReviewRoutes   = require('./routes/partReviews');
+const categoryRoutes = require('./routes/categories');
 
 const { setupSocketIO } = require('./utils/socket');
 
@@ -68,12 +68,12 @@ app.use('/api/parts',         partRoutes);
 app.use('/api/orders',        orderRoutes);
 app.use('/api/profile',       profileRoutes);
 app.use('/api/chat',          chatRoutes);
-app.use('/api/subscriptions', subscriptionRoutes);
 app.use('/api/admin',         adminRoutes);
 app.use('/api/payments',      paymentRoutes);
 app.use('/api/addresses',     addressRoutes);
 app.use('/api/reviews',       reviewRoutes);
 app.use('/api/part-reviews',  partReviewRoutes);
+app.use('/api/categories', categoryRoutes);
 
 app.get('/api/health', (req, res) => res.json({ status: 'OK', timestamp: new Date() }));
 

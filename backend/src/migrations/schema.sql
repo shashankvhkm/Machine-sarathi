@@ -21,36 +21,13 @@ CREATE TABLE IF NOT EXISTS users (
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- Subscription plans
-CREATE TABLE IF NOT EXISTS subscription_plans (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  name VARCHAR(100) NOT NULL,
-  duration_months INTEGER NOT NULL,
-  price DECIMAL(10,2) NOT NULL,
-  description TEXT,
-  features JSONB DEFAULT '[]',
-  is_active BOOLEAN DEFAULT true,
-  created_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- User subscriptions
-CREATE TABLE IF NOT EXISTS user_subscriptions (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
-  plan_id UUID REFERENCES subscription_plans(id),
-  starts_at TIMESTAMPTZ NOT NULL,
-  expires_at TIMESTAMPTZ NOT NULL,
-  status VARCHAR(20) DEFAULT 'active' CHECK (status IN ('active', 'expired', 'cancelled')),
-  payment_reference VARCHAR(255),
-  created_at TIMESTAMPTZ DEFAULT NOW()
-);
-
 -- Categories
 CREATE TABLE IF NOT EXISTS categories (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   name VARCHAR(100) NOT NULL,
   slug VARCHAR(100) UNIQUE NOT NULL,
   icon VARCHAR(100),
+  image VARCHAR(500),
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 ALTER TABLE categories ADD COLUMN IF NOT EXISTS image VARCHAR(500);
@@ -190,14 +167,6 @@ CREATE TABLE IF NOT EXISTS view_history (
   viewed_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- Insert default subscription plans
-INSERT INTO subscription_plans (name, duration_months, price, description, features) VALUES
-('Monthly', 1, 299, 'Access all premium repair videos for 1 month', '["All premium videos", "Priority support", "Download videos", "HD quality"]'),
-('Quarterly', 3, 799, 'Access all premium repair videos for 3 months', '["All premium videos", "Priority support", "Download videos", "HD quality", "Save 11%"]'),
-('Half Yearly', 6, 1499, 'Access all premium repair videos for 6 months', '["All premium videos", "Priority support", "Download videos", "HD quality", "Save 16%"]'),
-('Annual', 12, 2499, 'Access all premium repair videos for 1 year', '["All premium videos", "Priority support", "Download videos", "HD quality", "Save 30%"]')
-ON CONFLICT DO NOTHING;
-
 -- Insert default categories
 INSERT INTO categories (name, slug, icon) VALUES
 ('Sewing Machines', 'sewing-machines', 'cut'),
@@ -241,9 +210,6 @@ CREATE TABLE IF NOT EXISTS video_reactions (
   UNIQUE(user_id, video_id)
 );
 CREATE INDEX IF NOT EXISTS idx_video_reactions_video ON video_reactions(video_id);
-
--- Videos are no longer downloadable — keep plan feature lists accurate
-UPDATE subscription_plans SET features = features - 'Download videos' WHERE features @> '["Download videos"]'::jsonb;
 
 -- Product reviews
 CREATE TABLE IF NOT EXISTS product_reviews (

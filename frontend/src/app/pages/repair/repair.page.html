@@ -11,7 +11,7 @@
         <ellipse cx="34" cy="12" rx="6" ry="5" fill="#FFB800"/>
         <rect x="0" y="50" width="48" height="8" rx="4" fill="white" opacity="0.7"/>
       </svg>
-      <ion-title style="padding-left: 6px;">Repair Guides</ion-title>
+      <ion-title style="padding-left: 6px;"><h1>{{ i18n.t('repair.title') }}</h1></ion-title>
     </div>
     <ion-title *ngIf="videoId">{{ video?.title || '' }}</ion-title>
   </ion-toolbar>
@@ -22,8 +22,8 @@
   <!-- ── ALL VIDEOS LIST ──────────────────────────────── -->
   <ng-container *ngIf="!videoId">
     <div class="repair-intro">
-      <h2>Expert Repair Guides</h2>
-      <p>Step-by-step video solutions for every stitching machine issue</p>
+      <p>{{ i18n.t('repair.intro') }}</p>
+      <p>{{ i18n.t('repair.intro_sub') }}</p>
     </div>
 
     <ion-searchbar
@@ -36,8 +36,8 @@
 
     <div class="empty-state" *ngIf="allVideos.length === 0 && !loading" style="padding-top: 60px;">
       <ion-icon name="videocam-outline"></ion-icon>
-      <h3>No videos yet</h3>
-      <p>Check back soon for repair guides</p>
+      <h3>{{ i18n.t('repair.no_videos') }}</h3>
+      <p>{{ i18n.t('empty.try') }}</p>
     </div>
 
     <div class="video-row btn-animate" *ngFor="let v of filteredVideos" (click)="selectVideo(v)">

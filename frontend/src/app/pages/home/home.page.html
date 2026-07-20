@@ -46,7 +46,7 @@
 
   <!-- Section -->
   <div class="section-header">
-    <h2>All Machines</h2>
+    <h2>{{ i18n.t('home.machines') }}</h2>
     <span>{{ categories.length }} found</span>
   </div>
 
@@ -79,7 +79,7 @@
   <div class="empty-state" *ngIf="!loading && categories.length === 0">
     <ion-icon name="construct-outline"></ion-icon>
     <h3>No categories yet</h3>
-    <p>Add categories from the admin panel</p>
+    <p>{{ i18n.t('empty.try') }}</p>
   </div>
 
   <div style="height:80px;"></div>

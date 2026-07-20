@@ -1,0 +1,68 @@
+<div class="admin-page">
+  <div class="page-header">
+    <h1>Categories</h1>
+    <button class="btn-primary" (click)="openAdd()">+ Add Category</button>
+  </div>
+
+  <!-- Form -->
+  <div class="form-card" *ngIf="showForm">
+    <h2>{{ editingId ? 'Edit' : 'Add' }} Category</h2>
+
+    <div class="form-row">
+      <label>Category Name *</label>
+      <input type="text" [(ngModel)]="form.name" placeholder="e.g. Sewing Machines">
+    </div>
+
+    <div class="form-row">
+      <label>Description</label>
+      <textarea [(ngModel)]="form.description" placeholder="Optional description" rows="3"></textarea>
+    </div>
+
+    <div class="form-row">
+      <label>Category Image</label>
+      <div class="img-pick-wrap">
+        <div class="img-preview" *ngIf="imagePreview">
+          <img [src]="imagePreview" alt="preview">
+        </div>
+        <label class="img-pick-btn">
+          {{ imagePreview ? 'Change Image' : 'Choose Image' }}
+          <input type="file" accept="image/*" (change)="onImagePick($event)" hidden>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn-secondary" (click)="cancel()">Cancel</button>
+      <button class="btn-primary" [disabled]="saving || !form.name.trim()" (click)="save()">
+        {{ saving ? 'Saving...' : (editingId ? 'Update' : 'Create') }}
+      </button>
+    </div>
+  </div>
+
+  <!-- List -->
+  <div class="loading" *ngIf="loading">Loading...</div>
+
+  <div class="categories-grid" *ngIf="!loading">
+    <div class="cat-card" *ngFor="let cat of categories">
+      <div class="cat-img">
+        <img *ngIf="cat.image" [src]="uploadsBase + cat.image" [alt]="cat.name">
+        <div class="cat-placeholder" *ngIf="!cat.image">
+          <span>{{ cat.name[0] }}</span>
+        </div>
+      </div>
+      <div class="cat-info">
+        <h3>{{ cat.name }}</h3>
+        <p class="cat-slug">{{ cat.slug }}</p>
+        <p class="cat-desc" *ngIf="cat.description">{{ cat.description }}</p>
+      </div>
+      <div class="cat-actions">
+        <button class="btn-edit" (click)="openEdit(cat)">Edit</button>
+        <button class="btn-delete" (click)="delete(cat)">Delete</button>
+      </div>
+    </div>
+
+    <div class="empty" *ngIf="categories.length === 0">
+      <p>No categories yet. Click "Add Category" to create one.</p>
+    </div>
+  </div>
+</div>

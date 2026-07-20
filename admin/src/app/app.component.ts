@@ -13,6 +13,7 @@ export class AppComponent implements OnInit {
 
   navItems = [
     { path: '/dashboard', label: 'Dashboard', icon: '📊' },
+     { path: '/categories', label: 'Categories', icon: '📂' },
     { path: '/products', label: 'Products', icon: '⚙️' },
     { path: '/videos', label: 'Repair Videos', icon: '🎬' },
     { path: '/parts', label: 'Parts', icon: '🔩' },
@@ -20,7 +21,6 @@ export class AppComponent implements OnInit {
     { path: '/orders', label: 'Orders', icon: '📦' },
     { path: '/users', label: 'Users', icon: '👥' },
     { path: '/chat', label: 'Customer Chat', icon: '💬', badge: 0 },
-    { path: '/subscription-plans', label: 'Subscriptions', icon: '⭐' },
   ];
 
   constructor(private auth: AdminAuthService, private router: Router) {}
