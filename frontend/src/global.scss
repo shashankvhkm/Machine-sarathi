@@ -361,6 +361,25 @@ ion-skeleton-text {
   .alert-button.danger { color: var(--ms-danger); }
 }
 
+/* Preview-finished purchase prompt buttons */
+.preview-alert .alert-button-group {
+  gap: 8px;
+  padding: 12px 16px;
+}
+.preview-alert .alert-btn-filled {
+  background: var(--ms-primary);
+  color: white;
+  border-radius: 8px;
+  font-weight: 700;
+}
+.preview-alert .alert-btn-outline {
+  background: transparent;
+  color: var(--ms-primary);
+  border: 1px solid var(--ms-primary);
+  border-radius: 8px;
+  font-weight: 700;
+}
+
 /* Smooth page transitions */
 ion-router-outlet > .ion-page { animation: fadeIn 0.2s ease; }
 

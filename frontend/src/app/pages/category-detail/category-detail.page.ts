@@ -85,6 +85,14 @@ openPart(p: any) {
     }
     this.cart.addItem({ item_type: 'part', item_id: p.id, name: p.name, price: p.price, thumbnail: p.thumbnail, stock: p.stock }, 1);
   }
+  async addProduct(e: Event, p: any) {
+  e.stopPropagation();
+  if (!p.stock || p.stock <= 0) {
+    const t = await this.toast.create({ message: 'Out of stock', duration: 1200, color: 'warning', position: 'top' });
+    return t.present();
+  }
+  this.cart.addItem({ item_type: 'product', item_id: p.id, name: p.name, price: p.price, thumbnail: p.thumbnail, stock: p.stock }, 1);
+}
 
   increase(e: Event, type: 'product' | 'part', p: any) {
     e.stopPropagation();

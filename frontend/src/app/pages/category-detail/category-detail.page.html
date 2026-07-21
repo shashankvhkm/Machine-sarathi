@@ -31,23 +31,34 @@
   </div>
 
   <!-- PRODUCTS TAB — no price, click goes to product detail -->
-  <div *ngIf="activeTab === 'products'">
-    <div class="empty-state" *ngIf="!loading && products.length === 0">
-      <ion-icon name="construct-outline"></ion-icon>
-      <h3>No machines yet</h3>
-    </div>
-    <div class="product-list">
-      <div class="product-row btn-animate" *ngFor="let p of products" (click)="openProduct(p)">
-        <img [src]="p.thumbnail ? apiBase + p.thumbnail : 'assets/machine-placeholder.png'" [alt]="p.name">
-        <div class="pr-info">
-          <h4>{{ p.name }}</h4>
-          <p *ngIf="p.description" class="pr-desc">{{ p.description | slice:0:60 }}...</p>
+<!-- PRODUCTS TAB -->
+<div *ngIf="activeTab === 'products'">
+  <div class="empty-state" *ngIf="!loading && products.length === 0">
+    <ion-icon name="construct-outline"></ion-icon>
+    <h3>No machines yet</h3>
+  </div>
+  <div class="products-grid">
+    <div class="product-card" *ngFor="let p of products" (click)="openProduct(p)">
+      <img [src]="p.thumbnail ? apiBase + p.thumbnail : 'assets/machine-placeholder.png'" [alt]="p.name">
+      <div class="product-info">
+        <h4>{{ p.name }}</h4>
+        <p *ngIf="p.description" class="product-desc">{{ p.description | slice:0:60 }}...</p>
+        <div class="product-footer">
+          <span class="price">₹{{ p.price | number }}</span>
+          <div class="qty-ctrl" *ngIf="isInCart('product', p.id)">
+            <button (click)="decrease($event, 'product', p)">−</button>
+            <span>{{ getQty('product', p.id) }}</span>
+            <button (click)="increase($event, 'product', p)">+</button>
+          </div>
+          <button class="add-btn" *ngIf="!isInCart('product', p.id)"
+                  [disabled]="p.stock <= 0" (click)="addProduct($event, p)">
+            {{ p.stock > 0 ? 'Add' : 'N/A' }}
+          </button>
         </div>
-        <ion-icon name="chevron-forward" class="pr-arrow"></ion-icon>
       </div>
     </div>
   </div>
-
+</div>
   <!-- REPAIR TAB -->
   <div *ngIf="activeTab === 'repair'">
     <div class="empty-state" *ngIf="videos.length === 0">

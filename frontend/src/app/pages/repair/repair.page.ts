@@ -62,13 +62,14 @@ export class RepairPage implements OnInit, OnDestroy {
 
 async showPurchasePrompt() {
   const alert = await this.alertController.create({
-    header: 'Preview Finished',
-    message: `Purchase this video for ₹${this.video.price} to keep watching the full repair guide.`,
-    buttons: [
-      { text: 'Not Now', role: 'cancel' },
-      { text: 'Buy Now', handler: () => this.purchaseVideo() }
-    ]
-  });
+  header: 'Preview Finished',
+  message: `Purchase this video for ₹${this.video.price} to keep watching the full repair guide.`,
+  cssClass: 'preview-alert',
+  buttons: [
+    { text: 'Not Now', cssClass: 'alert-btn-outline', role: 'cancel' },
+    { text: 'Buy Now', cssClass: 'alert-btn-filled', handler: () => this.purchaseVideo() }
+  ]
+});
   await alert.present();
 }
 
@@ -86,7 +87,9 @@ async showPurchasePrompt() {
     const t = await this.toast.create({ message: `${p.name} added to cart`, duration: 2000, color: 'success', position: 'top' });
     t.present();
   }
-
+goToPart(p: any) {
+  this.router.navigate(['/app/part', p.id]);
+}
 
 private readonly PREVIEW_LIMIT_SECONDS = 15;
 private previewLocked = false;

@@ -137,16 +137,16 @@
       <p style="padding: 0 16px; color: var(--ms-text-secondary); font-size: 13px; margin-top: -4px;">
         Need a replacement? Order the exact part shown in this video.
       </p>
-      <div class="related-parts">
-        <div class="rp-card btn-animate" *ngFor="let p of video.relatedParts">
-          <img [src]="p.thumbnail ? apiBase + p.thumbnail : 'assets/part-placeholder.png'" alt="">
-          <div class="rp-info">
-            <p>{{ p.name }}</p>
-            <span class="rp-price">₹{{ p.price | number }}</span>
-          </div>
-          <ion-button size="small" class="ms-btn-primary" routerLink="/app/shop">Buy</ion-button>
-        </div>
-      </div>
+     <div class="related-parts">
+  <div class="rp-card btn-animate" *ngFor="let p of video.relatedParts" (click)="goToPart(p)">
+    <img [src]="p.thumbnail ? apiBase + p.thumbnail : 'assets/part-placeholder.png'" alt="">
+    <div class="rp-info">
+      <p>{{ p.name }}</p>
+      <span class="rp-price">₹{{ p.price | number }}</span>
+    </div>
+    <ion-button size="small" class="ms-btn-primary" (click)="$event.stopPropagation(); addPartToCart(p)">Buy</ion-button>
+  </div>
+</div>
     </div>
 
     <!-- Up Next (related videos) -->
