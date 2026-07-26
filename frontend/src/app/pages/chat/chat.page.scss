@@ -15,7 +15,7 @@
 .date-divider { display: flex; align-items: center; margin: 12px 0; gap: 10px;
   &::before, &::after { content: ''; flex: 1; height: 1px; background: var(--ms-border); }
   span { color: var(--ms-text-muted); font-size: 11px; white-space: nowrap; }
-}
+}.send-btn ion-icon
 
 .msg-row { display: flex; &.sent { justify-content: flex-end; } &.received { justify-content: flex-start; } }
 
@@ -41,7 +41,12 @@ ion-footer { background: var(--ms-bg-header); border-top: 1px solid var(--ms-bg-
   .msg-input { flex: 1; --background: var(--ms-bg-card); --color: var(--ms-text); --placeholder-color: var(--ms-text-muted); --border-radius: 20px; --padding-start: 16px; --padding-end: 16px; --padding-top: 10px; --padding-bottom: 10px; font-size: 14px; max-height: 120px; }
   .send-btn ion-icon { font-size: 22px; }
 }
-
+.send-btn ion-icon {
+  color: white !important;
+}
+.attach-btn ion-icon {
+  color: rgba(255,255,255,0.85) !important;
+}
 .attachment-panel {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 16px 24px 20px; background: var(--ms-bg-header); border-top: 1px solid var(--ms-bg-card);
   .att-option { display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer;

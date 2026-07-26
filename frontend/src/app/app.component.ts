@@ -5,6 +5,7 @@ import { map, filter } from 'rxjs/operators';
 import { ThemeService } from './services/theme.service';
 import { FabService } from './services/fab.service';
 import { AuthService } from './services/auth.service';
+import { App } from '@capacitor/app';
 
 @Component({
   selector: 'app-root',
@@ -16,6 +17,7 @@ export class AppComponent {
   // FAB only shows when: user is logged in AND fab service says visible AND we're not already on the Chat page
   showFab$ = combineLatest([this.fab.visible$, this.auth.user$, this.currentUrl$]).pipe(
     map(([fabVisible, user, url]) => fabVisible && !!user && !url.startsWith('/app/chat'))
+    
   );
 
   constructor(
@@ -23,13 +25,23 @@ export class AppComponent {
     private fab: FabService,
     private auth: AuthService,
     private router: Router
+    
   ) {
     this.router.events.pipe(
       filter((e): e is NavigationEnd => e instanceof NavigationEnd)
     ).subscribe(e => this.currentUrl$.next(e.urlAfterRedirects));
+
+    App.addListener('backButton', ({ canGoBack }) => {
+  if (!canGoBack) {
+    App.exitApp();
+  } else {
+    window.history.back();
+  }
+});
   }
 
   openChat() {
     this.router.navigate(['/app/chat']);
   }
+  
 }

@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "machine-sarathi-app": {
+    "stitching-machine-sarathi-app": {
       "projectType": "application",
       "root": "",
       "sourceRoot": "src",
@@ -78,7 +78,7 @@
           },
           "configurations": {
             "production": {
-              "buildTarget": "stitching-sarathi-app:build:production"
+              "buildTarget": "stitching-machine-sarathi-app:build:production"
             },
             "development": {
               "buildTarget": "stitching-machine-sarathi-app:build:development"
@@ -92,4 +92,4 @@
   "cli": {
     "analytics": "bf39f83f-84b0-4f02-8542-5f4b1e30e52e"
   }
-}
+} 

@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { I18nService } from './i18n.service';
 import { LangCode } from './translations';
+import { TextToSpeech } from '@capacitor-community/text-to-speech';
 
 const STORAGE_KEY = 'sms_voice_enabled';
 
@@ -34,24 +35,25 @@ export class VoiceWelcomeService {
     try { localStorage.setItem(STORAGE_KEY, String(enabled)); } catch {}
   }
 
-  speak() {
-    if (!this.isEnabled() || !('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
+async speak() {
+  if (!this.isEnabled()) return;
 
-    const lang = this.i18n.current;
-    const text = WELCOME_TEXTS[lang] || WELCOME_TEXTS['en'];
-    const voiceLang = VOICE_LANGS[lang] || 'hi-IN';
+  const lang = this.i18n.current;
+  const text = WELCOME_TEXTS[lang] || WELCOME_TEXTS['en'];
+  const voiceLang = VOICE_LANGS[lang] || 'hi-IN';
 
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = voiceLang;
-    utterance.rate = 0.85;
-    utterance.pitch = 1.0;
-    utterance.volume = 1.0;
+  setTimeout(() => {
+    TextToSpeech.speak({
+      text,
+      lang: voiceLang,
+      rate: 0.85,
+      pitch: 1.0,
+      volume: 1.0,
+    });
+  }, 800);
+}
 
-    setTimeout(() => window.speechSynthesis.speak(utterance), 800);
-  }
-
-  stop() {
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-  }
+async stop() {
+  await TextToSpeech.stop();
+}
 }

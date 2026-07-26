@@ -9,11 +9,12 @@
 // ─────────────────────────────────────────────────────────────
 
 // // For browser testing:
-<<<<<<< HEAD
-const API_HOST = 'http://localhost:5000';
-=======
+
+//const API_HOST = 'http://localhost:5000';
+
 const API_HOST = 'http://3.7.57.37:5000';
->>>>>>> a1347c9 (added frontend new ui file)
+
+
 //const API_HOST = 'http://192.168.1.35:5000';
 //const API_HOST = 'http://10.0.77.122:5000';
 

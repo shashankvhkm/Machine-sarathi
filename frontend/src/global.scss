@@ -288,7 +288,7 @@ ion-card {
 /* ── Global Floating Chat FAB ─────── */
 .global-fab {
   position: fixed;
-  bottom: 78px; /* sits just above the tab bar */
+ bottom: calc(78px + env(safe-area-inset-bottom));
   right: 14px;
   z-index: 10000;
   cursor: pointer;

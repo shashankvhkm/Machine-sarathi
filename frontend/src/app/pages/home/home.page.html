@@ -43,6 +43,13 @@
       <rect x="0" y="50" width="48" height="8" rx="4" fill="white"/>
     </svg>
   </div>
+  <ion-searchbar
+  class="ms-searchbar"
+  placeholder="Search machines..."
+  [(ngModel)]="searchTerm"
+  (ionInput)="filterCategories()"
+  showClearButton="always">
+</ion-searchbar>
 
   <!-- Section -->
   <div class="section-header">
