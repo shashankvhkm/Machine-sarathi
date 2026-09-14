@@ -1,10 +1,13 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { AlertController, ToastController } from '@ionic/angular';
 import { ApiService } from '../../services/api.service';
 import { AuthService } from '../../services/auth.service';
 import { ThemeService } from '../../services/theme.service';
 import { VoiceWelcomeService } from '../../services/voice-welcome.service';
 import { environment } from '../../../environments/environment';
+
+
 
 @Component({ selector: 'app-profile', templateUrl: './profile.page.html', styleUrls: ['./profile.page.scss'] })
 export class ProfilePage implements OnInit {
@@ -16,13 +19,17 @@ export class ProfilePage implements OnInit {
   constructor(
     private auth: AuthService, private api: ApiService,
     private alert: AlertController, private toast: ToastController,
-    private theme: ThemeService, private voice: VoiceWelcomeService
+    private theme: ThemeService, private voice: VoiceWelcomeService,
+      private router: Router
   ) {}
 
   ngOnInit() {
     this.auth.user$.subscribe(u => this.user = u);
     this.api.getMe().subscribe({ next: (r: any) => { this.user = r.data; this.auth.updateUser(r.data); } });
     this.voiceEnabled = this.voice.isEnabled();
+  }
+  goLanguage() {
+    this.router.navigate(['/select-language']);
   }
 
   toggleTheme() { this.theme.toggle(); }
@@ -62,7 +69,7 @@ export class ProfilePage implements OnInit {
     });
     a.present();
   }
-
+  
   changePhoto() {}
-  openLanguage() {}
+ 
 }

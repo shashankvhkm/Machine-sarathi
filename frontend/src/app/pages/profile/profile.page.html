@@ -34,11 +34,11 @@
       <span>Saved Addresses</span>
       <ion-icon name="chevron-forward" class="arr"></ion-icon>
     </div>
-    <div class="menu-item btn-animate" (click)="openLanguage()">
-      <div class="mi-icon" style="background: rgba(0,188,212,0.12)"><ion-icon name="globe-outline" style="color: #00BCD4"></ion-icon></div>
-      <span>Language</span>
-      <ion-icon name="chevron-forward" class="arr"></ion-icon>
-    </div>
+   <div class="menu-item btn-animate" (click)="goLanguage()">
+    <div class="mi-icon" style="background: rgba(0,188,212,0.12)"><ion-icon name="globe-outline" style="color: #00BCD4"></ion-icon></div>
+    <span>{{ 'LANGUAGE' | translate }}</span>
+    <ion-icon name="chevron-forward" class="arr"></ion-icon>
+  </div>
 
     <div class="divider-label">Preferences</div>
 

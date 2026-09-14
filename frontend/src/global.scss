@@ -1,365 +1,365 @@
-/* =====================================================
-   STITCHING MACHINE SARATHI — Design System
-   Light / Flipkart-inspired palette (default)
-   Dark theme toggled via .dark-theme on <html>
-   ===================================================== */
+  /* =====================================================
+    STITCHING MACHINE SARATHI — Design System
+    Light / Flipkart-inspired palette (default)
+    Dark theme toggled via .dark-theme on <html>
+    ===================================================== */
 
-:root {
-  /* Brand */
-  --ms-primary: #2874F0;
-  --ms-primary-dark: #1A5DD4;
-  --ms-primary-light: #EBF1FD;
-  --ms-accent: #FFB800;
-  --ms-accent-dark: #F0A500;
+  :root {
+    /* Brand */
+    --ms-primary: #2874F0;
+    --ms-primary-dark: #1A5DD4;
+    --ms-primary-light: #EBF1FD;
+    --ms-accent: #FFB800;
+    --ms-accent-dark: #F0A500;
 
-  /* Status */
-  --ms-success: #26A541;
-  --ms-danger: #FF3B30;
-  --ms-warning: #FF6900;
+    /* Status */
+    --ms-success: #26A541;
+    --ms-danger: #FF3B30;
+    --ms-warning: #FF6900;
 
-  /* Backgrounds — LIGHT default */
-  --ms-bg: #F1F3F6;
-  --ms-bg-header: #2874F0;
-  --ms-bg-card: #FFFFFF;
-  --ms-bg-elevated: #F8F9FA;
+    /* Backgrounds — LIGHT default */
+    --ms-bg: #F1F3F6;
+    --ms-bg-header: #2874F0;
+    --ms-bg-card: #FFFFFF;
+    --ms-bg-elevated: #F8F9FA;
 
-  /* Text */
-  --ms-text: #212121;
-  --ms-text-secondary: #717171;
-  --ms-text-muted: #878787;
+    /* Text */
+    --ms-text: #212121;
+    --ms-text-secondary: #717171;
+    --ms-text-muted: #878787;
 
-  /* Borders */
-  --ms-border: #E0E0E0;
+    /* Borders */
+    --ms-border: #E0E0E0;
 
-  /* Gradients */
-  --ms-gradient: linear-gradient(135deg, #2874F0 0%, #1A5DD4 100%);
-  --ms-gradient-warm: linear-gradient(135deg, #FFB800 0%, #FF6900 100%);
-  --ms-gradient-header: linear-gradient(135deg, #2874F0 0%, #1565C0 100%);
+    /* Gradients */
+    --ms-gradient: linear-gradient(135deg, #2874F0 0%, #1A5DD4 100%);
+    --ms-gradient-warm: linear-gradient(135deg, #FFB800 0%, #FF6900 100%);
+    --ms-gradient-header: linear-gradient(135deg, #2874F0 0%, #1565C0 100%);
 
-  /* Radius */
-  --ms-radius: 8px;
-  --ms-radius-sm: 4px;
-  --ms-radius-lg: 16px;
+    /* Radius */
+    --ms-radius: 8px;
+    --ms-radius-sm: 4px;
+    --ms-radius-lg: 16px;
 
-  /* Shadows */
-  --ms-shadow: 0 2px 8px rgba(0,0,0,0.10);
-  --ms-shadow-lg: 0 4px 20px rgba(0,0,0,0.15);
+    /* Shadows */
+    --ms-shadow: 0 2px 8px rgba(0,0,0,0.10);
+    --ms-shadow-lg: 0 4px 20px rgba(0,0,0,0.15);
 
-  /* Ionic overrides */
-  --ion-background-color: #F1F3F6;
-  --ion-text-color: #212121;
-  --ion-color-primary: #2874F0;
-  --ion-color-primary-shade: #1A5DD4;
-  --ion-color-primary-tint: #4A8FF3;
-  --ion-toolbar-background: #2874F0;
-  --ion-toolbar-color: #FFFFFF;
-  --ion-card-background: #FFFFFF;
-  --ion-item-background: #FFFFFF;
-  --ion-tab-bar-background: #FFFFFF;
-  --ion-tab-bar-border-color: #E0E0E0;
+    /* Ionic overrides */
+    --ion-background-color: #F1F3F6;
+    --ion-text-color: #212121;
+    --ion-color-primary: #2874F0;
+    --ion-color-primary-shade: #1A5DD4;
+    --ion-color-primary-tint: #4A8FF3;
+    --ion-toolbar-background: #2874F0;
+    --ion-toolbar-color: #FFFFFF;
+    --ion-card-background: #FFFFFF;
+    --ion-item-background: #FFFFFF;
+    --ion-tab-bar-background: #FFFFFF;
+    --ion-tab-bar-border-color: #E0E0E0;
 
-  color-scheme: light;
-  transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-/* Dark theme override */
-:root.dark-theme {
-  --ms-bg: #0D0D0D;
-  --ms-bg-header: #121212;
-  --ms-bg-card: #1A1A1A;
-  --ms-bg-elevated: #242424;
-  --ms-text: #FFFFFF;
-  --ms-text-secondary: #9E9E9E;
-  --ms-text-muted: #666666;
-  --ms-border: #2A2A2A;
-  --ms-primary-light: rgba(40,116,240,0.15);
-
-  --ion-background-color: #0D0D0D;
-  --ion-text-color: #FFFFFF;
-  --ion-toolbar-background: #121212;
-  --ion-card-background: #1A1A1A;
-  --ion-item-background: #1A1A1A;
-  --ion-tab-bar-background: #121212;
-  --ion-tab-bar-border-color: #2A2A2A;
-
-  color-scheme: dark;
-}
-
-/* ── Base ───────────────────────────── */
-* { box-sizing: border-box; }
-
-body {
-  background: var(--ms-bg);
-  color: var(--ms-text);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-}
-
-ion-content { --background: var(--ms-bg); }
-ion-toolbar { --background: var(--ms-bg-header); --color: #FFFFFF; }
-ion-tab-bar { --background: var(--ion-tab-bar-background); --border: 1px solid var(--ms-border); }
-ion-tab-button { --color: var(--ms-text-secondary); --color-selected: var(--ms-primary); }
-
-ion-input {
-  --background: var(--ms-bg-card);
-  --color: var(--ms-text);
-  --placeholder-color: var(--ms-text-muted);
-  --border-radius: var(--ms-radius);
-  --padding-start: 14px;
-  --padding-end: 14px;
-  border-radius: var(--ms-radius);
-  border: 1px solid var(--ms-border);
-}
-
-ion-card {
-  background: var(--ms-bg-card);
-  border-radius: var(--ms-radius-lg);
-  box-shadow: var(--ms-shadow);
-  border: 1px solid var(--ms-border);
-  margin: 8px;
-}
-
-/* ── Buttons ──────────────────────── */
-.ms-btn-primary {
-  --background: var(--ms-gradient);
-  --background-activated: var(--ms-primary-dark);
-  --border-radius: var(--ms-radius);
-  --color: white;
-  --box-shadow: 0 3px 12px rgba(40,116,240,0.35);
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  height: 50px;
-  text-transform: uppercase;
-  font-size: 14px;
-  transition: transform 0.15s, box-shadow 0.15s;
-  &:active { transform: scale(0.97); --box-shadow: none; }
-}
-
-.ms-btn-accent {
-  --background: var(--ms-gradient-warm);
-  --border-radius: var(--ms-radius);
-  --color: white;
-  --box-shadow: 0 3px 12px rgba(255,184,0,0.4);
-  font-weight: 700;
-  height: 50px;
-  text-transform: uppercase;
-  &:active { transform: scale(0.97); }
-}
-
-.ms-btn-outline {
-  --background: transparent;
-  --border-color: var(--ms-primary);
-  --color: var(--ms-primary);
-  --border-radius: var(--ms-radius);
-  --border-width: 2px;
-  font-weight: 600;
-  height: 50px;
-}
-
-/* Button animation class */
-.btn-animate { transition: transform 0.12s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.12s; }
-.btn-animate:active { transform: scale(0.94); }
-
-/* ── Cards ────────────────────────── */
-.ms-product-card {
-  background: var(--ms-bg-card);
-  border-radius: var(--ms-radius);
-  overflow: hidden;
-  border: 1px solid var(--ms-border);
-  box-shadow: var(--ms-shadow);
-  cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.15s;
-  animation: fadeInUp 0.4s ease both;
-  &:active { transform: scale(0.97); box-shadow: none; }
-  img { width: 100%; height: 140px; object-fit: cover; background: var(--ms-bg-elevated); }
-  .card-content {
-    padding: 10px 12px 12px;
-    h3 { font-size: 13px; font-weight: 600; margin: 0 0 3px; color: var(--ms-text); }
-    .price { color: var(--ms-primary); font-weight: 700; font-size: 15px; }
-    .category-label { color: var(--ms-text-muted); font-size: 11px; margin: 0 0 6px; }
+    color-scheme: light;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
-}
 
-/* ── Typography utilities ─────────── */
-.ms-page-header {
-  padding: 16px 16px 10px;
-  h1 { font-size: 22px; font-weight: 800; margin: 0; color: var(--ms-text); }
-  p { color: var(--ms-text-secondary); font-size: 13px; margin: 4px 0 0; }
-}
+  /* Dark theme override */
+  :root.dark-theme {
+    --ms-bg: #0D0D0D;
+    --ms-bg-header: #121212;
+    --ms-bg-card: #1A1A1A;
+    --ms-bg-elevated: #242424;
+    --ms-text: #FFFFFF;
+    --ms-text-secondary: #9E9E9E;
+    --ms-text-muted: #666666;
+    --ms-border: #2A2A2A;
+    --ms-primary-light: rgba(40,116,240,0.15);
 
-.ms-section-title {
-  font-size: 16px;
-  font-weight: 700;
-  padding: 14px 16px 8px;
-  margin: 0;
-  color: var(--ms-text);
-}
+    --ion-background-color: #0D0D0D;
+    --ion-text-color: #FFFFFF;
+    --ion-toolbar-background: #121212;
+    --ion-card-background: #1A1A1A;
+    --ion-item-background: #1A1A1A;
+    --ion-tab-bar-background: #121212;
+    --ion-tab-bar-border-color: #2A2A2A;
 
-/* ── Chips / Badges ───────────────── */
-.ms-chip {
-  display: inline-flex; align-items: center; padding: 4px 10px;
-  border-radius: 20px; font-size: 11px; font-weight: 600;
-  &.free { background: rgba(38,165,65,0.12); color: var(--ms-success); }
-  &.paid { background: rgba(255,184,0,0.15); color: var(--ms-accent-dark); }
-}
+    color-scheme: dark;
+  }
 
-/* ── Empty state ──────────────────── */
-.empty-state {
-  display: flex; flex-direction: column; align-items: center;
-  justify-content: center; padding: 60px 20px; color: var(--ms-text-secondary);
-  ion-icon { font-size: 64px; margin-bottom: 14px; opacity: 0.3; color: var(--ms-primary); }
-  h3 { font-size: 17px; font-weight: 700; margin: 0 0 6px; color: var(--ms-text); }
-  p { font-size: 13px; text-align: center; margin: 0; }
-}
+  /* ── Base ───────────────────────────── */
+  * { box-sizing: border-box; }
 
-/* ── Searchbar ────────────────────── */
-.ms-searchbar {
-  --background: var(--ms-bg-card);
-  --color: var(--ms-text);
-  --placeholder-color: var(--ms-text-muted);
-  --border-radius: var(--ms-radius);
-  --box-shadow: var(--ms-shadow);
-  --icon-color: var(--ms-text-muted);
-  padding: 0 12px;
-}
+  body {
+    background: var(--ms-bg);
+    color: var(--ms-text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
 
-/* ── Auth pages shared ────────────── */
-.auth-header-gradient {
-  background: var(--ms-gradient-header);
-  padding: 52px 24px 44px;
-  text-align: center;
-  position: relative;
-  .logo-wrap {
-    display: flex; flex-direction: column; align-items: center; margin-bottom: 10px;
-    .logo-icon-bg {
-      width: 72px; height: 72px; background: rgba(255,255,255,0.18);
-      border-radius: 20px; display: flex; align-items: center; justify-content: center;
-      margin-bottom: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-      animation: logoBounce 0.6s cubic-bezier(0.34,1.56,0.64,1);
-      svg { width: 46px; height: 46px; color: white; }
+  ion-content { --background: var(--ms-bg); }
+  ion-toolbar { --background: var(--ms-bg-header); --color: #FFFFFF; }
+  ion-tab-bar { --background: var(--ion-tab-bar-background); --border: 1px solid var(--ms-border); }
+  ion-tab-button { --color: var(--ms-text-secondary); --color-selected: var(--ms-primary); }
+
+  ion-input {
+    --background: var(--ms-bg-card);
+    --color: var(--ms-text);
+    --placeholder-color: var(--ms-text-muted);
+    --border-radius: var(--ms-radius);
+    --padding-start: 14px;
+    --padding-end: 14px;
+    border-radius: var(--ms-radius);
+    border: 1px solid var(--ms-border);
+  }
+
+  ion-card {
+    background: var(--ms-bg-card);
+    border-radius: var(--ms-radius-lg);
+    box-shadow: var(--ms-shadow);
+    border: 1px solid var(--ms-border);
+    margin: 8px;
+  }
+
+  /* ── Buttons ──────────────────────── */
+  .ms-btn-primary {
+    --background: var(--ms-gradient);
+    --background-activated: var(--ms-primary-dark);
+    --border-radius: var(--ms-radius);
+    --color: white;
+    --box-shadow: 0 3px 12px rgba(40,116,240,0.35);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    height: 50px;
+    text-transform: uppercase;
+    font-size: 14px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    &:active { transform: scale(0.97); --box-shadow: none; }
+  }
+
+  .ms-btn-accent {
+    --background: var(--ms-gradient-warm);
+    --border-radius: var(--ms-radius);
+    --color: white;
+    --box-shadow: 0 3px 12px rgba(255,184,0,0.4);
+    font-weight: 700;
+    height: 50px;
+    text-transform: uppercase;
+    &:active { transform: scale(0.97); }
+  }
+
+  .ms-btn-outline {
+    --background: transparent;
+    --border-color: var(--ms-primary);
+    --color: var(--ms-primary);
+    --border-radius: var(--ms-radius);
+    --border-width: 2px;
+    font-weight: 600;
+    height: 50px;
+  }
+
+  /* Button animation class */
+  .btn-animate { transition: transform 0.12s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.12s; }
+  .btn-animate:active { transform: scale(0.94); }
+
+  /* ── Cards ────────────────────────── */
+  .ms-product-card {
+    background: var(--ms-bg-card);
+    border-radius: var(--ms-radius);
+    overflow: hidden;
+    border: 1px solid var(--ms-border);
+    box-shadow: var(--ms-shadow);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    animation: fadeInUp 0.4s ease both;
+    &:active { transform: scale(0.97); box-shadow: none; }
+    img { width: 100%; height: 140px; object-fit: cover; background: var(--ms-bg-elevated); }
+    .card-content {
+      padding: 10px 12px 12px;
+      h3 { font-size: 13px; font-weight: 600; margin: 0 0 3px; color: var(--ms-text); }
+      .price { color: var(--ms-primary); font-weight: 700; font-size: 15px; }
+      .category-label { color: var(--ms-text-muted); font-size: 11px; margin: 0 0 6px; }
     }
-    .logo-name { font-size: 20px; font-weight: 800; color: white; letter-spacing: -0.3px; }
-    .logo-tagline { font-size: 12px; color: rgba(255,255,255,0.75); margin-top: 3px; }
-  }
-}
-
-.auth-body {
-  background: var(--ms-bg-card);
-  border-radius: 22px 22px 0 0;
-  padding: 28px 22px 40px;
-  margin-top: -20px;
-  min-height: 60vh;
-}
-
-.auth-field-label {
-  font-size: 13px; font-weight: 600; color: var(--ms-text-secondary);
-  margin-bottom: 6px; display: block;
-}
-
-.auth-input {
-  --background: var(--ms-bg-elevated);
-  --color: var(--ms-text);
-  --placeholder-color: var(--ms-text-muted);
-  border: 1.5px solid var(--ms-border);
-  border-radius: var(--ms-radius);
-  height: 50px;
-  margin-bottom: 14px;
-  transition: border-color 0.2s;
-  &:focus-within { border-color: var(--ms-primary); }
-}
-
-.auth-divider {
-  display: flex; align-items: center; margin: 20px 0; gap: 10px;
-  &::before, &::after { content: ''; flex: 1; height: 1px; background: var(--ms-border); }
-  span { color: var(--ms-text-muted); font-size: 12px; }
-}
-
-.auth-link-text {
-  text-align: center; color: var(--ms-text-secondary); font-size: 14px; margin-top: 20px;
-  span { color: var(--ms-primary); font-weight: 600; cursor: pointer; }
-}
-
-.auth-error {
-  background: rgba(255,59,48,0.08); border: 1px solid rgba(255,59,48,0.25);
-  border-radius: var(--ms-radius); padding: 10px 12px;
-  color: var(--ms-danger); font-size: 13px; margin-bottom: 14px;
-  display: flex; align-items: center; gap: 8px;
-}
-
-/* ── Global Floating Chat FAB ─────── */
-.global-fab {
-  position: fixed;
-  bottom: 78px; /* sits just above the tab bar */
-  right: 14px;
-  z-index: 10000;
-  cursor: pointer;
-  width: 54px; height: 54px;
-
-  .fab-btn {
-    position: relative; z-index: 2;
-    width: 54px; height: 54px; border-radius: 50%;
-    background: var(--ms-gradient);
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 4px 18px rgba(40,116,240,0.45);
-    transition: transform 0.15s;
-    animation: fabBounceIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
-    ion-icon { font-size: 24px; color: white; }
-    &:active { transform: scale(0.9); }
   }
 
-  .fab-pulse {
-    position: absolute; inset: 0;
-    border-radius: 50%;
-    background: rgba(40,116,240,0.3);
-    animation: fabPulse 2.5s ease-out infinite;
+  /* ── Typography utilities ─────────── */
+  .ms-page-header {
+    padding: 16px 16px 10px;
+    h1 { font-size: 22px; font-weight: 800; margin: 0; color: var(--ms-text); }
+    p { color: var(--ms-text-secondary); font-size: 13px; margin: 4px 0 0; }
   }
-}
 
-/* ── Animations ───────────────────── */
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
+  .ms-section-title {
+    font-size: 16px;
+    font-weight: 700;
+    padding: 14px 16px 8px;
+    margin: 0;
+    color: var(--ms-text);
+  }
 
-@keyframes fadeIn {
-  from { opacity: 0; } to { opacity: 1; }
-}
+  /* ── Chips / Badges ───────────────── */
+  .ms-chip {
+    display: inline-flex; align-items: center; padding: 4px 10px;
+    border-radius: 20px; font-size: 11px; font-weight: 600;
+    &.free { background: rgba(38,165,65,0.12); color: var(--ms-success); }
+    &.paid { background: rgba(255,184,0,0.15); color: var(--ms-accent-dark); }
+  }
 
-@keyframes logoBounce {
-  from { transform: scale(0.5) rotate(-10deg); opacity: 0; }
-  to   { transform: scale(1) rotate(0deg); opacity: 1; }
-}
+  /* ── Empty state ──────────────────── */
+  .empty-state {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; padding: 60px 20px; color: var(--ms-text-secondary);
+    ion-icon { font-size: 64px; margin-bottom: 14px; opacity: 0.3; color: var(--ms-primary); }
+    h3 { font-size: 17px; font-weight: 700; margin: 0 0 6px; color: var(--ms-text); }
+    p { font-size: 13px; text-align: center; margin: 0; }
+  }
 
-@keyframes fabBounceIn {
-  from { transform: scale(0); opacity: 0; }
-  to   { transform: scale(1); opacity: 1; }
-}
+  /* ── Searchbar ────────────────────── */
+  .ms-searchbar {
+    --background: var(--ms-bg-card);
+    --color: var(--ms-text);
+    --placeholder-color: var(--ms-text-muted);
+    --border-radius: var(--ms-radius);
+    --box-shadow: var(--ms-shadow);
+    --icon-color: var(--ms-text-muted);
+    padding: 0 12px;
+  }
 
-@keyframes fabPulse {
-  0%   { transform: scale(1); opacity: 0.6; }
-  70%  { transform: scale(1.6); opacity: 0; }
-  100% { transform: scale(1.6); opacity: 0; }
-}
+  /* ── Auth pages shared ────────────── */
+  .auth-header-gradient {
+    background: var(--ms-gradient-header);
+    padding: 52px 24px 44px;
+    text-align: center;
+    position: relative;
+    .logo-wrap {
+      display: flex; flex-direction: column; align-items: center; margin-bottom: 10px;
+      .logo-icon-bg {
+        width: 72px; height: 72px; background: rgba(255,255,255,0.18);
+        border-radius: 20px; display: flex; align-items: center; justify-content: center;
+        margin-bottom: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        animation: logoBounce 0.6s cubic-bezier(0.34,1.56,0.64,1);
+        svg { width: 46px; height: 46px; color: white; }
+      }
+      .logo-name { font-size: 20px; font-weight: 800; color: white; letter-spacing: -0.3px; }
+      .logo-tagline { font-size: 12px; color: rgba(255,255,255,0.75); margin-top: 3px; }
+    }
+  }
 
-@keyframes shimmer {
-  from { background-position: -200% 0; }
-  to   { background-position: 200% 0; }
-}
+  .auth-body {
+    background: var(--ms-bg-card);
+    border-radius: 22px 22px 0 0;
+    padding: 28px 22px 40px;
+    margin-top: -20px;
+    min-height: 60vh;
+  }
 
-/* Skeleton shimmer */
-ion-skeleton-text {
-  --background: linear-gradient(90deg, var(--ms-border) 25%, var(--ms-bg-elevated) 50%, var(--ms-border) 75%);
-  --background-rgb: unset;
-}
+  .auth-field-label {
+    font-size: 13px; font-weight: 600; color: var(--ms-text-secondary);
+    margin-bottom: 6px; display: block;
+  }
 
-/* Alert dark style */
-.dark-alert {
-  --background: var(--ms-bg-card);
-  --color: var(--ms-text);
-  .alert-title { color: var(--ms-text); font-weight: 700; }
-  .alert-message { color: var(--ms-text-secondary); }
-  .alert-button { color: var(--ms-primary); font-weight: 600; }
-  .alert-button.danger { color: var(--ms-danger); }
-}
+  .auth-input {
+    --background: var(--ms-bg-elevated);
+    --color: var(--ms-text);
+    --placeholder-color: var(--ms-text-muted);
+    border: 1.5px solid var(--ms-border);
+    border-radius: var(--ms-radius);
+    height: 50px;
+    margin-bottom: 14px;
+    transition: border-color 0.2s;
+    &:focus-within { border-color: var(--ms-primary); }
+  }
 
-/* Smooth page transitions */
-ion-router-outlet > .ion-page { animation: fadeIn 0.2s ease; }
+  .auth-divider {
+    display: flex; align-items: center; margin: 20px 0; gap: 10px;
+    &::before, &::after { content: ''; flex: 1; height: 1px; background: var(--ms-border); }
+    span { color: var(--ms-text-muted); font-size: 12px; }
+  }
+
+  .auth-link-text {
+    text-align: center; color: var(--ms-text-secondary); font-size: 14px; margin-top: 20px;
+    span { color: var(--ms-primary); font-weight: 600; cursor: pointer; }
+  }
+
+  .auth-error {
+    background: rgba(255,59,48,0.08); border: 1px solid rgba(255,59,48,0.25);
+    border-radius: var(--ms-radius); padding: 10px 12px;
+    color: var(--ms-danger); font-size: 13px; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  /* ── Global Floating Chat FAB ─────── */
+  .global-fab {
+    position: fixed;
+    bottom: 78px; /* sits just above the tab bar */
+    right: 14px;
+    z-index: 10000;
+    cursor: pointer;
+    width: 54px; height: 54px;
+
+    .fab-btn {
+      position: relative; z-index: 2;
+      width: 54px; height: 54px; border-radius: 50%;
+      background: var(--ms-gradient);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 18px rgba(40,116,240,0.45);
+      transition: transform 0.15s;
+      animation: fabBounceIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+      ion-icon { font-size: 24px; color: white; }
+      &:active { transform: scale(0.9); }
+    }
+
+    .fab-pulse {
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      background: rgba(40,116,240,0.3);
+      animation: fabPulse 2.5s ease-out infinite;
+    }
+  }
+
+  /* ── Animations ───────────────────── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+
+  @keyframes logoBounce {
+    from { transform: scale(0.5) rotate(-10deg); opacity: 0; }
+    to   { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  @keyframes fabBounceIn {
+    from { transform: scale(0); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes fabPulse {
+    0%   { transform: scale(1); opacity: 0.6; }
+    70%  { transform: scale(1.6); opacity: 0; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to   { background-position: 200% 0; }
+  }
+
+  /* Skeleton shimmer */
+  ion-skeleton-text {
+    --background: linear-gradient(90deg, var(--ms-border) 25%, var(--ms-bg-elevated) 50%, var(--ms-border) 75%);
+    --background-rgb: unset;
+  }
+
+  /* Alert dark style */
+  .dark-alert {
+    --background: var(--ms-bg-card);
+    --color: var(--ms-text);
+    .alert-title { color: var(--ms-text); font-weight: 700; }
+    .alert-message { color: var(--ms-text-secondary); }
+    .alert-button { color: var(--ms-primary); font-weight: 600; }
+    .alert-button.danger { color: var(--ms-danger); }
+  }
+
+  /* Smooth page transitions */
+  //ion-router-outlet > .ion-page { animation: fadeIn 0.2s ease; }

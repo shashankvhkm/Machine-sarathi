@@ -1,0 +1,18 @@
+<ion-content class="ion-padding">
+  <div style="text-align:center; margin-top:40px;">
+    <h1>{{ 'SELECT_LANGUAGE' | translate }}</h1>
+  </div>
+  <ion-list>
+    <ion-item *ngFor="let l of languages" button (click)="choose(l.code)"
+              [color]="selected === l.code ? 'primary' : ''">
+      <ion-label>
+        <h2>{{ l.native }}</h2>
+        <p>{{ l.label }}</p>
+      </ion-label>
+      <ion-icon *ngIf="selected === l.code" name="checkmark-circle" slot="end"></ion-icon>
+    </ion-item>
+  </ion-list>
+  <ion-button expand="block" class="ms-btn-primary" style="margin-top:24px;" (click)="continue()">
+    {{ 'CONTINUE' | translate }}
+  </ion-button>
+</ion-content>

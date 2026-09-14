@@ -9,8 +9,8 @@
 // ─────────────────────────────────────────────────────────────
 
 // // For browser testing:
-// const API_HOST = 'http://localhost:5000';
-const API_HOST = 'http://10.0.77.122:5000';
+const API_HOST = 'http://localhost:5000';
+//const API_HOST = 'http://10.0.77.122:5000';
 
 // ↓ Uncomment this if running on Android EMULATOR:
 // const API_HOST = 'http://10.0.2.2:5000';

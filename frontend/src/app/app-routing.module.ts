@@ -3,7 +3,8 @@ import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from './guards/auth.guard';
 
 const routes: Routes = [
-  { path: '', redirectTo: 'splash', pathMatch: 'full' },
+  { path: '', redirectTo: localStorage.getItem('app_language') ? 'splash' : 'select-language', pathMatch: 'full' },
+  { path: 'select-language', loadChildren: () => import('./pages/language-select/language-select.module').then(m => m.LanguageSelectPageModule) },
   { path: 'splash', loadChildren: () => import('./pages/auth/splash/splash.module').then(m => m.SplashPageModule) },
   { path: 'login', loadChildren: () => import('./pages/auth/login/login.module').then(m => m.LoginPageModule) },
   { path: 'signup', loadChildren: () => import('./pages/auth/signup/signup.module').then(m => m.SignupPageModule) },

@@ -17,8 +17,9 @@ export class HomePage implements OnInit {
   constructor(private api: ApiService, private router: Router) {}
 
   ngOnInit() {
-    this.loadCategories();
-    this.loadProducts();
+  console.log('🟢 HOME PAGE INIT');
+  this.loadCategories();
+  this.loadProducts();
   }
 
   loadCategories() {
@@ -61,9 +62,10 @@ export class HomePage implements OnInit {
   }
 
   browsVideos() {
-    this.router.navigate(['/app/repair']);
+ 
+  console.log('🔴 BUTTON CLICKED');
+  this.router.navigate(['/app/repair']);
   }
-
   doRefresh(event: any) {
     this.loadProducts();
     setTimeout(() => event.target.complete(), 800);
