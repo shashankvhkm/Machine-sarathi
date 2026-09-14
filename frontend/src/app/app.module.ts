@@ -2,18 +2,12 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RouteReuseStrategy } from '@angular/router';
-<<<<<<< HEAD
 import { HttpClientModule, HTTP_INTERCEPTORS, HttpClient } from '@angular/common/http';
+import { FormsModule } from '@angular/forms';
 import { IonicModule, IonicRouteStrategy } from '@ionic/angular';
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
-import { AppComponent } from './app.component';
-=======
-import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
-import { FormsModule } from '@angular/forms';
-import { IonicModule, IonicRouteStrategy } from '@ionic/angular';
 
->>>>>>> 3b61756f94da40136e4dcba1d5b223c922ea602d
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { AuthInterceptor } from './services/auth.interceptor';
@@ -33,8 +27,6 @@ export function HttpLoaderFactory(http: HttpClient) {
     SharedModule,
     IonicModule.forRoot({ mode: 'md', animated: true }),
     AppRoutingModule,
-<<<<<<< HEAD
-    HttpClientModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
@@ -42,8 +34,6 @@ export function HttpLoaderFactory(http: HttpClient) {
         deps: [HttpClient]
       }
     })
-=======
->>>>>>> 3b61756f94da40136e4dcba1d5b223c922ea602d
   ],
   providers: [
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy }, // ← CLICK FIX

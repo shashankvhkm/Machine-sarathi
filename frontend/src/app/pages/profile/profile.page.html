@@ -37,19 +37,11 @@
       <span>{{ i18n.t('profile.addresses') }}</span>
       <ion-icon name="chevron-forward" class="arr"></ion-icon>
     </div>
-<<<<<<< HEAD
-   <div class="menu-item btn-animate" (click)="goLanguage()">
-    <div class="mi-icon" style="background: rgba(0,188,212,0.12)"><ion-icon name="globe-outline" style="color: #00BCD4"></ion-icon></div>
-    <span>{{ 'LANGUAGE' | translate }}</span>
-    <ion-icon name="chevron-forward" class="arr"></ion-icon>
-  </div>
-=======
     <div class="menu-item btn-animate" (click)="openLanguage()">
       <div class="mi-icon" style="background:rgba(0,188,212,0.12)"><ion-icon name="globe-outline" style="color:#00BCD4"></ion-icon></div>
       <span>{{ i18n.t('profile.language') }} — <strong>{{ i18n.current | uppercase }}</strong></span>
       <ion-icon name="chevron-forward" class="arr"></ion-icon>
     </div>
->>>>>>> 3b61756f94da40136e4dcba1d5b223c922ea602d
 
     <div class="divider-label">{{ i18n.t('profile.prefs') }}</div>
 

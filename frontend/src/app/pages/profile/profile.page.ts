@@ -1,12 +1,6 @@
-<<<<<<< HEAD
-import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { AlertController, ToastController } from '@ionic/angular';
-=======
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { AlertController, ToastController, ActionSheetController } from '@ionic/angular';
 import { Router } from '@angular/router';
->>>>>>> 3b61756f94da40136e4dcba1d5b223c922ea602d
 import { ApiService } from '../../services/api.service';
 import { AuthService } from '../../services/auth.service';
 import { ThemeService } from '../../services/theme.service';
@@ -14,18 +8,16 @@ import { VoiceWelcomeService } from '../../services/voice-welcome.service';
 import { I18nService } from '../../services/i18n.service';
 import { environment } from '../../../environments/environment';
 
-
-
 @Component({ selector: 'app-profile', templateUrl: './profile.page.html', styleUrls: ['./profile.page.scss'] })
 export class ProfilePage implements OnInit {
   user: any = null;
   apiBase = environment.uploadsUrl;
   themeMode$ = this.theme.mode$;
   voiceEnabled = true;
-showEditModal = false;
-savingEdit = false;
-editError = '';
-editForm: { full_name: string; phone: string; location: string } = { full_name: '', phone: '', location: '' };
+  showEditModal = false;
+  savingEdit = false;
+  editError = '';
+  editForm: { full_name: string; phone: string; location: string } = { full_name: '', phone: '', location: '' };
   // ── Photo upload state ────────────────────────────────────────────────────
   uploadingPhoto = false;
   avatarPreview: string | null = null;
@@ -41,21 +33,14 @@ editForm: { full_name: string; phone: string; location: string } = { full_name: 
     private auth: AuthService, private api: ApiService,
     private alert: AlertController, private toast: ToastController,
     private theme: ThemeService, private voice: VoiceWelcomeService,
-<<<<<<< HEAD
-      private router: Router
-=======
     private router: Router,
     private actionSheet: ActionSheetController,
->>>>>>> 3b61756f94da40136e4dcba1d5b223c922ea602d
   ) {}
 
   ngOnInit() {
     this.auth.user$.subscribe(u => this.user = u);
     this.api.getMe().subscribe({ next: (r: any) => { this.user = r.data; this.auth.updateUser(r.data); } });
     this.voiceEnabled = this.voice.isEnabled();
-  }
-  goLanguage() {
-    this.router.navigate(['/select-language']);
   }
 
   toggleTheme() { this.theme.toggle(); }
@@ -82,46 +67,46 @@ editForm: { full_name: string; phone: string; location: string } = { full_name: 
   }
 
   editProfile() {
-  this.editForm = {
-    full_name: this.user?.full_name || '',
-    phone: this.user?.phone || '',
-    location: this.user?.location || '',
-  };
-  this.editError = '';
-  this.showEditModal = true;
-}
-
-closeEditModal() {
-  this.showEditModal = false;
-}
-
-saveEdit() {
-  if (!this.editForm.full_name.trim()) {
-    this.editError = 'Name cannot be empty';
-    return;
+    this.editForm = {
+      full_name: this.user?.full_name || '',
+      phone: this.user?.phone || '',
+      location: this.user?.location || '',
+    };
+    this.editError = '';
+    this.showEditModal = true;
   }
-  this.editError = '';
-  this.savingEdit = true;
 
-  const fd = new FormData();
-  fd.append('full_name', this.editForm.full_name.trim());
-  fd.append('phone', this.editForm.phone.trim());
-  fd.append('location', this.editForm.location.trim());
+  closeEditModal() {
+    this.showEditModal = false;
+  }
 
-  this.api.updateProfile(fd).subscribe({
-    next: (r: any) => {
-      this.user = r.data;
-      this.auth.updateUser(r.data);
-      this.savingEdit = false;
-      this.showEditModal = false;
-      this.showToast('Profile updated', 'success');
-    },
-    error: (err: any) => {
-      this.savingEdit = false;
-      this.editError = err.error?.message || 'Failed to update profile';
-    },
-  });
-}
+  saveEdit() {
+    if (!this.editForm.full_name.trim()) {
+      this.editError = 'Name cannot be empty';
+      return;
+    }
+    this.editError = '';
+    this.savingEdit = true;
+
+    const fd = new FormData();
+    fd.append('full_name', this.editForm.full_name.trim());
+    fd.append('phone', this.editForm.phone.trim());
+    fd.append('location', this.editForm.location.trim());
+
+    this.api.updateProfile(fd).subscribe({
+      next: (r: any) => {
+        this.user = r.data;
+        this.auth.updateUser(r.data);
+        this.savingEdit = false;
+        this.showEditModal = false;
+        this.showToast('Profile updated', 'success');
+      },
+      error: (err: any) => {
+        this.savingEdit = false;
+        this.editError = err.error?.message || 'Failed to update profile';
+      },
+    });
+  }
 
   // ── Profile photo ─────────────────────────────────────────────────────────
 
@@ -137,11 +122,6 @@ saveEdit() {
     });
     await sheet.present();
   }
-<<<<<<< HEAD
-  
-  changePhoto() {}
- 
-=======
 
   onPhotoSelected(event: Event) {
     const input = event.target as HTMLInputElement;
@@ -196,5 +176,4 @@ saveEdit() {
     const t = await this.toast.create({ message, duration: 2500, color, position: 'top' });
     t.present();
   }
->>>>>>> 3b61756f94da40136e4dcba1d5b223c922ea602d
 }
