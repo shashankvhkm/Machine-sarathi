@@ -5,6 +5,8 @@ import { ApiService } from '../../services/api.service';
 import { CartService } from '../../services/cart.service';
 import { AuthService } from '../../services/auth.service';
 import { environment } from '../../../environments/environment';
+import { Location } from '@angular/common';
+
 
 @Component({
   selector: 'app-part-detail',
@@ -41,6 +43,7 @@ export class PartDetailPage implements OnInit {
     private auth: AuthService,
     private toast: ToastController,
     private alert: AlertController,
+    private location: Location,
   ) {}
 
   ngOnInit() {
@@ -76,7 +79,9 @@ export class PartDetailPage implements OnInit {
       error: () => (this.loadingReviews = false),
     });
   }
-
+goBack() {
+  this.location.back();
+}
   addToCart() {
     if (!this.part) return;
     this.cart.addItem(

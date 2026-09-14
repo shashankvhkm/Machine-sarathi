@@ -28,4 +28,19 @@ export class AdminAuthService {
     localStorage.removeItem('admin_token'); localStorage.removeItem('admin_user');
     this.isLoggedIn$.next(false); this.router.navigate(['/login']);
   }
+  verifyOtp(email: string, code: string) {
+  return this.http.post(`${this.base}/auth/verify-login-otp`, { email, code });
+}
+registerAdmin(full_name: string, email: string, password: string, secretKey: string) {
+  return this.http.post(`${this.base}/auth/register-admin`, { full_name, email, password, secretKey });
+}
+verifyEmail(email: string, code: string) {
+  return this.http.post(`${this.base}/auth/verify-email`, { email, code });
+}
+forgotPassword(email: string) {
+  return this.http.post(`${this.base}/auth/forgot-password`, { email });
+}
+resetPassword(email: string, code: string, password: string) {
+  return this.http.post(`${this.base}/auth/reset-password`, { email, code, password });
+}
 }

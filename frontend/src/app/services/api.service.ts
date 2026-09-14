@@ -28,7 +28,7 @@ export class ApiService {
   reactToVideo(id: string, reaction: 'like' | 'dislike') {
     return this.http.post(`${this.base}/videos/${id}/react`, { reaction });
   }
-
+  getAllVideos() { return this.http.get(`${this.base}/videos`); }
   // ── Parts ───────────────────────────────────────────────────────────────────
   getAllParts(params?: any)            { return this.http.get(`${this.base}/parts`, { params }); }
   getPartsByProduct(productId: string){ return this.http.get(`${this.base}/parts/product/${productId}`); }
@@ -81,14 +81,13 @@ export class ApiService {
   }
   getHistory() { return this.http.get(`${this.base}/profile/history`); }
 
-  // ── Subscriptions ────────────────────────────────────────────────────────────
-  getPlans()          { return this.http.get(`${this.base}/subscriptions/plans`); }
-  getMySubscription() { return this.http.get(`${this.base}/subscriptions/my`); }
-  subscribe(data: any){ return this.http.post(`${this.base}/subscriptions/subscribe`, data); }
-  purchaseVideo(data: any) { return this.http.post(`${this.base}/subscriptions/purchase-video`, data); }
+  purchaseVideo(data: any) { return this.http.post(`${this.base}/videos/purchase`, data); }
 
   // ── Chat ─────────────────────────────────────────────────────────────────────
   getChatRoom()                    { return this.http.get(`${this.base}/chat/room`); }
   getMessages(roomId: string)      { return this.http.get(`${this.base}/chat/rooms/${roomId}/messages`); }
   sendMessage(data: FormData | any){ return this.http.post(`${this.base}/chat/send`, data); }
+
+  getVideosByCategory(slug: string) { return this.http.get(`${this.base}/videos/category/${slug}`); }
+getPartsByCategory(slug: string) { return this.http.get(`${this.base}/parts/category/${slug}`); }
 }

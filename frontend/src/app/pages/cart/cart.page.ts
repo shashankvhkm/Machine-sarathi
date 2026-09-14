@@ -5,6 +5,7 @@ import { ApiService } from '../../services/api.service';
 import { PaymentService } from '../../services/payment.service';
 import { CartService, CartItem } from '../../services/cart.service';
 import { environment } from '../../../environments/environment';
+import { Location } from '@angular/common';
 
 @Component({ selector: 'app-cart', templateUrl: './cart.page.html', styleUrls: ['./cart.page.scss'] })
 export class CartPage implements OnInit {
@@ -21,14 +22,17 @@ export class CartPage implements OnInit {
     private payment: PaymentService,
     private router: Router,
     private toast: ToastController,
-    private alert: AlertController
+    private alert: AlertController,
+    private location: Location,
   ) {}
 
   ngOnInit() {
     this.cart.items$.subscribe(items => this.items = items);
     this.loadAddresses();
   }
-
+goBack() {
+  this.location.back();
+}
   loadAddresses() {
     this.loadingAddresses = true;
     this.api.getAddresses().subscribe({

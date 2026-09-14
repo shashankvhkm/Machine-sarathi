@@ -1,8 +1,10 @@
 <ion-header class="ion-no-border">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/app/home" color="light"></ion-back-button>
-    </ion-buttons>
+  <ion-button (click)="goBack()">
+    <ion-icon slot="icon-only" name="arrow-back" color="light"></ion-icon>
+  </ion-button>
+</ion-buttons>
     <div class="repair-header-logo" *ngIf="!videoId">
       <svg width="22" height="22" viewBox="0 0 60 60" fill="none">
         <rect x="2" y="22" width="38" height="30" rx="6" fill="white" opacity="0.9"/>
@@ -11,7 +13,7 @@
         <ellipse cx="34" cy="12" rx="6" ry="5" fill="#FFB800"/>
         <rect x="0" y="50" width="48" height="8" rx="4" fill="white" opacity="0.7"/>
       </svg>
-      <ion-title style="padding-left: 6px;">Repair Guides</ion-title>
+      <ion-title style="padding-left: 6px;"><h1>{{ i18n.t('repair.title') }}</h1></ion-title>
     </div>
     <ion-title *ngIf="videoId">{{ video?.title || '' }}</ion-title>
   </ion-toolbar>
@@ -22,8 +24,8 @@
   <!-- ── ALL VIDEOS LIST ──────────────────────────────── -->
   <ng-container *ngIf="!videoId">
     <div class="repair-intro">
-      <h2>Expert Repair Guides</h2>
-      <p>Step-by-step video solutions for every stitching machine issue</p>
+      <p>{{ i18n.t('repair.intro') }}</p>
+      <p>{{ i18n.t('repair.intro_sub') }}</p>
     </div>
 
     <ion-searchbar
@@ -36,8 +38,8 @@
 
     <div class="empty-state" *ngIf="allVideos.length === 0 && !loading" style="padding-top: 60px;">
       <ion-icon name="videocam-outline"></ion-icon>
-      <h3>No videos yet</h3>
-      <p>Check back soon for repair guides</p>
+      <h3>{{ i18n.t('repair.no_videos') }}</h3>
+      <p>{{ i18n.t('empty.try') }}</p>
     </div>
 
     <div class="video-row btn-animate" *ngFor="let v of filteredVideos" (click)="selectVideo(v)">
@@ -78,32 +80,32 @@
 
       <!-- ✅ canWatch: render the actual video with FAB events wired -->
       <video
-        *ngIf="videoSrc"
-        [src]="videoSrc"
-        controls
-        controlsList="nodownload noremoteplayback"
-        disablePictureInPicture
-        playsinline
-        (play)="onVideoPlay()"
-        (pause)="onVideoStop()"
-        (ended)="onVideoStop()"
-        [poster]="video.thumbnail ? apiBase + video.thumbnail : ''">
-      </video>
+  #previewPlayer
+  *ngIf="videoSrc"
+  [src]="videoSrc"
+  controls
+  controlsList="nodownload noremoteplayback"
+  disablePictureInPicture
+  playsinline
+  (play)="onVideoPlay()"
+  (pause)="onVideoStop()"
+  (ended)="onVideoStop()"
+  (timeupdate)="onTimeUpdate($event)"
+  (seeking)="onSeeking($event)"
+  [poster]="video.thumbnail ? apiBase + video.thumbnail : ''">
+</video>
 
       <!-- 🔒 Locked: thumbnail only — zero video bytes sent -->
       <div class="locked-poster" *ngIf="!videoSrc">
         <img [src]="video.thumbnail ? apiBase + video.thumbnail : 'assets/video-thumb.png'" alt="">
         <div class="lock-overlay">
-          <div class="lock-icon-wrap"><ion-icon name="lock-closed"></ion-icon></div>
-          <h3>Premium Video</h3>
-          <p>Buy this video or subscribe to watch the full repair guide</p>
-          <ion-button expand="block" class="ms-btn-primary btn-animate" (click)="openSubscription()">
-            <ion-icon name="star-outline" slot="start"></ion-icon> Subscribe Now
-          </ion-button>
-          <ion-button expand="block" fill="outline" class="buy-video-btn btn-animate" style="margin-top:10px" [disabled]="purchasing" (click)="purchaseVideo()">
-            {{ purchasing ? 'Processing...' : 'Buy this video — ₹' + video.price }}
-          </ion-button>
-        </div>
+  <div class="lock-icon-wrap"><ion-icon name="lock-closed"></ion-icon></div>
+  <h3>Premium Video</h3>
+  <p>Buy this video to watch the full repair guide</p>
+  <ion-button expand="block" fill="outline" class="buy-video-btn btn-animate" style="margin-top:10px" [disabled]="purchasing" (click)="purchaseVideo()">
+    {{ purchasing ? 'Processing...' : 'Buy this video — ₹' + video.price }}
+  </ion-button>
+</div>
       </div>
     </div>
 
@@ -135,16 +137,16 @@
       <p style="padding: 0 16px; color: var(--ms-text-secondary); font-size: 13px; margin-top: -4px;">
         Need a replacement? Order the exact part shown in this video.
       </p>
-      <div class="related-parts">
-        <div class="rp-card btn-animate" *ngFor="let p of video.relatedParts">
-          <img [src]="p.thumbnail ? apiBase + p.thumbnail : 'assets/part-placeholder.png'" alt="">
-          <div class="rp-info">
-            <p>{{ p.name }}</p>
-            <span class="rp-price">₹{{ p.price | number }}</span>
-          </div>
-          <ion-button size="small" class="ms-btn-primary" routerLink="/app/shop">Buy</ion-button>
-        </div>
-      </div>
+     <div class="related-parts">
+  <div class="rp-card btn-animate" *ngFor="let p of video.relatedParts" (click)="goToPart(p)">
+    <img [src]="p.thumbnail ? apiBase + p.thumbnail : 'assets/part-placeholder.png'" alt="">
+    <div class="rp-info">
+      <p>{{ p.name }}</p>
+      <span class="rp-price">₹{{ p.price | number }}</span>
+    </div>
+    <ion-button size="small" class="ms-btn-primary" (click)="$event.stopPropagation(); addPartToCart(p)">Buy</ion-button>
+  </div>
+</div>
     </div>
 
     <!-- Up Next (related videos) -->

@@ -19,12 +19,14 @@ import { OrdersPageComponent } from './pages/orders/orders.page';
 import { ChatPageComponent } from './pages/chat/chat.page';
 import { SubscriptionPlansPageComponent } from './pages/subscription-plans/subscription-plans.page';
 import { ReviewsPageComponent } from './pages/reviews/reviews.page';
+import { CategoriesPageComponent } from './pages/categories/categories.page';
 
 const routes: Routes = [
   { path: 'login', component: LoginPageComponent },
   { path: 'dashboard', component: DashboardPageComponent, canActivate: [AdminGuard] },
   { path: 'products', component: ProductsPageComponent, canActivate: [AdminGuard] },
   { path: 'videos', component: VideosPageComponent, canActivate: [AdminGuard] },
+  { path: 'categories', component: CategoriesPageComponent, canActivate: [AdminGuard] },
   { path: 'parts', component: PartsPageComponent, canActivate: [AdminGuard] },
   { path: 'reviews', component: ReviewsPageComponent, canActivate: [AdminGuard] },
   { path: 'users', component: UsersPageComponent, canActivate: [AdminGuard] },
@@ -39,7 +41,7 @@ const routes: Routes = [
     AppComponent, LoginPageComponent, DashboardPageComponent, ProductsPageComponent,
     VideosPageComponent, PartsPageComponent, UsersPageComponent,
     OrdersPageComponent, ChatPageComponent, SubscriptionPlansPageComponent,
-    ReviewsPageComponent
+    ReviewsPageComponent, CategoriesPageComponent
   ],
   imports: [BrowserModule, HttpClientModule, FormsModule, ReactiveFormsModule, CommonModule, RouterModule.forRoot(routes)],
   providers: [{ provide: HTTP_INTERCEPTORS, useClass: AdminAuthInterceptor, multi: true }],

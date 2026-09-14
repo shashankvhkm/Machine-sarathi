@@ -1,5 +1,5 @@
 {
-  "name": "machine-sarathi-app",
+  "name": "stitching-machine-sarathi-app",
   "integrations": { "capacitor": {} },
   "type": "angular"
 }

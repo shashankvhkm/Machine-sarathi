@@ -1,59 +1,52 @@
 <ion-content [fullscreen]="true" class="auth-page">
   <div class="auth-header-gradient">
-    <div class="back-btn" routerLink="/login">
-      <ion-icon name="arrow-back"></ion-icon>
-    </div>
+    <div class="back-btn" routerLink="/login"><ion-icon name="arrow-back"></ion-icon></div>
     <div class="logo-wrap">
       <div class="logo-icon-bg">
-        <svg width="46" height="46" viewBox="0 0 60 60" fill="none">
-          <rect x="2" y="22" width="38" height="30" rx="6" fill="white" opacity="0.92"/>
-          <rect x="22" y="8" width="24" height="16" rx="6" fill="white"/>
-          <rect x="40" y="22" width="4" height="22" rx="2" fill="#FFB800"/>
-          <polygon points="40,44 44,44 42,51" fill="#FFB800"/>
-          <ellipse cx="34" cy="12" rx="6" ry="5" fill="#FFB800"/>
-          <ellipse cx="34" cy="12" rx="3" ry="2.5" fill="white" opacity="0.5"/>
-          <rect x="0" y="50" width="48" height="8" rx="4" fill="white" opacity="0.75"/>
-        </svg>
+      <img src="assets/logo.png" alt="Logo" style="width: 74px; height: 74px; object-fit: cover; border-radius: 50%;">
       </div>
       <div class="logo-name">Stitching Machine Sarathi</div>
-      <div class="logo-tagline">Join thousands of tailors & mechanics</div>
+      <div class="logo-tagline">{{ i18n.t('app.tagline') }}</div>
     </div>
   </div>
 
   <div class="auth-body">
-    <h2 class="auth-title">Create Account 🎉</h2>
-    <p class="auth-subtitle">It's free — get started in seconds</p>
+    <h2 class="auth-title">{{ i18n.t('auth.create_title') }}</h2>
+    <p class="auth-subtitle">{{ i18n.t('auth.create_sub') }}</p>
 
     <div class="auth-error" *ngIf="errorMsg">
       <ion-icon name="alert-circle"></ion-icon> {{ errorMsg }}
     </div>
 
-    <label class="auth-field-label">Full Name</label>
+    <label class="auth-field-label">{{ i18n.t('auth.fullname') }}</label>
     <div class="input-wrap">
       <ion-icon name="person-outline" class="input-icon"></ion-icon>
       <ion-input class="auth-input with-icon" [(ngModel)]="fullName" placeholder="Your full name"></ion-input>
     </div>
 
-    <label class="auth-field-label">Email Address</label>
+    <label class="auth-field-label">{{ i18n.t('auth.email') }}</label>
     <div class="input-wrap">
       <ion-icon name="mail-outline" class="input-icon"></ion-icon>
       <ion-input class="auth-input with-icon" [(ngModel)]="email" type="email" placeholder="you@example.com"></ion-input>
     </div>
 
-    <label class="auth-field-label">Password</label>
+    <label class="auth-field-label">{{ i18n.t('auth.password') }}</label>
     <div class="input-wrap">
       <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
-      <ion-input class="auth-input with-icon" [(ngModel)]="password" [type]="showPass ? 'text' : 'password'" placeholder="Minimum 8 characters"></ion-input>
-      <ion-icon [name]="showPass ? 'eye-off-outline' : 'eye-outline'" class="input-icon-right" (click)="showPass = !showPass"></ion-icon>
+      <ion-input class="auth-input with-icon" [(ngModel)]="password"
+        [type]="showPass ? 'text' : 'password'" placeholder="Min. 8 characters"></ion-input>
+      <ion-icon [name]="showPass ? 'eye-off-outline' : 'eye-outline'"
+        class="input-icon-right" (click)="showPass = !showPass"></ion-icon>
     </div>
 
-    <ion-button expand="block" class="ms-btn-primary btn-animate" [disabled]="loading" (click)="register()" style="margin-top: 22px;">
+    <ion-button expand="block" class="ms-btn-primary btn-animate" [disabled]="loading"
+      (click)="register()" style="margin-top:22px;">
       <ion-icon name="person-add-outline" slot="start"></ion-icon>
-      CREATE ACCOUNT
+      {{ i18n.t('auth.register_btn') }}
     </ion-button>
 
     <div class="auth-link-text">
-      Already have an account? <span routerLink="/login">Login</span>
+      {{ i18n.t('auth.have_account') }} <span routerLink="/login">{{ i18n.t('auth.login_link') }}</span>
     </div>
   </div>
 </ion-content>

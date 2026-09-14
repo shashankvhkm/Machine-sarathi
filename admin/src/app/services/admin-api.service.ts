@@ -17,12 +17,16 @@ export class AdminApiService {
   updateProduct(id: string, fd: FormData) { return this.http.put(`${this.base}/products/${id}`, fd); }
   deleteProduct(id: string) { return this.http.delete(`${this.base}/products/${id}`); }
   getCategories() { return this.http.get(`${this.base}/products/categories`); }
+  updateCategory(id: string, data: FormData) { return this.http.put(`${this.base}/products/categories/${id}`, data); }
+  createCategory(data: FormData) { return this.http.post(`${this.base}/products/categories`, data); }
+  deleteCategory(id: string) { return this.http.delete(`${this.base}/products/categories/${id}`); }
 
-  // Videos
-  getVideosByProduct(pid: string) { return this.http.get(`${this.base}/videos/product/${pid}`); }
-  createVideo(fd: FormData) { return this.http.post(`${this.base}/videos`, fd); }
-  updateVideo(id: string, data: any) { return this.http.put(`${this.base}/videos/${id}`, data); }
-  deleteVideo(id: string) { return this.http.delete(`${this.base}/videos/${id}`); }
+ // Videos
+getAllVideos() { return this.http.get(`${this.base}/videos`); }
+getVideosByProduct(pid: string) { return this.http.get(`${this.base}/videos/product/${pid}`); }
+createVideo(fd: FormData) { return this.http.post(`${this.base}/videos`, fd); }
+updateVideo(id: string, data: any) { return this.http.put(`${this.base}/videos/${id}`, data); }
+deleteVideo(id: string) { return this.http.delete(`${this.base}/videos/${id}`); }
 
   // Parts
   getAllParts(params?: any) { return this.http.get(`${this.base}/parts`, { params }); }

@@ -1,16 +1,22 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ToastController } from '@ionic/angular';
+import { ToastController, AlertController} from '@ionic/angular';
 import { ApiService } from '../../services/api.service';
 import { PaymentService } from '../../services/payment.service';
+import { CartService } from '../../services/cart.service';
 import { FabService } from '../../services/fab.service';
 import { environment } from '../../../environments/environment';
+import { Location } from '@angular/common';
+import { I18nService } from '../../services/i18n.service';
+
 
 @Component({ selector: 'app-repair', templateUrl: './repair.page.html', styleUrls: ['./repair.page.scss'] })
 export class RepairPage implements OnInit, OnDestroy {
   videoId: string | null = null;
   video: any = null;
   videoSrc: string | null = null;
+  previewPlaying = false;
+  previewTimer: any;
   relatedVideos: any[] = [];
   allVideos: any[] = [];
   filteredVideos: any[] = [];
@@ -21,15 +27,18 @@ export class RepairPage implements OnInit, OnDestroy {
   apiUrl = environment.apiUrl;
   apiBase = environment.uploadsUrl;
 
-  constructor(
-    private route: ActivatedRoute,
-    private router: Router,
-    private api: ApiService,
-    private payment: PaymentService,
-    private fab: FabService,
-    private toast: ToastController
-  ) {}
-
+ constructor(
+  private route: ActivatedRoute,
+  private router: Router,
+  private api: ApiService,
+  private payment: PaymentService,
+  private cart: CartService,
+  private fab: FabService,
+    public i18n: I18nService,
+  private toast: ToastController,
+  private alertController: AlertController,
+  private location: Location 
+) {}
   ngOnInit() {
     this.route.queryParams.subscribe(params => {
       this.videoId = params['videoId'] || null;
@@ -37,64 +46,165 @@ export class RepairPage implements OnInit, OnDestroy {
       else this.loadAllVideos();
     });
   }
+  onVideoError(event: any) {
+  const video = event.target as HTMLVideoElement;
+  console.error('Video error code:', video.error?.code, video.error?.message);
+  console.error('Attempted src:', this.videoSrc);
+  }
 
   ngOnDestroy() {
-    // Always restore the FAB when leaving this page
-    this.fab.show();
+  if (this.previewTimer) {
+    clearTimeout(this.previewTimer);
   }
+  
+  this.fab.show();
+}
+
+async showPurchasePrompt() {
+  const alert = await this.alertController.create({
+  header: 'Preview Finished',
+  message: `Purchase this video for ₹${this.video.price} to keep watching the full repair guide.`,
+  cssClass: 'preview-alert',
+  buttons: [
+    { text: 'Not Now', cssClass: 'alert-btn-outline', role: 'cancel' },
+    { text: 'Buy Now', cssClass: 'alert-btn-filled', handler: () => this.purchaseVideo() }
+  ]
+});
+  await alert.present();
+}
 
   // ── FAB hide/show tied to video playback ─────────────────
   onVideoPlay() { this.fab.hide(); }
   onVideoStop() { this.fab.show(); }
+  goBack() {
+  this.location.back();
+}
+  async addPartToCart(p: any) {
+  this.cart.addItem(
+    { item_type: 'part', item_id: p.id, name: p.name, price: p.price, thumbnail: p.thumbnail },
+    1
+  );
+    const t = await this.toast.create({ message: `${p.name} added to cart`, duration: 2000, color: 'success', position: 'top' });
+    t.present();
+  }
+goToPart(p: any) {
+  this.router.navigate(['/app/part', p.id]);
+}
+
+private readonly PREVIEW_LIMIT_SECONDS = 15;
+private previewLocked = false;
+
+async playPreview() {
+  if (!this.video?.previewToken) {
+    const t = await this.toast.create({
+      message: 'Preview unavailable',
+      duration: 1500,
+      color: 'danger'
+    });
+    await t.present();
+    return;
+  }
+
+  this.previewPlaying = true;
+  this.previewLocked = false;
+
+  this.videoSrc =
+    `${this.apiUrl}/videos/${this.video.id}/stream?token=${this.video.previewToken}`;
+
+  setTimeout(() => {
+    const player = document.querySelector('video') as HTMLVideoElement;
+    if (!player) return;
+    player.muted = true
+    player.play();
+  }, 300);
+}
+
+// Fires continuously during normal playback
+onTimeUpdate(event: Event) {
+  if (!this.previewPlaying || this.previewLocked) return;
+  const player = event.target as HTMLVideoElement;
+  if (player.currentTime >= this.PREVIEW_LIMIT_SECONDS) {
+    this.cutOffPreview(player);
+  }
+}
+
+// Fires the moment the user drags/skips the seek bar — catches skips *before* they land past the cap
+onSeeking(event: Event) {
+  if (!this.previewPlaying || this.previewLocked) return;
+  const player = event.target as HTMLVideoElement;
+  if (player.currentTime >= this.PREVIEW_LIMIT_SECONDS) {
+    this.cutOffPreview(player);
+  }
+}
+
+private async cutOffPreview(player: HTMLVideoElement) {
+  this.previewLocked = true;
+  player.pause();
+  player.currentTime = 0;
+
+  this.videoSrc = null;
+  this.previewPlaying = false;
+
+  if (this.previewTimer) {
+    clearTimeout(this.previewTimer);
+    this.previewTimer = null;
+  }
+
+  await this.showPurchasePrompt();
+}
 
   // ── Video loading ─────────────────────────────────────────
   loadAllVideos() {
-    this.loading = true;
-    this.api.getProducts({}).subscribe({
-      next: (r: any) => {
-        const products = r.data || [];
-        if (!products.length) { this.loading = false; return; }
-        // Load videos from the first product as a seed list;
-        // a real "all videos" endpoint would be cleaner but this works for now.
-        this.api.getVideosByProduct(products[0].id).subscribe({
-          next: (vr: any) => {
-            this.allVideos = (vr.data || []).map((v: any) => ({ ...v, product_name: products[0].name }));
-            this.filteredVideos = [...this.allVideos];
-            this.loading = false;
-          },
-          error: () => { this.loading = false; }
-        });
-      },
-      error: () => { this.loading = false; }
-    });
-  }
+  this.loading = true;
+  this.api.getAllVideos().subscribe({
+    next: (r: any) => {
+      this.allVideos = r.data || [];
+      this.filteredVideos = [...this.allVideos];
+      this.loading = false;
+    },
+    error: () => { this.loading = false; }
+  });
+} 
 
-  loadVideo(id: string) {
-    this.video = null;
-    this.videoSrc = null;
-    this.relatedVideos = [];
+ loadVideo(id: string) {
+  this.video = null;
+  this.videoSrc = null;
+  this.relatedVideos = [];
+  this.previewPlaying = false;
+  this.previewLocked = false;
 
-    this.api.getVideo(id).subscribe({
-      next: (r: any) => {
-        this.video = r.data;
-        if (this.video.canWatch && this.video.streamToken) {
-          this.videoSrc = `${this.apiUrl}/videos/${id}/stream?token=${this.video.streamToken}`;
-        }
+  this.api.getVideo(id).subscribe({
+    next: (r: any) => {
+      this.video = r.data;
+
+      if (this.video.canWatch && this.video.streamToken) {
+        this.videoSrc = `${this.apiUrl}/videos/${id}/stream?token=${this.video.streamToken}`;
+        setTimeout(() => {
+          const player = document.querySelector('video') as HTMLVideoElement;
+          if (player) {
+            player.muted = true;
+            player.play().catch(err => console.warn('Autoplay blocked:', err));
+          }
+        }, 200);
+      } else if (this.video.previewToken) {
+        // Auto-start the 15s free preview for locked/paid videos
+        this.playPreview();
       }
-    });
+    },
+    error: (err) => {
+      console.error(err);
+    }
+  });
 
-    this.api.getRelatedVideos(id).subscribe({
-      next: (r: any) => { this.relatedVideos = r.data || []; }
-    });
-  }
-
+  this.api.getRelatedVideos(id).subscribe({
+    next: (r: any) => {
+      this.relatedVideos = r.data || [];
+    }
+  });
+}
   selectVideo(v: any) {
     this.fab.show(); // restore FAB before navigating to new video
     this.router.navigate([], { queryParams: { videoId: v.id }, queryParamsHandling: 'merge' });
-  }
-
-  openSubscription() {
-    this.router.navigate(['/app/subscription']);
   }
 
   // ── Purchase individual video ─────────────────────────────

@@ -18,10 +18,14 @@ const optionalAuth = (req, res, next) => {
 };
 
 router.get('/product/:productId', ctrl.getByProduct);
+router.get('/category/:slug', ctrl.getByCategory);
 router.get('/:id/related', ctrl.getRelated);
 router.get('/:id/stream', ctrl.stream); // token-gated, see videoController.stream
 router.post('/:id/react', auth, ctrl.react);
 router.get('/:id', optionalAuth, ctrl.getOne);
+router.get('/', ctrl.getAllVideos);
+router.post('/purchase', auth, ctrl.purchaseVideo);
+
 
 // Admin
 router.post('/', adminAuth, upload.fields([{ name: 'video', maxCount: 1 }, { name: 'thumbnail', maxCount: 1 }]), ctrl.create);

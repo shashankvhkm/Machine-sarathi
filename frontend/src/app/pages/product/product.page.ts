@@ -6,6 +6,7 @@ import { CartService } from '../../services/cart.service';
 import { PaymentService } from '../../services/payment.service';
 import { AuthService } from '../../services/auth.service';
 import { environment } from '../../../environments/environment';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-product',
@@ -50,6 +51,7 @@ export class ProductPage implements OnInit {
     private auth: AuthService,
     private toast: ToastController,
     private alert: AlertController,
+    private location: Location,
   ) {}
 
   ngOnInit() {
@@ -67,7 +69,23 @@ export class ProductPage implements OnInit {
   }
 
   // ── Data loading ────────────────────────────────────────────────────────────
+  currentImageIndex = 0;
 
+  get allImages(): string[] {
+  if (!this.product) return [];
+  const imgs: string[] = [];
+  if (this.product.thumbnail) imgs.push(this.product.thumbnail);
+  if (this.product.images && Array.isArray(this.product.images)) {
+    imgs.push(...this.product.images.filter((i: string) => i !== this.product.thumbnail));
+  }
+  return imgs;
+  }
+
+onImageScroll(event: any) {
+  const el = event.target;
+  const width = el.clientWidth;
+  this.currentImageIndex = Math.round(el.scrollLeft / width);
+}
   videos: any[] = [];
   loadingVideos = false;
 
@@ -78,7 +96,9 @@ export class ProductPage implements OnInit {
       error: () => (this.loadingVideos = false),
     });
   }
-
+goBack() {
+  this.location.back();
+}
   loadProduct() {
     this.loading = true;
     this.api.getProduct(this.productId).subscribe({

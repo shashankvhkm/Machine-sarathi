@@ -2,50 +2,51 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { Router } from '@angular/router';
 
+const TOKEN_KEY = 'ms_token';
+const USER_KEY  = 'ms_user';
+
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private tokenKey = 'ms_token';
-  private userKey = 'ms_user';
-
-  user$ = new BehaviorSubject<any>(this.getStoredUser());
-  isLoggedIn$ = new BehaviorSubject<boolean>(!!this.getToken());
+  private userSubject = new BehaviorSubject<any>(this.getStoredUser());
+  user$ = this.userSubject.asObservable();
 
   constructor(private router: Router) {}
 
-  getToken(): string | null {
-    return localStorage.getItem(this.tokenKey);
+  setSession(token: string, user: any) {
+    try {
+      localStorage.setItem(TOKEN_KEY, token);
+      localStorage.setItem(USER_KEY, JSON.stringify(user));
+    } catch {}
+    this.userSubject.next(user);
   }
 
- getStoredUser(): any {
-  try {
-    const u = localStorage.getItem('ms_user');
-    return u ? JSON.parse(u) : null;
-  } catch {
-    return null;
+  getToken(): string | null {
+    try { return localStorage.getItem(TOKEN_KEY); } catch { return null; }
   }
+
+  getStoredUser(): any {
+  try {
+    const token = localStorage.getItem(TOKEN_KEY);
+    if (!token) return null;   // no valid token → not logged in, regardless of leftover user data
+
+    const u = localStorage.getItem(USER_KEY);
+    return u ? JSON.parse(u) : null;
+  } catch { return null; }
 }
 
-  setSession(token: string, user: any) {
-    localStorage.setItem(this.tokenKey, token);
-    localStorage.setItem(this.userKey, JSON.stringify(user));
-    this.user$.next(user);
-    this.isLoggedIn$.next(true);
+  updateUser(user: any) {
+    try { localStorage.setItem(USER_KEY, JSON.stringify(user)); } catch {}
+    this.userSubject.next(user);
   }
 
-  updateUser(user: any) {
-    localStorage.setItem(this.userKey, JSON.stringify(user));
-    this.user$.next(user);
-  }
+  isLoggedIn(): boolean { return !!this.getToken(); }
 
   logout() {
-    localStorage.removeItem(this.tokenKey);
-    localStorage.removeItem(this.userKey);
-    this.user$.next(null);
-    this.isLoggedIn$.next(false);
-    this.router.navigate(['/login']);
-  }
-
-  isAdmin(): boolean {
-    return this.getStoredUser()?.role === 'admin';
+    try {
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(USER_KEY);
+    } catch {}
+    this.userSubject.next(null);
+    this.router.navigate(['/login'], { replaceUrl: true });
   }
 }

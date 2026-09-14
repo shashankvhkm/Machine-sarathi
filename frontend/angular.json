@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "machine-sarathi-app": {
+    "stitching-machine-sarathi-app": {
       "projectType": "application",
       "root": "",
       "sourceRoot": "src",
@@ -18,25 +18,73 @@
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
-  "src/favicon.ico",
-  "src/assets",
-  {
-    "glob": "**/*.svg",
-    "input": "node_modules/ionicons/dist/svg",
-    "output": "svg"
-  }
-],
-            
-            "styles": ["src/global.scss", "node_modules/leaflet/dist/leaflet.css", "node_modules/@ionic/angular/css/core.css", "node_modules/@ionic/angular/css/normalize.css", "node_modules/@ionic/angular/css/structure.css", "node_modules/@ionic/angular/css/typography.css", "node_modules/@ionic/angular/css/ionic.bundle.css"],
+              "src/favicon.ico",
+              "src/assets",
+              {
+                "glob": "**/*.svg",
+                "input": "node_modules/ionicons/dist/svg",
+                "output": "svg"
+              }
+            ],
+            "styles": [
+              "src/global.scss",
+              "node_modules/leaflet/dist/leaflet.css",
+              "node_modules/@ionic/angular/css/core.css",
+              "node_modules/@ionic/angular/css/normalize.css",
+              "node_modules/@ionic/angular/css/structure.css",
+              "node_modules/@ionic/angular/css/typography.css",
+              "node_modules/@ionic/angular/css/ionic.bundle.css"
+            ],
             "scripts": []
-          }
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "2mb",
+                  "maximumError": "5mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "10kb",
+                  "maximumError": "20kb"
+                }
+              ],
+              "outputHashing": "all",
+              "optimization": true,
+              "sourceMap": false,
+              "namedChunks": false,
+              "extractLicenses": true,
+              "vendorChunk": false,
+              "buildOptimizer": true
+            },
+            "development": {
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            }
+          },
+          "defaultConfiguration": "production"
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "buildTarget": "machine-sarathi-app:build",
+            "buildTarget": "stitching-machine-sarathi-app:build",
             "port": 8100
-          }
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "stitching-machine-sarathi-app:build:production"
+            },
+            "development": {
+              "buildTarget": "stitching-machine-sarathi-app:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
         }
       }
     }
@@ -44,4 +92,4 @@
   "cli": {
     "analytics": "bf39f83f-84b0-4f02-8542-5f4b1e30e52e"
   }
-}
+} 

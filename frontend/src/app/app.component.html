@@ -1,8 +1,7 @@
 <ion-app>
   <ion-router-outlet></ion-router-outlet>
 
-  <!-- Global floating chat button — hidden during video playback -->
-  <div class="global-fab" *ngIf="fabVisible$ | async" (click)="openChat()">
+  <div class="global-fab" *ngIf="showFab$ | async" (click)="openChat()">
     <div class="fab-pulse"></div>
     <div class="fab-btn">
       <ion-icon name="chatbubbles"></ion-icon>

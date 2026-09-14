@@ -9,5 +9,7 @@ router.post('/login', ctrl.login);
 router.post('/forgot-password', ctrl.forgotPassword);
 router.post('/reset-password', ctrl.resetPassword);
 router.get('/me', auth, ctrl.getMe);
+router.post('/verify-login-otp', ctrl.verifyLoginOtp);
+router.post('/register-admin', ctrl.registerAdmin);
 
 module.exports = router;

@@ -1,7 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<resources>
-    <string name="app_name">Sarthi Machine</string>
-    <string name="title_activity_main">Sarthi Machine</string>
-    <string name="package_name">com.Sarthi.app</string>
-    <string name="custom_url_scheme">com.Sarthi.app</string>
-</resources>
